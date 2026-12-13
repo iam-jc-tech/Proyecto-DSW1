@@ -1,178 +1,154 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
-@{
-    Layout = null;
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Centro de ayuda";
 }
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto - Protección Total</title>
-    <link href="~/css/estiloscontacto.css" rel="stylesheet" />
-</head>
-<body>
-    <!-- ========== CABECERA / MENÚ ========== -->
-    <header>
-        <div class="contenedor-nav">
-            <nav class="barra-navegacion">
-                <a href="/Home/Index" class="logo">Protección Total</a>
-                <button class="boton-menu" id="botonMenu">&#9776;</button>
-                <ul class="menu-principal" id="menuPrincipal">
-                    <li><a href="/Home/Index">Inicio</a></li>
-                    <li><a href="/Productos">Productos</a></li>
-                    <li><a href="/Home/Contacto" class="activo">Contacto</a></li>
-                    <li><a href="/Home/Login">Iniciar Sesión</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<section class="ayuda-hero">
 
-    <!-- ========== BANNER ========== -->
-    <section class="banner">
-        <div class="contenido-banner">
-            <h1>Contáctanos</h1>
-            <p>Estamos aquí para atenderte. Conoce nuestra ubicación, horarios y formas de contacto. ¡Tu seguridad es nuestra prioridad!</p>
-        </div>
-    </section>
+    <div class="container text-center">
 
-    <!-- ========== CONTENIDO PRINCIPAL ========== -->
-    <main class="contenedor-principal">
-        <div class="seccion-contacto">
-            <!-- INFORMACIÓN DE LA EMPRESA -->
-            <div class="info-empresa">
-                <h2>📍 Nuestros Datos</h2>
+        <span class="hero-etiqueta">
+            ESTAMOS PARA AYUDARTE
+        </span>
 
-                <div class="info-item">
-                    <span>🏢</span>
-                    <div>
-                        <h4>Empresa</h4>
-                        <p>Protección Total S.A.C.</p>
-                    </div>
-                </div>
+        <h1>¿En qué podemos ayudarte?</h1>
 
-                <div class="info-item">
-                    <span>📍</span>
-                    <div>
-                        <h4>Dirección</h4>
-                        <p>Av. Izaguirre N° 243<br>Distrito de Independencia, Lima - Perú</p>
-                    </div>
-                </div>
+        <p>Centro de atención ProtecciónTotal</p>
 
-                <div class="info-item">
-                    <span>📞</span>
-                    <div>
-                        <h4>Teléfono</h4>
-                        <p>(+51) 1 555-1234</p>
-                        <p>(+51) 987 654 321</p>
-                    </div>
-                </div>
+    </div>
 
-                <div class="info-item">
-                    <span>✉️</span>
-                    <div>
-                        <h4>Correo Electrónico</h4>
-                        <p>contacto@protecciontotal.pe</p>
-                        <p>ventas@protecciontotal.pe</p>
-                    </div>
-                </div>
+</section>
 
-                <div class="info-item">
-                    <span>🌐</span>
-                    <div>
-                        <h4>Web</h4>
-                        <p>www.protecciontotal.pe</p>
-                    </div>
-                </div>
+<div class="container py-5">
 
-                <div class="horario">
-                    <h4>🕐 Horario de Atención</h4>
-                    <p><strong>Lunes a Viernes:</strong> 8:00 a.m. – 6:30 p.m.</p>
-                    <p><strong>Sábados:</strong> 9:00 a.m. – 1:00 p.m.</p>
-                    <p><strong>Domingos y feriados:</strong> Cerrado</p>
-                </div>
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
+        ← Volver al inicio
+    </a>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="tarjeta-cliente">
+
+                <div class="categoria-icono">👤</div>
+
+                <h4>Mi cuenta</h4>
+
+                <p>
+                    Información sobre el registro
+                    y acceso a tu cuenta.
+                </p>
+
+                <a href="#pregunta1">Consultar información</a>
+
             </div>
 
-            <!-- FORMULARIO DE CONTACTO -->
-            <div class="formulario-contacto">
-                <h2>✉️ Envíanos un Mensaje</h2>
-                <form id="formContacto">
-                    <div class="grupo-form">
-                        <label for="nombre">Tu Nombre Completo</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="email">Correo Electrónico</label>
-                        <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="telefono">Teléfono / Celular</label>
-                        <input type="tel" id="telefono" name="telefono" placeholder="Tu número de contacto">
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="asunto">Asunto</label>
-                        <input type="text" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?" required>
-                    </div>
-
-                    <div class="grupo-form">
-                        <label for="mensaje">Tu Mensaje</label>
-                        <textarea id="mensaje" name="mensaje" placeholder="Escribe aquí tu mensaje o consulta..." required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-enviar">📤 Enviar Mensaje</button>
-                </form>
-            </div>
         </div>
 
-        <!-- MAPA DE UBICACIÓN -->
-        <div class="seccion-mapa">
-            <h2>🗺️ ¿Dónde estamos?</h2>
-            <div class="contenedor-mapa">
-                <iframe src="https://www.google.com/maps/search/?api=1&query=Av.%20Izaguirre%20243%2C%20Independencia%2C%20Lima%2C%20Per%C3%BA&output=embed"
-                        allowfullscreen=""
-                        loading="lazy">
-                </iframe>
+        <div class="col-md-4">
+
+            <div class="tarjeta-cliente">
+
+                <div class="categoria-icono">🔐</div>
+
+                <h4>Seguridad</h4>
+
+                <p>
+                    Conoce cómo protegemos
+                    tus credenciales.
+                </p>
+
+                <a href="#pregunta2">Consultar información</a>
+
             </div>
+
         </div>
-    </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer>
-        <p><strong>Protección Total S.A.C.</strong> — Av. Izaguirre N° 243, Independencia, Lima, Perú</p>
-        <p>📞 (+51) 1 555-1234 | ✉️ contacto@protecciontotal.pe</p>
-        <p class="derechos">&copy; 2026 Protección Total. Todos los derechos reservados | RUC: 20123456789</p>
-    </footer>
+        <div class="col-md-4">
 
-    <script>
-            // Menú móvil
-            const botonMenu = document.getElementById('botonMenu');
-            const menuPrincipal = document.getElementById('menuPrincipal');
-            const enlacesMenu = menuPrincipal.querySelectorAll('a');
+            <div class="tarjeta-cliente">
 
-            botonMenu.addEventListener('click', () => {
-                menuPrincipal.classList.toggle('activo');
-            });
+                <div class="categoria-icono">📦</div>
 
-            enlacesMenu.forEach(enlace => {
-                enlace.addEventListener('click', () => {
-                    menuPrincipal.classList.remove('activo');
-                });
-            });
+                <h4>Productos</h4>
 
-            // Envío del formulario
-            const formContacto = document.getElementById('formContacto');
-            formContacto.addEventListener('submit', function(e) {
-                e.preventDefault();
-                alert('✅ ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
-                formContacto.reset();
-            });
-    </script>
-</body>
-</html>
+                <p>
+                    Información sobre nuestro
+                    catálogo académico.
+                </p>
+
+                <a href="#pregunta3">Consultar información</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="mb-4">Preguntas frecuentes</h2>
+
+    <div class="preguntas-frecuentes">
+
+        <details id="pregunta1">
+
+            <summary>¿Cómo funciona mi cuenta?</summary>
+
+            <p>
+                Tu cuenta te permite ingresar a la plataforma
+                mediante tu correo electrónico y contraseña.
+            </p>
+
+        </details>
+
+        <details id="pregunta2">
+
+            <summary>¿Mi contraseña está protegida?</summary>
+
+            <p>
+                Sí. Las contraseñas se almacenan mediante
+                hash para proteger tus credenciales.
+            </p>
+
+        </details>
+
+        <details id="pregunta3">
+
+            <summary>¿Cómo consulto los productos?</summary>
+
+            <p>
+                El catálogo académico organizará los productos
+                de protección por categorías.
+                Actualmente se encuentra en preparación.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>¿Qué hago si olvidé mi contraseña?</summary>
+
+            <p>
+                La recuperación mediante correo electrónico
+                estará disponible cuando se complete
+                la configuración del servicio.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>¿Cómo cierro mi sesión?</summary>
+
+            <p>
+                Presiona tu nombre en el menú superior
+                y selecciona Cerrar sesión.
+            </p>
+
+        </details>
+
+    </div>
+
+</div>

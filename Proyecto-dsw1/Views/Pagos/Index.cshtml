@@ -1,52 +1,315 @@
+@using Proyecto_dsw1.Models
 @model IEnumerable<Pago>
+
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Pagos";
+
+    var pagos = Model.ToList();
+
+    var totalPagado = pagos
+        .Where(p => p.estadoPago == "Pagado")
+        .Sum(p => p.monto);
 }
 
-<div class="titulo-pagina">
-    <h2>Pagos <span class="badge bg-secondary fs-6 align-middle" id="totalRegistros">0</span></h2>
-    <div class="d-flex gap-2">
-        <input type="search" id="txtBuscar" class="form-control" placeholder="Buscar..." />
-        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo</a>
+<style>
+    .pagos-banner {
+        background: linear-gradient(120deg, #111827, #263b55);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+        .pagos-banner small {
+            color: #c5a059;
+            letter-spacing: 2px;
+        }
+
+    .pago-indicador {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+        .pago-indicador:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #00000012;
+        }
+
+        .pago-indicador span {
+            display: block;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .pago-indicador strong {
+            font-size: 28px;
+            color: #111827;
+        }
+
+    .pago-tabla {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+        .pago-tabla th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 16px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .pago-tabla td {
+            padding: 16px;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+    .pago-badge {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+        .pago-badge.pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pago-badge.pagado {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pago-badge.rechazado,
+        .pago-badge.cancelado {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+    .pago-metodo {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .pago-modo {
+        display: inline-block;
+        background: #f4eedf;
+        color: #80652f;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+</style>
+
+<section class="pagos-banner">
+
+    <small>PROTECCIÓNTOTAL</small>
+
+    <h1 class="mt-2">Gestión de pagos</h1>
+
+    <p class="mb-0">
+        Consulta el historial y estado de las operaciones.
+    </p>
+
+    <span class="pago-modo">
+        Modo de prueba
+    </span>
+
+</section>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos registrados</span>
+
+            <strong>@pagos.Count</strong>
+
+        </div>
+
     </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos pendientes</span>
+
+            <strong>
+                @pagos.Count(p => p.estadoPago == "Pendiente")
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos completados</span>
+
+            <strong>
+                @pagos.Count(p => p.estadoPago == "Pagado")
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Total registrado</span>
+
+            <strong>
+                S/ @totalPagado.ToString("N2")
+            </strong>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="card card-crud">
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" id="tabla">
-                <thead class="table-light">
-                    <tr>
-                        <th>@Html.DisplayNameFor(m => m.pedidoId)</th>
-                        <th>@Html.DisplayNameFor(m => m.metodoPago)</th>
-                        <th>@Html.DisplayNameFor(m => m.codigoTransaccion)</th>
-                        <th>@Html.DisplayNameFor(m => m.monto)</th>
-                        <th>@Html.DisplayNameFor(m => m.estadoPago)</th>
-                        <th>@Html.DisplayNameFor(m => m.fechaPago)</th>
-                        <th class="text-end">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </div>
-    </div>
+<div class="d-flex justify-content-between
+    align-items-center mb-3 flex-wrap gap-3">
+
+    <h4 class="mb-0">Historial de pagos</h4>
+
+    <input type="search"
+           id="buscarPago"
+           class="form-control"
+           style="max-width:320px"
+           placeholder="Buscar pago, pedido o método..." />
+
+</div>
+
+<div class="pago-tabla table-responsive">
+
+    <table class="table table-hover mb-0">
+
+        <thead>
+
+            <tr>
+                <th>Pedido</th>
+                <th>Método de pago</th>
+                <th>Transacción</th>
+                <th>Monto registrado</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="listaPagos">
+
+            @foreach (var pago in pagos)
+            {
+                <tr>
+
+                    <td>
+                        <strong>
+                            @(pago.pedido?.numeroPedido
+                                ?? pago.pedidoId.ToString())
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="pago-metodo">
+                            @pago.metodoPago
+                        </span>
+                    </td>
+
+                    <td>
+                        @pago.codigoTransaccion
+                    </td>
+
+                    <td>
+                        <strong>
+                            S/ @pago.monto.ToString("N2")
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="pago-badge @(pago.estadoPago?.ToLowerInvariant())">
+                            @pago.estadoPago
+                        </span>
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(m => pago.fechaPago)
+                    </td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@pago.Id"
+                           class="btn btn-outline-dark btn-sm">
+
+                            Ver detalle
+
+                        </a>
+                    </td>
+
+                </tr>
+            }
+
+            @if (pagos.Count == 0)
+            {
+                <tr>
+                    <td colspan="7"
+                        class="text-center text-muted py-5">
+
+                        No hay pagos registrados.
+
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
 </div>
 
 @section Scripts {
+
     <script>
-        Crud.index({
-            api: '/api/pagos',
-            base: '@Url.Action("Index")'.replace(/\/Index$/, ''),
-            tabla: '#tabla',
-            columnas: [
-                { campo: 'pedidoId', lookup: { api: '/api/pedidos', texto: 'numeroPedido' } },
-                { campo: 'metodoPago' },
-                { campo: 'codigoTransaccion' },
-                { campo: 'monto', tipo: 'moneda' },
-                { campo: 'estadoPago', tipo: 'estado' },
-                { campo: 'fechaPago', tipo: 'fechaHora' }
-            ]
-        });
+        document.getElementById("buscarPago")
+            .addEventListener("input", function () {
+
+                const texto = this.value
+                    .toLowerCase().trim();
+
+                document.querySelectorAll(
+                    "#listaPagos tr"
+                ).forEach(fila => {
+
+                    fila.hidden = !fila.textContent
+                        .toLowerCase()
+                        .includes(texto);
+
+                });
+
+            });
     </script>
+
 }

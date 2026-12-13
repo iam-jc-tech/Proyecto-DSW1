@@ -118,6 +118,53 @@ namespace Proyecto_dsw1.Migrations
                     b.ToTable("DireccionEnvio");
                 });
 
+            modelBuilder.Entity("Proyecto_dsw1.Models.FichaInformativa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ImagenUrl")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("RequiereAutorizacion")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("FichaInformativa", (string)null);
+                });
+
             modelBuilder.Entity("Proyecto_dsw1.Models.Pago", b =>
                 {
                     b.Property<int>("Id")
@@ -269,7 +316,7 @@ namespace Proyecto_dsw1.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Rol");
+                    b.ToTable("Rol", (string)null);
 
                     b.HasData(
                         new
@@ -295,8 +342,18 @@ namespace Proyecto_dsw1.Migrations
                     b.Property<int>("RolId")
                         .HasColumnType("int");
 
-                    b.Property<int?>("RolId1")
-                        .HasColumnType("int");
+                    b.Property<bool>("activo")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("apellidos")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<string>("celular")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("nvarchar(9)");
 
                     b.Property<string>("clave")
                         .IsRequired()
@@ -305,13 +362,16 @@ namespace Proyecto_dsw1.Migrations
 
                     b.Property<string>("correo")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(254)
+                        .HasColumnType("nvarchar(254)");
+
+                    b.Property<bool>("correoVerificado")
+                        .HasColumnType("bit");
 
                     b.Property<string>("documentoIdentidad")
                         .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
 
                     b.Property<DateTime>("fechaNacimiento")
                         .HasColumnType("datetime2");
@@ -324,11 +384,18 @@ namespace Proyecto_dsw1.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<DateTime?>("ultimoAcceso")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("Id");
 
                     b.HasIndex("RolId");
 
-                    b.HasIndex("RolId1");
+                    b.HasIndex("correo")
+                        .IsUnique();
+
+                    b.HasIndex("documentoIdentidad")
+                        .IsUnique();
 
                     b.ToTable("Usuarios");
                 });
@@ -407,14 +474,10 @@ namespace Proyecto_dsw1.Migrations
             modelBuilder.Entity("Proyecto_dsw1.Models.Usuario", b =>
                 {
                     b.HasOne("Proyecto_dsw1.Models.Rol", "Rol")
-                        .WithMany()
+                        .WithMany("Usuarios")
                         .HasForeignKey("RolId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
-
-                    b.HasOne("Proyecto_dsw1.Models.Rol", null)
-                        .WithMany("Usuarios")
-                        .HasForeignKey("RolId1");
 
                     b.Navigation("Rol");
                 });

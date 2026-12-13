@@ -1,47 +1,220 @@
+@using Proyecto_dsw1.Models
 @model Pago
+
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Editar pago";
+    ViewData["Title"] = "Detalle del pago";
 }
 
-<div class="titulo-pagina">
-    <h2>Editar pago</h2>
-</div>
+<style>
+    .pago-detalle {
+        max-width: 950px;
+        margin: auto;
+    }
 
-<div class="card card-crud">
-    <div class="card-body">
-        <form id="frmCrud">
-            <partial name="_Form" model="Model" />
-            <hr />
-            <button type="submit" class="btn btn-warning">Guardar cambios</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
-        </form>
-    </div>
-</div>
+    .pago-detalle-banner {
+        background: linear-gradient(120deg, #111827, #263b55);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        Crud.formulario({
-            form: '#frmCrud',
-            api: '/api/pagos',
-            id: @Model.Id,
-            volver: '@Url.Action("Index")',
-            selects: [
-                { nombre: 'pedidoId', api: '/api/pedidos', texto: p => `${p.numeroPedido} (S/ ${Number(p.total).toFixed(2)})` }
-            ]
-        });
-        // Propone el monto del pedido seleccionado si aún está vacío
-        (function () {
-            const f = document.querySelector('#frmCrud');
-            const pedido = f.querySelector('[name="pedidoId"]');
-            const monto = f.querySelector('[name="monto"]');
-            pedido.addEventListener('change', async () => {
-                if (monto.value) return;
-                const lista = await Crud.catalogo('/api/pedidos');
-                const p = lista.find(x => String(x.id) === pedido.value);
-                if (p) monto.value = Number(p.total).toFixed(2);
-            });
-        })();
-    </script>
-}
+    .pago-detalle-card {
+        background: white;
+        padding: 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        margin-bottom: 22px;
+    }
+
+        .pago-detalle-card label {
+            display: block;
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+    .pago-dato {
+        background: #f8fafc;
+        padding: 14px;
+        border-radius: 9px;
+        color: #1e293b;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .pago-monto {
+        font-size: 38px;
+        color: #a58240;
+        font-weight: 800;
+    }
+
+    .pago-modo {
+        display: inline-block;
+        background: #f4eedf;
+        color: #80652f;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+
+    .pago-estado {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+        .pago-estado.pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pago-estado.pagado {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pago-estado.cancelado,
+        .pago-estado.rechazado {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+</style>
+
+<div class="pago-detalle">
+
+    <section class="pago-detalle-banner">
+
+        <small style="color:#c5a059">
+            PROTECCIÓNTOTAL
+        </small>
+
+        <h2 class="mt-2">
+            Detalle del pago
+        </h2>
+
+        <p class="mb-0">
+            Información de la operación registrada.
+        </p>
+
+        <span class="pago-modo">
+            Modo de prueba
+        </span>
+
+    </section>
+
+    <section class="pago-detalle-card">
+
+        <h4 class="mb-4">Información general</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <label>Número de pedido</label>
+
+                <div class="pago-dato">
+
+                    @(Model.pedido?.numeroPedido
+                        ?? Model.pedidoId.ToString())
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Método de pago</label>
+
+                <div class="pago-dato">
+                    @Model.metodoPago
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Código de transacción</label>
+
+                <div class="pago-dato">
+                    @Model.codigoTransaccion
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Estado del pago</label>
+
+                <div class="pago-dato">
+
+                    <span class="pago-estado @(Model.estadoPago?.ToLowerInvariant())">
+                        @Model.estadoPago
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Fecha de registro</label>
+
+                <div class="pago-dato">
+                    @Html.DisplayFor(m => m.fechaPago)
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Identificador del pago</label>
+
+                <div class="pago-dato">
+                    #@Model.Id
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="pago-detalle-card">
+
+        <label>Monto registrado</label>
+
+        <div class="pago-monto">
+            S/ @Model.monto.ToString("N2")
+        </div>
+
+        @if (Model.pedido != null)
+        {
+            <p class="text-muted mt-3 mb-0">
+
+                Total del pedido:
+
+                <strong>
+                    S/ @Model.pedido.total.ToString("N2")
+                </strong>
+
+            </p>
+        }
+
+    </section>
+
+    <a asp-action="Index"
+       class="btn btn-dark px-4 py-2">
+
+        ← Volver a pagos
+
+    </a>
+
+</div>

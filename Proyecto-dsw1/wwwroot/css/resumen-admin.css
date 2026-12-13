@@ -1,0 +1,240 @@
+﻿/* PROTECCIONTOTAL - RESUMEN ADMINISTRATIVO */
+
+.gestion-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.gestion-kpi {
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .gestion-kpi:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .09);
+    }
+
+    .gestion-kpi .resumen-dinero {
+        font-size: clamp(19px, 1.8vw, 30px);
+        overflow-wrap: anywhere;
+    }
+
+.resumen-alerta {
+    background: #fff4dc !important;
+    color: #b7791f !important;
+}
+
+.gestion-section-heading {
+    margin-top: 30px;
+    margin-bottom: 18px;
+}
+
+.resumen-estado {
+    margin: 22px 0;
+}
+
+.resumen-estado-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #334155;
+    font-size: 14px;
+}
+
+    .resumen-estado-titulo strong {
+        color: #111827;
+        font-size: 16px;
+    }
+
+.resumen-barra {
+    height: 9px;
+    border-radius: 20px;
+    background: #edf1f5;
+    overflow: hidden;
+}
+
+    .resumen-barra > div {
+        height: 100%;
+        border-radius: 20px;
+        transition: width .6s ease;
+    }
+
+.resumen-pedido {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.resumen-pedido-icono {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f4eedf;
+    color: #a3823c;
+    font-size: 23px;
+}
+
+.resumen-pedido-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .resumen-pedido-info strong {
+        font-size: 13px;
+        color: #111827;
+        overflow-wrap: anywhere;
+    }
+
+    .resumen-pedido-info small {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+.resumen-pedido-monto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+    .resumen-pedido-monto strong {
+        font-size: 15px;
+        color: #111827;
+        white-space: nowrap;
+    }
+
+.resumen-badge {
+    display: inline-block;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+    .resumen-badge.pendiente {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .resumen-badge.pagado {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .resumen-badge.enviado {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .resumen-badge.entregado {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .resumen-badge.cancelado {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+.resumen-vacio {
+    padding: 35px 15px;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.resumen-inventario-ok {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 22px 0;
+}
+
+    .resumen-inventario-ok > span {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #dcfce7;
+        color: #16a34a;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .resumen-inventario-ok strong {
+        color: #166534;
+    }
+
+    .resumen-inventario-ok p {
+        margin: 5px 0 0;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+.resumen-tabla {
+    margin: 20px 0;
+}
+
+    .resumen-tabla th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 16px;
+    }
+
+    .resumen-tabla td {
+        padding: 16px;
+        vertical-align: middle;
+        color: #334155;
+    }
+
+@media (max-width: 1200px) {
+    .gestion-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .gestion-kpis {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .resumen-pedido-icono {
+        display: none;
+    }
+
+    .resumen-pedido {
+        gap: 8px;
+    }
+
+    .resumen-pedido-monto strong {
+        font-size: 13px;
+    }
+
+    .resumen-inventario-ok {
+        padding: 15px;
+    }
+}

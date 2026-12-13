@@ -1,44 +1,138 @@
-@model IEnumerable<Rol>
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Roles";
+    ViewData["Title"] = "Roles y permisos";
 }
 
-<div class="titulo-pagina">
-    <h2>Roles <span class="badge bg-secondary fs-6 align-middle" id="totalRegistros">0</span></h2>
-    <div class="d-flex gap-2">
-        <input type="search" id="txtBuscar" class="form-control" placeholder="Buscar..." />
-        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo</a>
-    </div>
-</div>
+<link rel="stylesheet"
+      href="~/css/roles.css"
+      asp-append-version="true" />
 
-<div class="card card-crud">
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" id="tabla">
-                <thead class="table-light">
-                    <tr>
-                        <th>@Html.DisplayNameFor(m => m.Id)</th>
-                        <th>@Html.DisplayNameFor(m => m.Nombre)</th>
-                        <th class="text-end">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        </div>
+<div class="container-fluid py-4">
+
+    <a asp-controller="Panel"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
+        ← Volver al resumen
+    </a>
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">Roles y permisos</h2>
+
+        <p class="text-muted">
+            Consulta los niveles de acceso de ProtecciónTotal.
+        </p>
+
     </div>
+
+    <div class="row g-4" id="contenedorRoles">
+
+        <p class="text-muted">
+            Cargando roles...
+        </p>
+
+    </div>
+
+    <div class="alert alert-light border mt-4">
+
+        <strong>Información de seguridad</strong>
+
+        <p class="mb-0 mt-2">
+            Los roles son perfiles fundamentales del sistema.
+            No pueden editarse ni eliminarse desde este módulo.
+        </p>
+
+    </div>
+
 </div>
 
 @section Scripts {
+
     <script>
-        Crud.index({
-            api: '/api/roles',
-            base: '@Url.Action("Index")'.replace(/\/Index$/, ''),
-            tabla: '#tabla',
-            columnas: [
-                { campo: 'Id' },
-                { campo: 'Nombre' }
-            ]
-        });
+
+        async function cargarRoles() {
+
+            const contenedor =
+                document.getElementById('contenedorRoles');
+
+            try {
+
+                const respuesta = await fetch('/api/roles');
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudieron cargar los roles.');
+                }
+
+                const roles = await respuesta.json();
+
+                contenedor.innerHTML = '';
+
+                for (const rol of roles) {
+
+                    const esAdmin = rol.id === 1;
+
+                    const tarjeta = document.createElement('div');
+
+                    tarjeta.className = 'col-lg-6';
+
+                    tarjeta.innerHTML = `
+                                <div class="tarjeta-rol">
+
+                                    <div class="cabecera-rol">
+
+                                        <div class="icono-rol">
+                                            ${esAdmin ? '🛡️' : '👤'}
+                                        </div>
+
+                                        <div>
+
+                                            <h4 class="nombre-rol"></h4>
+
+                                            <small class="text-muted">
+                                                Rol del sistema · ID ${rol.id}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="fw-bold mb-3">
+                                        Funciones principales
+                                    </h6>
+
+                                    ${esAdmin ? `
+                                        <p>✓ Gestión de usuarios</p>
+                                        <p>✓ Consulta de estadísticas</p>
+                                        <p>✓ Acceso al centro de gestión</p>
+                                    ` : `
+                                        <p>✓ Acceso a su cuenta</p>
+                                        <p>✓ Consulta del centro de ayuda</p>
+                                        <p>✓ Acceso a la página del cliente</p>
+                                    `}
+
+                                    <div class="rol-protegido">
+                                        🔒 Rol protegido
+                                    </div>
+
+                                </div>
+                            `;
+
+                    tarjeta.querySelector('.nombre-rol')
+                        .textContent = rol.nombre;
+
+                    contenedor.appendChild(tarjeta);
+                }
+
+            } catch (error) {
+
+                contenedor.textContent = error.message;
+
+            }
+        }
+
+        cargarRoles();
+
     </script>
 }

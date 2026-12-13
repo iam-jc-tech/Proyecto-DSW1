@@ -1,0 +1,25 @@
+﻿@using Proyecto_dsw1.Models
+@model IEnumerable<FichaInformativa>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Armas cortas";
+}
+
+<link rel="stylesheet"
+      href="~/css/armas.css"
+      asp-append-version="true" />
+
+<section class="armas-hero">
+
+    <span>PROTECCIÓNTOTAL</span>
+
+    <h1>Armas cortas</h1>
+
+    <p>
+        Conocimiento, prevención y responsabilidad.
+    </p>
+
+</section>
+
+<partial name="_Galeria" model="Model" />

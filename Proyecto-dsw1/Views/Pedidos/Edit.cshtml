@@ -1,36 +1,411 @@
+@using Proyecto_dsw1.Models
 @model Pedido
+
 @{
     Layout = "_AdminLayout";
-    ViewData["Title"] = "Editar pedido";
+    ViewData["Title"] = "Detalle del pedido";
+
+    bool entregado = Model.estado == "Entregado";
+
+    bool puedeEntregar =
+        Model.estado == "Pendiente" ||
+        Model.estado == "Pagado" ||
+        Model.estado == "Enviado";
 }
 
-<div class="titulo-pagina">
-    <h2>Editar pedido</h2>
-</div>
+<style>
+    .detalle-pedido {
+        max-width: 950px;
+        margin: auto;
+    }
 
-<div class="card card-crud">
-    <div class="card-body">
-        <form id="frmCrud">
-            <partial name="_Form" model="Model" />
-            <hr />
-            <button type="submit" class="btn btn-warning">Guardar cambios</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
-        </form>
+    .detalle-banner {
+        background: linear-gradient(120deg, #111827, #263b55);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .detalle-card {
+        background: white;
+        padding: 25px;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+        .detalle-card label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+            display: block;
+        }
+
+    .detalle-dato {
+        background: #f8fafc;
+        padding: 13px;
+        border-radius: 8px;
+        color: #1e293b;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .detalle-total {
+        font-size: 32px;
+        color: #a58240;
+        font-weight: 800;
+    }
+
+    .detalle-estado {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+        .detalle-estado.pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .detalle-estado.entregado {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .detalle-estado.cancelado {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .detalle-estado.enviado,
+        .detalle-estado.pagado {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+    .entrega-confirmada {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        border-radius: 12px;
+        padding: 22px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: #166534;
+    }
+
+    .entrega-check {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        border-radius: 50%;
+        background: #16a34a;
+        color: white;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+    }
+
+    .btn-entregar {
+        background: #15803d;
+        color: white;
+        border: none;
+        padding: 13px 22px;
+        border-radius: 9px;
+        font-weight: 700;
+        transition: .25s;
+    }
+
+        .btn-entregar:hover {
+            background: #166534;
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="detalle-pedido">
+
+    <div class="detalle-banner">
+
+        <small style="color:#c5a059">
+            INFORMACIÓN DEL PEDIDO
+        </small>
+
+        <h2 class="mt-2">
+            @Model.numeroPedido
+        </h2>
+
+        <p class="mb-0">
+            Consulta y seguimiento del pedido.
+        </p>
+
     </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success
+            alert-dismissible fade show">
+
+            ✓ @TempData["Mensaje"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger
+            alert-dismissible fade show">
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+    <div class="detalle-card">
+
+        <h4 class="mb-4">Datos generales</h4>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <label>Cliente</label>
+
+                <div class="detalle-dato">
+                    @Model.usuario?.nombre
+                    @Model.usuario?.apellidos
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Correo electrónico</label>
+
+                <div class="detalle-dato">
+                    @Model.usuario?.correo
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Número de pedido</label>
+
+                <div class="detalle-dato">
+                    @Model.numeroPedido
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Fecha de registro</label>
+
+                <div class="detalle-dato">
+                    @Model.fechaPedido.ToString("dd/MM/yyyy HH:mm")
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Estado del pedido</label>
+
+                <div class="detalle-dato">
+
+                    <span class="detalle-estado @Model.estado.ToLowerInvariant()">
+
+                        @if (entregado)
+                        {
+                            <span class="me-1">✓</span>
+                        }
+
+                        @Model.estado
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <label>Condiciones aceptadas</label>
+
+                <div class="detalle-dato">
+                    @(Model.aceptaTerminosLegales ? "Sí" : "No")
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="detalle-card">
+
+        <label>Total del pedido</label>
+
+        <div class="detalle-total">
+            S/ @Model.total.ToString("N2")
+        </div>
+
+    </div>
+
+    <div class="detalle-card">
+
+        <h4 class="mb-3">
+            Seguimiento de entrega
+        </h4>
+
+        @if (entregado)
+        {
+            <div class="entrega-confirmada">
+
+                <div class="entrega-check">
+                    ✓
+                </div>
+
+                <div>
+
+                    <strong>Pedido entregado</strong>
+
+                    <p class="mb-0 mt-1">
+                        La entrega fue confirmada.
+                        El pedido permanece en el
+                        historial del cliente.
+                    </p>
+
+                </div>
+
+            </div>
+        }
+        else if (puedeEntregar)
+        {
+            <p class="text-muted">
+                Confirma esta operación cuando
+                el cliente haya recibido su pedido.
+            </p>
+
+            <button type="button"
+                    class="btn-entregar"
+                    data-bs-toggle="modal"
+                    data-bs-target="#modalEntrega">
+
+                ✓ Marcar como entregado
+
+            </button>
+        }
+        else
+        {
+            <div class="alert alert-secondary mb-0">
+                Este pedido no puede marcarse
+                como entregado debido a su estado actual.
+            </div>
+        }
+
+    </div>
+
+    <a asp-action="Index"
+       class="btn btn-dark px-4 py-2">
+
+        ← Volver a pedidos
+
+    </a>
+
 </div>
 
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-    <script>
-        Crud.formulario({
-            form: '#frmCrud',
-            api: '/api/pedidos',
-            id: @Model.Id,
-            volver: '@Url.Action("Index")',
-            selects: [
-                { nombre: 'usuarioId', api: '/api/usuarios', texto: u => `${u.nombre} (${u.correo})` },
-                { nombre: 'direccionEnvioId', api: '/api/direccionesenvio', texto: d => `${d.direccion} - ${d.ciudad}`, dependeDe: 'usuarioId', campoFiltro: 'usuarioId' }
-            ]
-        });
-    </script>
+@if (puedeEntregar)
+{
+    <div class="modal fade"
+         id="modalEntrega"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content"
+                 style="border-radius:16px">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Confirmar entrega
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <p>
+                        ¿Confirmas que el pedido
+                        <strong>@Model.numeroPedido</strong>
+                        fue entregado al cliente?
+                    </p>
+
+                    <p class="text-muted mb-0">
+                        El estado cambiará a Entregado
+                        y se conservará en el historial.
+                    </p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">
+
+                        Cancelar
+
+                    </button>
+
+                    <form asp-controller="Pedidos"
+                          asp-action="MarcarEntregado"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <button type="submit"
+                                class="btn btn-success">
+
+                            ✓ Confirmar entrega
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 }

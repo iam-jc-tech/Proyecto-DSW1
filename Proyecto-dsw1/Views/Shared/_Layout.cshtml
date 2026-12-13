@@ -1,49 +1,479 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Proyecto_dsw1</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Proyecto_dsw1.styles.css" asp-append-version="true" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] | ProtecciónTotal</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/cliente.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/inicio-cliente.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/tienda.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/portada.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/carrito.css"
+          asp-append-version="true" />
+
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Proyecto_dsw1</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+
+<body class="tienda-body"
+      data-catalogo="@Url.Action("Index", "Home")#catalogo"
+      data-usuario="@User.FindFirst(
+          System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+
+    <div class="tienda-top">
+
+        <div class="container">
+            Seguridad, confianza y prevención | Lima, Perú
+        </div>
+
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Proyecto_dsw1 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <header class="tienda-header">
+
+        <nav class="navbar navbar-expand-lg navbar-dark">
+
+            <div class="container">
+
+                <a class="navbar-brand tienda-marca"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    PROTECCIÓN<span>TOTAL</span>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuCliente"
+                        aria-controls="menuCliente"
+                        aria-expanded="false"
+                        aria-label="Abrir menú">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="menuCliente">
+
+                    <ul class="navbar-nav mx-auto">
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                Inicio
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               href="@Url.Action("Index", "Home")#categorias">
+
+                                Categorías
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               href="@Url.Action("Index", "Home")#catalogo">
+
+                                Catálogo
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               href="@Url.Content("~/Home/Armas")">
+
+                                Armas y seguridad
+
+                            </a>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Contacto">
+
+                                Contacto
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <div class="tienda-nav-acciones">
+
+                            <button type="button"
+                                    class="tienda-carrito-btn"
+                                    data-bs-toggle="offcanvas"
+                                    data-bs-target="#panelCarrito">
+
+                                🛒 Carrito
+
+                                <span id="contadorCarrito">0</span>
+
+                            </button>
+
+                            <div class="dropdown">
+
+                                <button type="button"
+                                        class="tienda-cuenta dropdown-toggle"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+
+                                    👤 @User.Identity.Name
+
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+
+                                    @if (User.IsInRole("Cliente"))
+                                    {
+                                        <li>
+
+                                            <a class="dropdown-item"
+                                               href="@Url.Content("~/Perfil/Index")">
+
+                                                Mi cuenta
+
+                                            </a>
+
+                                        </li>
+
+                                        <li>
+
+                                            <a class="dropdown-item"
+                                               href="@Url.Content("~/MisPedidos/Index")">
+
+                                                Mis pedidos
+
+                                            </a>
+
+                                        </li>
+
+                                        <li>
+
+                                            <a class="dropdown-item"
+                                               href="@Url.Content("~/Perfil/Seguridad")">
+
+                                                Seguridad
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+                                    @if (User.IsInRole("Administrador"))
+                                    {
+                                        <li>
+
+                                            <a class="dropdown-item"
+                                               asp-controller="Panel"
+                                               asp-action="Index">
+
+                                                Centro de gestión
+
+                                            </a>
+
+                                        </li>
+                                    }
+
+                                    <li>
+
+                                        <a class="dropdown-item"
+                                           asp-controller="Home"
+                                           asp-action="Contacto">
+
+                                            Centro de ayuda
+
+                                        </a>
+
+                                    </li>
+
+                                    <li>
+
+                                        <hr class="dropdown-divider" />
+
+                                    </li>
+
+                                    <li>
+
+                                        <form asp-controller="Home"
+                                              asp-action="CerrarSesion"
+                                              method="post">
+
+                                            <button type="submit"
+                                                    class="dropdown-item text-danger">
+
+                                                Cerrar sesión
+
+                                            </button>
+
+                                        </form>
+
+                                    </li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <a class="tienda-btn-dorado"
+                           asp-controller="Home"
+                           asp-action="Login">
+
+                            Iniciar sesión
+
+                        </a>
+                    }
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="tienda-main">
+
+        @RenderBody()
+
+    </main>
+
+    <div class="offcanvas offcanvas-end"
+         tabindex="-1"
+         id="panelCarrito">
+
+        <div class="offcanvas-header">
+
+            <h5 class="offcanvas-title">
+
+                Mi carrito
+
+            </h5>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Cerrar">
+
+            </button>
+
         </div>
+
+        <div class="offcanvas-body">
+
+            <div id="contenidoCarrito"></div>
+
+            <div id="accionesCarrito"
+                 style="display:none">
+
+                <div class="carrito-resumen">
+
+                    <span>Subtotal</span>
+
+                    <strong id="totalCarrito">
+
+                        S/ 0.00
+
+                    </strong>
+
+                </div>
+
+                <a asp-controller="Compra"
+                   asp-action="Index"
+                   class="tienda-btn-dorado w-100 text-center d-block my-3">
+
+                    Continuar con el pedido →
+
+                </a>
+
+                <button type="button"
+                        class="btn btn-outline-danger w-100"
+                        id="vaciarCarrito">
+
+                    Vaciar carrito
+
+                </button>
+
+            </div>
+
+            <a id="explorarCarrito"
+               href="@Url.Action("Index", "Home")#catalogo"
+               class="tienda-btn-dorado w-100 text-center"
+               style="display:none">
+
+                Explorar catálogo →
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="tiendaNotificacion"
+         class="tienda-notificacion"
+         role="status"
+         aria-live="polite">
+
+    </div>
+
+    <footer class="tienda-footer">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-5">
+
+                    <h4 class="tienda-marca">
+
+                        PROTECCIÓN<span>TOTAL</span>
+
+                    </h4>
+
+                    <p>
+                        Soluciones de protección personal,
+                        seguridad del hogar y prevención.
+                    </p>
+
+                    <p>
+                        Nuestro compromiso es promover
+                        una cultura de seguridad,
+                        confianza y responsabilidad.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-3">
+
+                    <h5>Explorar</h5>
+
+                    <a asp-controller="Home"
+                       asp-action="Index">
+
+                        Inicio
+
+                    </a>
+
+                    <a href="@Url.Action("Index", "Home")#catalogo">
+
+                        Catálogo
+
+                    </a>
+
+                    <a href="@Url.Action("Index", "Home")#categorias">
+
+                        Categorías
+
+                    </a>
+
+                    <a href="@Url.Content("~/Home/Armas")">
+
+                        Armas y seguridad
+
+                    </a>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <h5>Atención al cliente</h5>
+
+                    <a asp-controller="Home"
+                       asp-action="Contacto">
+
+                        Centro de ayuda
+
+                    </a>
+
+                    <p>📍 Lima, Perú</p>
+
+                    <p>Seguridad y prevención responsable.</p>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="tienda-footer-final">
+
+                <span>
+
+                    © @DateTime.Now.Year ProtecciónTotal.
+                    Todos los derechos reservados.
+
+                </span>
+
+                <span>
+
+                    Seguridad · Confianza · Responsabilidad
+
+                </span>
+
+            </div>
+
+        </div>
+
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
+
 </html>

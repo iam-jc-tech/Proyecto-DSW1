@@ -1,0 +1,191 @@
+﻿@using Proyecto_dsw1.Models
+@model Pedido
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Detalle del pedido";
+
+    var detalles = ViewBag.Detalles as List<DetallePedido>
+        ?? new List<DetallePedido>();
+
+    var pago = ViewBag.Pago as Pago;
+}
+
+<link rel="stylesheet"
+      href="~/css/mis-pedidos.css"
+      asp-append-version="true" />
+
+<section class="container pedidos-pagina">
+
+    <a asp-controller="MisPedidos"
+       asp-action="Index"
+       class="pedidos-volver">
+
+        ← Volver a mis pedidos
+
+    </a>
+
+    <div class="pedidos-encabezado">
+
+        <span>PROTECCIÓNTOTAL</span>
+
+        <h1>Detalle del pedido</h1>
+
+        <p>Pedido #@Model.numeroPedido</p>
+
+    </div>
+
+    <div class="pedido-detalle-grid">
+
+        <div>
+
+            <div class="pedido-tarjeta">
+
+                <div class="pedido-cabecera">
+
+                    <h3>Productos del pedido</h3>
+
+                    <span class="pedido-estado
+                        estado-@Model.estado.ToLowerInvariant()">
+
+                        @Model.estado
+
+                    </span>
+
+                </div>
+
+                @foreach (var detalle in detalles)
+                {
+                    var imagen = string.IsNullOrWhiteSpace(
+                        detalle.producto?.imagenUrl)
+                        ? "/images/sin-imagen.svg"
+                        : detalle.producto.imagenUrl;
+
+                    <div class="pedido-producto">
+
+                        <img src="@imagen"
+                             alt="@detalle.producto?.nombre"
+                             onerror="this.onerror=null;this.src='/images/sin-imagen.svg';" />
+
+                        <div class="pedido-producto-info">
+
+                            <h4>
+                                @detalle.producto?.nombre
+                            </h4>
+
+                            <p>
+                                Cantidad: @detalle.cantidad
+                            </p>
+
+                            <small>
+                                Precio unitario:
+                                S/ @detalle.precioUnitario.ToString("0.00")
+                            </small>
+
+                        </div>
+
+                        <strong>
+                            S/ @detalle.subtotal.ToString("0.00")
+                        </strong>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="pedido-tarjeta">
+
+                <h3>Dirección de entrega</h3>
+
+                @if (Model.direccionEnvio != null)
+                {
+                    <div class="pedido-informacion">
+
+                        <p>
+                            <strong>Dirección:</strong>
+                            @Model.direccionEnvio.direccion
+                        </p>
+
+                        <p>
+                            <strong>Ciudad / Distrito:</strong>
+                            @Model.direccionEnvio.ciudad
+                        </p>
+
+                        <p>
+                            <strong>Referencia:</strong>
+                            @Model.direccionEnvio.referencia
+                        </p>
+
+                        <p>
+                            <strong>Teléfono:</strong>
+                            @Model.direccionEnvio.telefono
+                        </p>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <div class="pedido-tarjeta">
+
+                <h3>Resumen del pedido</h3>
+
+                <div class="pedido-fila">
+                    <span>Número de pedido</span>
+                    <strong>@Model.numeroPedido</strong>
+                </div>
+
+                <div class="pedido-fila">
+                    <span>Fecha</span>
+                    <strong>
+                        @Model.fechaPedido.ToString("dd/MM/yyyy")
+                    </strong>
+                </div>
+
+                <div class="pedido-fila">
+                    <span>Estado</span>
+                    <strong>@Model.estado</strong>
+                </div>
+
+                <div class="pedido-fila">
+                    <span>Método de pago</span>
+                    <strong>
+                        @(pago?.metodoPago ?? "No registrado")
+                    </strong>
+                </div>
+
+                <div class="pedido-fila">
+                    <span>Estado del pago</span>
+                    <strong>
+                        @(pago?.estadoPago ?? "Pendiente")
+                    </strong>
+                </div>
+
+                <div class="pedido-fila pedido-fila-total">
+
+                    <span>Total</span>
+
+                    <strong>
+                        S/ @Model.total.ToString("0.00")
+                    </strong>
+
+                </div>
+
+                <a href="@Url.Action("Index", "Home")#catalogo"
+                   class="pedidos-boton pedidos-boton-completo">
+
+                    Continuar comprando →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

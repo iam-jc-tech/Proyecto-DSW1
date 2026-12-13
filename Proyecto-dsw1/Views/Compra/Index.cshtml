@@ -1,0 +1,231 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Finalizar compra";
+}
+
+<link rel="stylesheet"
+      href="~/css/compra.css"
+      asp-append-version="true" />
+
+<section class="compra-pagina container">
+
+    <div id="procesoCompra">
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="compra-volver">
+            ← Continuar explorando
+        </a>
+
+        <div class="compra-encabezado">
+            <span>PROTECCIÓNTOTAL</span>
+            <h1>Finalizar compra</h1>
+            <p>Completa los datos de tu pedido.</p>
+        </div>
+
+        <form id="formCompra"
+              asp-controller="Compra"
+              asp-action="Confirmar"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="compra-grid">
+
+                <div>
+
+                    <div class="compra-card">
+
+                        <h3>01. Datos del cliente</h3>
+
+                        <label>Nombre del cliente</label>
+
+                        <input class="form-control"
+                               value="@User.Identity?.Name"
+                               readonly />
+
+                    </div>
+
+                    <div class="compra-card">
+
+                        <h3>02. Dirección de entrega</h3>
+
+                        <label>Dirección exacta</label>
+
+                        <input name="direccion"
+                               class="form-control"
+                               maxlength="120"
+                               required />
+
+                        <label>Ciudad / Distrito</label>
+
+                        <input name="ciudad"
+                               class="form-control"
+                               maxlength="50"
+                               required />
+
+                        <label>Referencia</label>
+
+                        <input name="referencia"
+                               class="form-control"
+                               maxlength="100" />
+
+                        <label>Teléfono de contacto</label>
+
+                        <input name="telefono"
+                               class="form-control"
+                               type="tel"
+                               pattern="9[0-9]{8}"
+                               maxlength="9"
+                               required />
+
+                    </div>
+
+                    <div class="compra-card">
+
+                        <h3>03. Método de pago</h3>
+
+                        <label class="compra-metodo">
+                            <input type="radio"
+                                   name="metodoPago"
+                                   value="Tarjeta"
+                                   checked />
+
+                            Tarjeta de crédito o débito
+                        </label>
+
+                        <label class="compra-metodo">
+                            <input type="radio"
+                                   name="metodoPago"
+                                   value="Yape / Plin" />
+
+                            Yape / Plin
+                        </label>
+
+                        <label class="compra-metodo">
+                            <input type="radio"
+                                   name="metodoPago"
+                                   value="Contra entrega" />
+
+                            Pago contra entrega
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="compra-card compra-resumen">
+
+                        <h3>Resumen del pedido</h3>
+
+                        <div id="resumenCompra"></div>
+
+                        <hr />
+
+                        <div class="compra-total">
+
+                            <span>Total</span>
+
+                            <strong id="importeCompra">
+                                S/ 0.00
+                            </strong>
+
+                        </div>
+
+                        <label class="compra-terminos">
+
+                            <input type="checkbox"
+                                   name="aceptaTerminos"
+                                   required />
+
+                            Acepto las condiciones del pedido.
+
+                        </label>
+
+                        <button type="submit"
+                                id="confirmarCompra"
+                                class="compra-confirmar">
+
+                            Confirmar pedido
+
+                        </button>
+
+                        <div id="mensajeCompra"
+                             role="status"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div id="compraExitosa"
+         class="confirmacion-pedido"
+         hidden>
+
+        <div class="confirmacion-check">
+            ✓
+        </div>
+
+        <h1>¡Pedido confirmado!</h1>
+
+        <p>
+            Gracias por confiar en ProtecciónTotal,
+            @User.Identity?.Name.
+        </p>
+
+        <p>
+            Tu pedido se ha registrado correctamente.
+        </p>
+
+        <div class="confirmacion-datos">
+
+            <div>
+                <span>Número de pedido</span>
+                <strong id="pedidoNumero"></strong>
+            </div>
+
+            <div>
+                <span>Método de pago</span>
+                <strong id="pedidoMetodo"></strong>
+            </div>
+
+            <div>
+                <span>Estado</span>
+                <strong>Pedido recibido</strong>
+            </div>
+
+            <div>
+                <span>Total del pedido</span>
+                <strong id="pedidoTotal"></strong>
+            </div>
+
+        </div>
+
+        <a href="@Url.Action("Index", "Home")#catalogo"
+           class="compra-confirmar">
+
+            Continuar comprando →
+
+        </a>
+
+    </div>
+
+    <p class="text-center text-muted small mt-4">
+        Entorno académico · Sin cobros ni envíos reales.
+    </p>
+
+</section>
+
+@section Scripts {
+
+    <script src="~/js/compra.js"
+            asp-append-version="true"></script>
+
+}

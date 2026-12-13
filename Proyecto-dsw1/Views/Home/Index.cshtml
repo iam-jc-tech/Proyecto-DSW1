@@ -1,91 +1,506 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@using Proyecto_dsw1.Models
+@model IEnumerable<Producto>
 
 @{
-    Layout = null;
+    Layout = "_Layout";
+    ViewData["Title"] = "Inicio";
+
+    var categorias = ViewBag.Categorias as List<Categoria>
+        ?? new List<Categoria>();
+
+    var productos = Model?.ToList()
+        ?? new List<Producto>();
+
+    var iconos = new[] { "🛡️", "🏠", "🔦", "✚" };
 }
 
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seguridad & Protección | Equipos Legales</title>
-    <link href="~/css/misestilos.css" rel="stylesheet" />
-</head>
-<body>
-    <header>
-        <div class="contenedor-nav">
-            <nav class="barra-navegacion">
-                <a href="/Home/Index" class="logo">ProtecciónTotal</a>
-                <button class="boton-menu" id="botonMenu">&#9776;</button>
-                <ul class="menu-principal" id="menuPrincipal">
-                    <li><a href="/Home/Index">Inicio</a></li>
-                    <li><a href="/Productos">Productos</a></li>
-                    <li><a href="/Home/Contacto">Contacto</a></li>
-                    <li><a href="/Home/Login">Iniciar Sesión</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+<section id="portadaPrincipal"
+         class="carousel slide carousel-fade portada-premium"
+         data-bs-ride="carousel"
+         data-bs-interval="6000">
 
-    <section class="banner">
-        <div class="contenido-banner">
-            <h1>Bienvenido a Protección Total</h1>
-            <p>Tu fuente confiable para equipos de seguridad y protección personal legal. Ofrecemos productos certificados y autorizados para tu tranquilidad y la de tu familia.</p>
-            <a href="/Productos" class="boton-principal">Ver Productos</a>
-        </div>
-    </section>
+    <div class="carousel-indicators">
+        <button type="button"
+                data-bs-target="#portadaPrincipal"
+                data-bs-slide-to="0"
+                class="active"
+                aria-label="Banner 1"></button>
 
-    <div class="aviso-legal">
-        <h4>⚠️ Aviso Importante</h4>
-        <p>Todos los productos que comercializamos son de uso legal y regulado. El uso indebido de cualquier equipo de seguridad puede ser peligroso e ilegal. Cumplimos con todas las normativas vigentes en el país. Vendemos armas de fuego, municiones y artículos certificados por sucamen.</p>
+        <button type="button"
+                data-bs-target="#portadaPrincipal"
+                data-bs-slide-to="1"
+                aria-label="Banner 2"></button>
+
+        <button type="button"
+                data-bs-target="#portadaPrincipal"
+                data-bs-slide-to="2"
+                aria-label="Banner 3"></button>
     </div>
 
-    <section class="seccion-categorias">
-        <h2>Nuestras Categorías</h2>
-        <div class="cuadricula-categorias">
-            <div class="tarjeta-categoria">
-                <h3>🔒 Protección Personal</h3>
-                <p>Alarmas personales, gas pimienta autorizado, y dispositivos de seguridad aprobados por las autoridades.</p>
+    <div class="carousel-inner">
+
+        <div class="carousel-item active">
+
+            <div class="banner-premium banner-proteccion">
+
+                <div class="container">
+
+                    <div class="banner-texto">
+
+                        <span class="banner-etiqueta">
+                            PROTECCIÓN · SEGURIDAD · RESPONSABILIDAD
+                        </span>
+
+                        <h1>
+                            Seguridad con
+                            <span>responsabilidad.</span>
+                        </h1>
+
+                        <p>
+                            Conoce nuestras soluciones de protección
+                            y descubre la importancia de una cultura
+                            de seguridad responsable.
+                        </p>
+
+                        <a href="#normativa"
+                           class="tienda-btn-dorado">
+                            Información sobre armas →
+                        </a>
+
+                    </div>
+
+                </div>
+
             </div>
-            <div class="tarjeta-categoria">
-                <h3>🏠 Seguridad para el Hogar</h3>
-                <p>Cámaras de vigilancia, cerraduras inteligentes, sistemas de alarma y detectores de movimiento.</p>
-            </div>
-            <div class="tarjeta-categoria">
-                <h3>🎒 Equipo de Autodefensa Legal</h3>
-                <p>Herramientas y dispositivos no letales diseñados para protección propia sin riesgo de lesiones graves.</p>
-            </div>
-            <div class="tarjeta-categoria">
-                <h3>📋 Artículos de Prevención</h3>
-                <p>Botiquines de emergencia, linternas tácticas, y kits de seguridad para situaciones imprevistas.</p>
-            </div>
+
         </div>
-    </section>
 
-    <footer>
-        <p>&copy; 2026 Protección Total. Todos los derechos reservados.</p>
-        <p>Comercializando productos legales y certificados | Cumpliendo con la normativa vigente en Perú</p>
-    </footer>
+        <div class="carousel-item">
 
-    <script>
-            const botonMenu = document.getElementById('botonMenu');
-            const menuPrincipal = document.getElementById('menuPrincipal');
+            <div class="banner-premium banner-seguridad">
 
-            botonMenu.addEventListener('click', () => {
-                menuPrincipal.classList.toggle('activo');
-            });
+                <div class="container">
 
-            const enlacesMenu = menuPrincipal.querySelectorAll('a');
-            enlacesMenu.forEach(enlace => {
-                enlace.addEventListener('click', () => {
-                    menuPrincipal.classList.remove('activo');
-                });
-            });
-    </script>
-</body>
-</html>
+                    <div class="banner-texto">
+
+                        <span class="banner-etiqueta">
+                            INFORMACIÓN Y RESPONSABILIDAD
+                        </span>
+
+                        <h1>
+                            Conoce tus
+                            <span>responsabilidades.</span>
+                        </h1>
+
+                        <p>
+                            Información académica sobre armas,
+                            licencias, almacenamiento seguro
+                            y normativa vigente en el Perú.
+                        </p>
+
+                        <a href="#normativa"
+                           class="tienda-btn-dorado">
+                            Conocer más →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="carousel-item">
+
+            <div class="banner-premium banner-emergencias">
+
+                <div class="container">
+
+                    <div class="banner-texto">
+
+                        <span class="banner-etiqueta">
+                            PREVENCIÓN Y PREPARACIÓN
+                        </span>
+
+                        <h1>
+                            Preparados para
+                            <span>cada situación.</span>
+                        </h1>
+
+                        <p>
+                            Equipamiento de emergencia, primeros
+                            auxilios y protección para tu hogar.
+                        </p>
+
+                        <a href="#categorias"
+                           class="tienda-btn-dorado">
+                            Ver categorías →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="carousel-control-prev"
+            type="button"
+            data-bs-target="#portadaPrincipal"
+            data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Anterior</span>
+
+    </button>
+
+    <button class="carousel-control-next"
+            type="button"
+            data-bs-target="#portadaPrincipal"
+            data-bs-slide="next">
+
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Siguiente</span>
+
+    </button>
+
+</section>
+
+<section class="franja-confianza">
+
+    <div class="container">
+
+        <div class="franja-grid">
+
+            <div>
+                <span>🛡️</span>
+                <strong>Seguridad responsable</strong>
+                <small>Compromiso con la prevención</small>
+            </div>
+
+            <div>
+                <span>⚖️</span>
+                <strong>Información normativa</strong>
+                <small>Conoce tus responsabilidades</small>
+            </div>
+
+            <div>
+                <span>🔒</span>
+                <strong>Cuenta protegida</strong>
+                <small>Acceso seguro al sistema</small>
+            </div>
+
+            <div>
+                <span>💬</span>
+                <strong>Atención al cliente</strong>
+                <small>Estamos para ayudarte</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tienda-seccion container"
+         id="categorias">
+
+    <div class="tienda-titulo revelar">
+
+        <span>EXPLORA PROTECCIÓNTOTAL</span>
+
+        <h2>Nuestras categorías</h2>
+
+        <p>
+            Encuentra soluciones para tus necesidades
+            de seguridad y protección.
+        </p>
+
+    </div>
+
+    <div class="tienda-categorias">
+
+        @for (int i = 0; i < categorias.Count; i++)
+        {
+            var categoria = categorias[i];
+
+            <button type="button"
+                    class="tienda-categoria revelar"
+                    data-filtro="@categoria.Id">
+
+                <div class="tienda-categoria-icono">
+                    @iconos[i % iconos.Length]
+                </div>
+
+                <h3>@categoria.nombre</h3>
+
+                <p>@categoria.descripcion</p>
+
+                <span class="categoria-flecha">→</span>
+
+            </button>
+        }
+
+    </div>
+
+</section>
+
+<section class="normativa-seccion" id="normativa">
+
+    <div class="container">
+
+        <div class="normativa-grid">
+
+            <div class="normativa-texto">
+
+                <span class="banner-etiqueta">
+                    CENTRO DE INFORMACIÓN
+                </span>
+
+                <h2>
+                    Armas y seguridad
+                    <span>responsable.</span>
+                </h2>
+
+                <p>
+                    La tenencia y el uso de armas de fuego
+                    implican responsabilidades legales y
+                    medidas de seguridad.
+                </p>
+
+                <p>
+                    Consulta información oficial sobre
+                    licencias, obligaciones y normativa
+                    aplicable en el Perú.
+                </p>
+
+                <a href="https://www.gob.pe/sucamec"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="tienda-btn-dorado">
+
+                    Consultar SUCAMEC ↗
+
+                </a>
+
+            </div>
+
+            <div class="normativa-tarjetas">
+
+                <article>
+                    <span>⚖️</span>
+                    <h3>Normativa legal</h3>
+                    <p>
+                        Información sobre la regulación
+                        de armas de uso civil.
+                    </p>
+                </article>
+
+                <article>
+                    <span>📋</span>
+                    <h3>Licencias y permisos</h3>
+                    <p>
+                        Información oficial sobre
+                        autorizaciones y obligaciones.
+                    </p>
+                </article>
+
+                <article>
+                    <span>🔐</span>
+                    <h3>Almacenamiento seguro</h3>
+                    <p>
+                        Prevención de accidentes y
+                        acceso no autorizado.
+                    </p>
+                </article>
+
+                <article>
+                    <span>🛡️</span>
+                    <h3>Responsabilidad</h3>
+                    <p>
+                        Cultura de seguridad y
+                        prevención de riesgos.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="tienda-catalogo" id="catalogo">
+
+    <div class="container tienda-seccion">
+
+        <div class="tienda-titulo revelar">
+
+            <span>CATÁLOGO PROTECCIÓNTOTAL</span>
+
+            <h2>Equipamiento de protección</h2>
+
+            <p>
+                Explora nuestros productos de seguridad
+                y prevención.
+            </p>
+
+        </div>
+
+        <div class="tienda-filtros">
+
+            <input type="search"
+                   id="buscarProducto"
+                   placeholder="Buscar por nombre o código..."
+                   class="form-control"
+                   aria-label="Buscar productos" />
+
+            <select id="filtroCategoria"
+                    class="form-select">
+
+                <option value="todos">
+                    Todas las categorías
+                </option>
+
+                @foreach (var categoria in categorias)
+                {
+                    <option value="@categoria.Id">
+                        @categoria.nombre
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <div class="tienda-resultados">
+
+            <span id="cantidadResultados">
+                @productos.Count productos encontrados
+            </span>
+
+        </div>
+
+        <div class="tienda-productos" id="listaProductos">
+
+            @foreach (var producto in productos)
+            {
+                var imagen = string.IsNullOrWhiteSpace(
+                    producto.imagenUrl)
+                    ? "/images/sin-imagen.svg"
+                    : producto.imagenUrl;
+
+                <article class="tienda-producto revelar"
+                         data-categoria="@producto.categoriaId"
+                         data-nombre="@producto.nombre"
+                         data-sku="@producto.sku"
+                         data-compra-permitida="@(CatalogoPermitido.EsPermitido(producto) ? "true" : "false")">
+
+                    <div class="tienda-producto-imagen">
+
+                        <img src="@imagen"
+                             alt="@producto.nombre"
+                             loading="lazy"
+                             class="imagen-catalogo"
+                             onerror="this.onerror=null;this.src='/images/sin-imagen.svg';" />
+
+                        @if (producto.stock > 0)
+                        {
+                            <span class="producto-disponible">
+                                Disponible
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="producto-agotado">
+                                Agotado
+                            </span>
+                        }
+
+                    </div>
+
+                    <div class="tienda-producto-info">
+
+                        <small class="producto-categoria">
+                            @producto.categoria?.nombre
+                        </small>
+
+                        <h3>@producto.nombre</h3>
+
+                        <p>@producto.descripcion</p>
+
+                        <small class="producto-sku">
+                            SKU: @producto.sku
+                        </small>
+
+                        <div class="producto-precio">
+
+                            <strong>
+                                S/ @producto.precio.ToString("0.00",
+                                                                                                    System.Globalization.CultureInfo.InvariantCulture)
+                            </strong>
+
+                            <small>
+                                Stock: @producto.stock
+                            </small>
+
+                        </div>
+
+                        @if (producto.stock > 0 && CatalogoPermitido.EsPermitido(producto))
+                        {
+                            <button type="button"
+                                    class="producto-boton agregar-carrito"
+                                    data-compra-permitida="@(CatalogoPermitido.EsPermitido(producto) ? "true" : "false")"
+                                    data-id="@producto.Id"
+                                    data-nombre="@producto.nombre"
+                                    data-stock="@producto.stock"
+                                    data-precio="@producto.precio.ToString(
+                                        System.Globalization.CultureInfo.InvariantCulture)">
+
+                                + Agregar al carrito
+
+                            </button>
+                        }
+                        else
+                        {
+                            <button class="producto-boton"
+                                    disabled>
+
+                                @(producto.stock <= 0 ? "Sin disponibilidad" : "Solo información")
+
+                            </button>
+                        }
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+
+        <div id="sinResultados"
+             class="tienda-vacio"
+             hidden>
+
+            <h3>No encontramos productos</h3>
+
+            <p>Prueba con otra búsqueda o categoría.</p>
+
+            <button type="button"
+                    id="limpiarFiltros"
+                    class="tienda-btn-dorado">
+
+                Ver todos los productos
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>

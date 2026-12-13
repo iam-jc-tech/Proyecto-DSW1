@@ -1,67 +1,303 @@
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+
 @{
-    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
-    string Activo(string c) => controlador == c ? "active" : "";
+    var controlador =
+        ViewContext.RouteData.Values["controller"]?.ToString();
+
+    string Activo(string nombre)
+        => controlador == nombre ? "active" : "";
+
+    var token = Antiforgery
+        .GetAndStoreTokens(Context).RequestToken;
+
+    var seccion = controlador switch
+    {
+        "Panel" => "Resumen general",
+        "Usuarios" => "Gestión de usuarios",
+        "Roles" => "Roles y permisos",
+        "Categorias" => "Categorías",
+        "Productos" => "Catálogo académico",
+        "DireccionesEnvio" => "Direcciones",
+        "Pedidos" => "Pedidos de prueba",
+        "DetallesPedido" => "Detalles de pedido",
+        "Pagos" => "Pagos de prueba",
+        _ => "Centro de gestión"
+    };
 }
+
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Panel ProtecciónTotal</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
-</head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-        <div class="container-fluid">
-            <a class="navbar-brand" asp-controller="Panel" asp-action="Index">ProtecciónTotal · Admin</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin"
-                    aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menuAdmin">
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item @Activo("Categorias")" asp-controller="Categorias" asp-action="Index">Categorías</a></li>
-                            <li><a class="dropdown-item @Activo("Productos")" asp-controller="Productos" asp-action="Index">Productos</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Clientes</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item @Activo("Usuarios")" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
-                            <li><a class="dropdown-item @Activo("Roles")" asp-controller="Roles" asp-action="Index">Roles</a></li>
-                            <li><a class="dropdown-item @Activo("DireccionesEnvio")" asp-controller="DireccionesEnvio" asp-action="Index">Direcciones de envío</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Ventas</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item @Activo("Pedidos")" asp-controller="Pedidos" asp-action="Index">Pedidos</a></li>
-                            <li><a class="dropdown-item @Activo("DetallesPedido")" asp-controller="DetallesPedido" asp-action="Index">Detalles de pedido</a></li>
-                            <li><a class="dropdown-item @Activo("Pagos")" asp-controller="Pagos" asp-action="Index">Pagos</a></li>
-                        </ul>
-                    </li>
-                </ul>
-                <a class="btn btn-outline-light btn-sm" asp-controller="Home" asp-action="Index">Ir a la tienda</a>
-            </div>
-        </div>
-    </nav>
 
-    <div class="container pb-5">
-        <div id="mensajes"></div>
-        @RenderBody()
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="csrf-token" content="@token" />
+
+    <title>@seccion | ProtecciónTotal</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/panel-admin.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/gestion-admin.css"
+          asp-append-version="true" />
+
+</head>
+
+<body>
+
+    <div class="gestion-wrapper">
+
+        <aside class="gestion-sidebar" id="sidebar">
+
+            <div class="gestion-brand">
+
+                <h4>PROTECCIÓN<span>TOTAL</span></h4>
+
+                <small>CENTRO DE GESTIÓN</small>
+
+            </div>
+
+            <nav class="gestion-menu">
+
+                <p class="gestion-menu-title">
+                    GENERAL
+                </p>
+
+                <a class="@Activo("Panel")"
+                   asp-controller="Panel"
+                   asp-action="Index">
+
+                    <span>▦</span>
+                    Resumen general
+
+                </a>
+
+                <p class="gestion-menu-title">
+                    CATÁLOGO ACADÉMICO
+                </p>
+
+                <a class="@Activo("Categorias")"
+                   asp-controller="Categorias"
+                   asp-action="Index">
+
+                    <span>▤</span>
+                    Categorías
+
+                </a>
+
+                <a class="@Activo("Productos")"
+                   asp-controller="Productos"
+                   asp-action="Index">
+
+                    <span>▣</span>
+                    Productos
+
+                </a>
+
+                <p class="gestion-menu-title">
+                    CUENTAS Y SEGURIDAD
+                </p>
+
+                <a class="@Activo("Usuarios")"
+                   asp-controller="Usuarios"
+                   asp-action="Index">
+
+                    <span>♙</span>
+                    Usuarios
+
+                </a>
+
+                <a class="@Activo("Roles")"
+                   asp-controller="Roles"
+                   asp-action="Index">
+
+                    <span>◇</span>
+                    Roles y permisos
+
+                </a>
+
+                <a class="@Activo("DireccionesEnvio")"
+                   asp-controller="DireccionesEnvio"
+                   asp-action="Index">
+
+                    <span>⌖</span>
+                    Direcciones
+
+                </a>
+
+                <p class="gestion-menu-title">
+                    OPERACIONES DE PRUEBA
+                </p>
+
+                <a class="@Activo("Pedidos")"
+                   asp-controller="Pedidos"
+                   asp-action="Index">
+
+                    <span>▧</span>
+                    Pedidos
+
+                </a>
+
+                <a class="@Activo("DetallesPedido")"
+                   asp-controller="DetallesPedido"
+                   asp-action="Index">
+
+                    <span>☷</span>
+                    Detalles de pedido
+
+                </a>
+
+                <a class="@Activo("Pagos")"
+                   asp-controller="Pagos"
+                   asp-action="Index">
+
+                    <span>▱</span>
+                    Pagos
+
+                </a>
+
+            </nav>
+
+            <div class="gestion-sidebar-bottom">
+
+                <form asp-controller="Home"
+                      asp-action="CerrarSesion"
+                      method="post">
+
+                    <button type="submit"
+                            class="gestion-logout">
+
+                        ↪ Cerrar sesión
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+        <div class="gestion-main">
+
+            <header class="gestion-topbar">
+
+                <button type="button"
+                        id="menuToggle"
+                        class="gestion-toggle"
+                        aria-label="Abrir menú"
+                        aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+                <div class="gestion-breadcrumb">
+
+                    <a asp-controller="Panel"
+                       asp-action="Index">
+
+                        Inicio
+
+                    </a>
+
+                    <span>/</span>
+
+                    <strong>@seccion</strong>
+
+                </div>
+
+                <div class="gestion-user">
+
+                    <div class="gestion-avatar">
+                        A
+                    </div>
+
+                    <div>
+
+                        <strong>@User.Identity?.Name</strong>
+
+                        <small>Administrador</small>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="gestion-content">
+
+                <div id="mensajes"></div>
+
+                @if (controlador != "Panel")
+                {
+                    <a asp-controller="Panel"
+                       asp-action="Index"
+                       class="gestion-back">
+
+                        ← Volver al resumen
+
+                    </a>
+                }
+
+                @RenderBody()
+
+            </main>
+
+            <footer class="gestion-footer">
+
+                &copy; @DateTime.Now.Year ProtecciónTotal
+                · Seguridad y prevención
+                · Proyecto académico
+
+            </footer>
+
+        </div>
+
     </div>
 
-    <footer class="text-center text-muted small py-3 border-top bg-white">
-        &copy; @DateTime.Now.Year - ProtecciónTotal · Panel de administración
-    </footer>
-
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/crud.js" asp-append-version="true"></script>
+
+    <script src="~/js/seguridad.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/crud.js"
+            asp-append-version="true"></script>
+
+    <script>
+
+        const menuToggle =
+            document.getElementById('menuToggle');
+
+        menuToggle.addEventListener('click', () => {
+
+            const visible = document
+                .getElementById('sidebar')
+                .classList.toggle('visible');
+
+            menuToggle.setAttribute(
+                'aria-expanded', visible);
+
+        });
+
+    </script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
+
 </html>
