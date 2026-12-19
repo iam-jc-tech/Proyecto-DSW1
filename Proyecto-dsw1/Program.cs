@@ -1,7 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using Proyecto_dsw1.Data;
 using Proyecto_dsw1.Repositories;
+using Proyecto_dsw1.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +33,44 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped(
     typeof(IRepository<>),
     typeof(Repository<>));
+
+// Repositorio con procedimientos almacenados (ADO.NET)
+builder.Services.AddScoped<ProductoRepository>();
+
+// ==========================================
+// gRPC
+// ==========================================
+
+builder.Services.AddGrpc();
+
+// ==========================================
+// CORS = Orígenes permitidos
+// ==========================================
+
+builder.Services.AddCors(options =>
+    options.AddPolicy("AllowAll", policy =>
+    {
+        policy.AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowAnyOrigin();
+    })
+);
+
+// ==========================================
+// SWAGGER (documentación de la API REST)
+// ==========================================
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(config =>
+{
+    config.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Version = "v1",
+        Title = "ProteccionTotal API"
+    });
+    // Evita conflictos de nombres entre clases con el mismo nombre
+    config.CustomSchemaIds(t => t.FullName);
+});
 
 // ==========================================
 // PROTECCIÓN ANTIFALSIFICACIÓN
@@ -140,12 +180,23 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+else
+{
+    // Swagger disponible en /swagger (solo en desarrollo)
+    app.UseSwagger();
+    app.UseSwaggerUI(config =>
+    {
+        config.SwaggerEndpoint("/swagger/v1/swagger.json", "ProteccionTotal API v1");
+    });
+}
 
 app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 
 app.UseRouting();
+
+app.UseCors("AllowAll");
 
 app.UseAuthentication();
 
@@ -156,5 +207,8 @@ app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Login}/{id?}");
+
+// Servicio gRPC (usar https://localhost:7188 con HTTP/2)
+app.MapGrpcService<ProductoGrpcService>();
 
 app.Run();
