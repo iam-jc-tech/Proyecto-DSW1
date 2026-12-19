@@ -262,3 +262,117 @@ BEGIN
 	ORDER BY YEAR(pe.fechaPedido), MONTH(pe.fechaPedido)
 END
 GO
+
+-- =====================================================
+-- Procedimientos almacenados del CHAT EN VIVO
+-- (cliente <-> administrador, sobre Productos y Pedidos)
+-- =====================================================
+
+IF OBJECT_ID('dbo.sp_chat_guardar_mensaje', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_chat_guardar_mensaje;
+GO
+
+CREATE PROCEDURE sp_chat_guardar_mensaje
+(
+	@clienteId INT,
+	@tipo NVARCHAR(20),          /* Producto | Pedido */
+	@referenciaId INT,           /* Id del producto o del pedido */
+	@emisorId INT,
+	@emisorRol NVARCHAR(20),     /* Cliente | Administrador */
+	@emisorNombre NVARCHAR(100),
+	@texto NVARCHAR(500)
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	INSERT INTO MensajeChat(clienteId, tipo, referenciaId, emisorId, emisorRol,
+	                        emisorNombre, texto, fechaEnvio, leido)
+	VALUES (@clienteId, @tipo, @referenciaId, @emisorId, @emisorRol,
+	        @emisorNombre, @texto, GETDATE(), 0);
+	/* Devuelve el mensaje guardado */
+	SELECT Id, clienteId, tipo, referenciaId, emisorId, emisorRol,
+	       emisorNombre, texto, fechaEnvio, leido
+	FROM MensajeChat
+	WHERE Id = CAST(SCOPE_IDENTITY() AS INT);
+END
+GO
+
+IF OBJECT_ID('dbo.sp_chat_listar_mensajes', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_chat_listar_mensajes;
+GO
+
+CREATE PROCEDURE sp_chat_listar_mensajes
+(
+	@clienteId INT,
+	@tipo NVARCHAR(20),
+	@referenciaId INT
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	/* Historial de una conversación, del más antiguo al más reciente */
+	SELECT Id, clienteId, tipo, referenciaId, emisorId, emisorRol,
+	       emisorNombre, texto, fechaEnvio, leido
+	FROM MensajeChat
+	WHERE clienteId = @clienteId AND tipo = @tipo AND referenciaId = @referenciaId
+	ORDER BY fechaEnvio, Id
+END
+GO
+
+IF OBJECT_ID('dbo.sp_chat_listar_conversaciones', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_chat_listar_conversaciones;
+GO
+
+CREATE PROCEDURE sp_chat_listar_conversaciones
+(
+	@clienteId INT = NULL,      /* NULL = todas (administrador) */
+	@lectorRol NVARCHAR(20) = 'Administrador'
+)
+AS
+BEGIN
+	SET NOCOUNT ON
+	/* Una fila por conversación con su último mensaje y los no leídos */
+	;WITH ultimos AS
+	(
+		SELECT m.*,
+		       ROW_NUMBER() OVER (PARTITION BY m.clienteId, m.tipo, m.referenciaId
+		                          ORDER BY m.fechaEnvio DESC, m.Id DESC) AS fila
+		FROM MensajeChat m
+		WHERE @clienteId IS NULL OR m.clienteId = @clienteId
+	)
+	SELECT u.clienteId,
+	       CONCAT(c.nombre, ' ', c.apellidos) AS clienteNombre,
+	       u.tipo,
+	       u.referenciaId,
+	       CASE WHEN u.tipo = 'Producto' THEN ISNULL(p.nombre, 'Producto eliminado')
+	            ELSE ISNULL('Pedido ' + pe.numeroPedido, 'Pedido eliminado') END AS referenciaNombre,
+	       u.texto AS ultimoMensaje,
+	       u.emisorRol AS ultimoEmisorRol,
+	       u.fechaEnvio AS ultimaFecha,
+	       (SELECT COUNT(*) FROM MensajeChat x
+	        WHERE x.clienteId = u.clienteId AND x.tipo = u.tipo
+	          AND x.referenciaId = u.referenciaId
+	          AND x.leido = 0 AND x.emisorRol <> @lectorRol) AS noLeidos
+	FROM ultimos u
+	INNER JOIN Usuarios c ON c.Id = u.clienteId
+	LEFT JOIN Producto p ON u.tipo = 'Producto' AND p.Id = u.referenciaId
+	LEFT JOIN Pedido pe ON u.tipo = 'Pedido' AND pe.Id = u.referenciaId
+	WHERE u.fila = 1
+	ORDER BY u.fechaEnvio DESC
+END
+GO
+
+IF OBJECT_ID('dbo.sp_chat_marcar_leidos', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_chat_marcar_leidos;
+GO
+
+CREATE PROCEDURE sp_chat_marcar_leidos
+(
+	@clienteId INT,
+	@tipo NVARCHAR(20),
+	@referenciaId INT,
+	@lectorRol NVARCHAR(20)     /* marca como leídos los mensajes del OTRO rol */
+)
+AS
+BEGIN
+	UPDATE MensajeChat SET leido = 1
+	WHERE clienteId = @clienteId AND tipo = @tipo AND referenciaId = @referenciaId
+	  AND emisorRol <> @lectorRol AND leido = 0
+END
+GO

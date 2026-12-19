@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using Proyecto_dsw1.Data;
+using Proyecto_dsw1.Hubs;
 using Proyecto_dsw1.Repositories;
 using Proyecto_dsw1.Services;
 
@@ -39,6 +40,14 @@ builder.Services.AddScoped<ProductoRepository>();
 
 // Repositorio de los gráficos (Productos y Pedidos) con procedimientos almacenados
 builder.Services.AddScoped<GraficoRepository>();
+
+// ==========================================
+// CHAT EN VIVO (SignalR + procedimientos almacenados)
+// ==========================================
+
+builder.Services.AddSignalR();
+builder.Services.AddScoped<ChatRepository>();
+builder.Services.AddScoped<ChatService>();
 
 // ==========================================
 // gRPC
@@ -217,5 +226,8 @@ app.MapControllerRoute(
 
 // Servicio gRPC (usar https://localhost:7188 con HTTP/2)
 app.MapGrpcService<ProductoGrpcService>();
+
+// Chat en vivo (SignalR): el navegador se conecta a /chatHub
+app.MapHub<ChatHub>("/chatHub");
 
 app.Run();

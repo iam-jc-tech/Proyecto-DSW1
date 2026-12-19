@@ -21,6 +21,9 @@ namespace Proyecto_dsw1.Data
 
         public DbSet<FichaInformativa> FichaInformativa { get; set; }
 
+        // Chat en vivo (cliente <-> administrador)
+        public DbSet<MensajeChat> MensajeChat { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -96,6 +99,18 @@ namespace Proyecto_dsw1.Data
                 .WithMany()
                 .HasForeignKey(pg => pg.pedidoId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<MensajeChat>()
+                .ToTable("MensajeChat");
+
+            modelBuilder.Entity<MensajeChat>()
+                .HasOne(m => m.cliente)
+                .WithMany()
+                .HasForeignKey(m => m.clienteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<MensajeChat>()
+                .HasIndex(m => new { m.clienteId, m.tipo, m.referenciaId });
 
             modelBuilder.Entity<FichaInformativa>()
                 .ToTable("FichaInformativa");

@@ -27,6 +27,7 @@
         "Pedidos" => "Pedidos de prueba",
         "DetallesPedido" => "Detalles de pedido",
         "Pagos" => "Pagos de prueba",
+        "Chat" => "Chat en vivo",
         _ => "Centro de gestión"
     };
 }
@@ -174,6 +175,19 @@
 
                     <span>▱</span>
                     Pagos
+
+                </a>
+
+                <p class="gestion-menu-title">
+                    ATENCIÓN AL CLIENTE
+                </p>
+
+                <a class="@Activo("Chat")"
+                   asp-controller="Chat"
+                   asp-action="Index">
+
+                    <span>✉</span>
+                    Chat en vivo
 
                 </a>
 

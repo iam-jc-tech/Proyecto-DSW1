@@ -476,6 +476,19 @@
                             </button>
                         }
 
+                        @if (User.IsInRole("Cliente"))
+                        {
+                            <a asp-controller="Chat"
+                               asp-action="Conversacion"
+                               asp-route-tipo="Producto"
+                               asp-route-id="@producto.Id"
+                               style="display:block;text-align:center;margin-top:8px;font-size:14px;color:#c5a059;font-weight:600;text-decoration:none;">
+
+                                💬 Consultar al administrador
+
+                            </a>
+                        }
+
                     </div>
 
                 </article>

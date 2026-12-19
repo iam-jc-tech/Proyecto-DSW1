@@ -330,6 +330,16 @@
 
     </a>
 
+    <a asp-controller="Chat"
+       asp-action="Index"
+       asp-route-tipo="Pedido"
+       asp-route-id="@Model.Id"
+       class="btn btn-outline-dark px-4 py-2 ms-2">
+
+        Chat con el cliente
+
+    </a>
+
 </div>
 
 @if (puedeEntregar)

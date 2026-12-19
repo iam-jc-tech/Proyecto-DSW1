@@ -175,6 +175,16 @@
 
                 </div>
 
+                <a asp-controller="Chat"
+                   asp-action="Conversacion"
+                   asp-route-tipo="Pedido"
+                   asp-route-id="@Model.Id"
+                   class="pedidos-boton pedidos-boton-completo mb-2">
+
+                    Chat del pedido (habla con el administrador)
+
+                </a>
+
                 <a href="@Url.Action("Index", "Home")#catalogo"
                    class="pedidos-boton pedidos-boton-completo">
 

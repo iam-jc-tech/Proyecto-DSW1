@@ -263,5 +263,61 @@ namespace Proyecto_dsw1.Data
                 correlativo++;
             }
         }
+
+        // Mensajes de ejemplo del chat en vivo (solo si no hay ninguno)
+        public static async Task CargarChatAsync(AppDbContext context)
+        {
+            if (await context.MensajeChat.AnyAsync())
+                return;
+
+            var cliente = await context.Usuarios
+                .FirstOrDefaultAsync(u => u.correo == "cliente@protecciontotal.pe");
+            var admin = await context.Usuarios
+                .Where(u => u.RolId == 1 && u.activo)
+                .OrderBy(u => u.Id)
+                .FirstOrDefaultAsync();
+            var producto = await context.Producto.FirstOrDefaultAsync(p => p.sku == "PP-002");
+
+            if (cliente == null || admin == null || producto == null)
+                return;
+
+            string nombreCliente = cliente.nombre + " " + cliente.apellidos;
+            string nombreAdmin = admin.nombre + " " + admin.apellidos;
+            var ahora = DateTime.Now;
+
+            context.MensajeChat.AddRange(
+                new MensajeChat
+                {
+                    clienteId = cliente.Id, tipo = "Producto", referenciaId = producto.Id,
+                    emisorId = cliente.Id, emisorRol = "Cliente", emisorNombre = nombreCliente,
+                    texto = "Hola, ¿los guantes de protección vienen en talla L?",
+                    fechaEnvio = ahora.AddMinutes(-30), leido = true
+                },
+                new MensajeChat
+                {
+                    clienteId = cliente.Id, tipo = "Producto", referenciaId = producto.Id,
+                    emisorId = admin.Id, emisorRol = "Administrador", emisorNombre = nombreAdmin,
+                    texto = "¡Hola! Sí, tenemos tallas M, L y XL disponibles.",
+                    fechaEnvio = ahora.AddMinutes(-28), leido = true
+                });
+
+            var pedido = await context.Pedido
+                .Where(p => p.usuarioId == cliente.Id && p.estado == "Pendiente")
+                .OrderByDescending(p => p.fechaPedido)
+                .FirstOrDefaultAsync();
+
+            if (pedido != null)
+            {
+                context.MensajeChat.Add(new MensajeChat
+                {
+                    clienteId = cliente.Id, tipo = "Pedido", referenciaId = pedido.Id,
+                    emisorId = cliente.Id, emisorRol = "Cliente", emisorNombre = nombreCliente,
+                    texto = "Buenas tardes, ¿cuándo llegará mi pedido?",
+                    fechaEnvio = ahora.AddMinutes(-10), leido = false
+                });
+            }
+
+            await context.SaveChangesAsync();
+        }
     }
 }

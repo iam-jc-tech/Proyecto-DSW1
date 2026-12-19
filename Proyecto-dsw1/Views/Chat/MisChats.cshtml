@@ -1,0 +1,58 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Mis chats";
+}
+
+<link rel="stylesheet" href="~/css/mis-pedidos.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+
+<section class="container pedidos-pagina">
+
+    <div class="pedidos-encabezado">
+        <span>PROTECCIÓNTOTAL · CHAT EN VIVO</span>
+        <h1>Mis chats</h1>
+        <p>
+            Tus consultas sobre productos y pedidos.
+            Para iniciar una nueva, usa el botón "Consultar" de un producto
+            o "Chat del pedido" en el detalle de tu pedido.
+        </p>
+    </div>
+
+    <div class="chat-bandeja" style="height:auto;min-height:200px">
+        <div class="chat-bandeja-lista" id="listaChats">
+            <p class="text-muted p-3 mb-0">Cargando...</p>
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+    <script>
+        (async function () {
+            const lista = document.getElementById('listaChats');
+            try {
+                const conversaciones = await ChatEnVivo.cargarConversaciones();
+                if (conversaciones.length === 0) {
+                    lista.innerHTML = '<p class="text-muted p-3 mb-0">Todavía no tienes conversaciones.</p>';
+                    return;
+                }
+                lista.innerHTML = conversaciones.map(c => `
+                    <a class="chat-item" href="/Chat/Conversacion?tipo=${c.tipo}&id=${c.referenciaId}">
+                        <div class="chat-item-top">
+                            <strong>${ChatEnVivo.escapar(c.referenciaNombre)}</strong>
+                            <span>
+                                <span class="chat-tipo chat-tipo-${c.tipo.toLowerCase()}">${c.tipo}</span>
+                                ${c.noLeidos > 0 ? `<span class="chat-no-leidos">${c.noLeidos}</span>` : ''}
+                            </span>
+                        </div>
+                        <p>${c.ultimoEmisorRol === 'Cliente' ? 'Tú: ' : 'Administrador: '}${ChatEnVivo.escapar(c.ultimoMensaje)}</p>
+                        <small>${ChatEnVivo.hora(c.ultimaFecha)}</small>
+                    </a>`).join('');
+            } catch (e) {
+                lista.innerHTML = '<p class="text-danger p-3 mb-0">' + ChatEnVivo.escapar(e.message) + '</p>';
+            }
+        })();
+    </script>
+}

@@ -165,6 +165,56 @@ namespace Proyecto_dsw1.Migrations
                     b.ToTable("FichaInformativa", (string)null);
                 });
 
+            modelBuilder.Entity("Proyecto_dsw1.Models.MensajeChat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("clienteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("emisorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("emisorNombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("emisorRol")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime>("fechaEnvio")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("leido")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("referenciaId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("texto")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("tipo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("clienteId", "tipo", "referenciaId");
+
+                    b.ToTable("MensajeChat", (string)null);
+                });
+
             modelBuilder.Entity("Proyecto_dsw1.Models.Pago", b =>
                 {
                     b.Property<int>("Id")
@@ -428,6 +478,17 @@ namespace Proyecto_dsw1.Migrations
                         .IsRequired();
 
                     b.Navigation("usuario");
+                });
+
+            modelBuilder.Entity("Proyecto_dsw1.Models.MensajeChat", b =>
+                {
+                    b.HasOne("Proyecto_dsw1.Models.Usuario", "cliente")
+                        .WithMany()
+                        .HasForeignKey("clienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("cliente");
                 });
 
             modelBuilder.Entity("Proyecto_dsw1.Models.Pago", b =>

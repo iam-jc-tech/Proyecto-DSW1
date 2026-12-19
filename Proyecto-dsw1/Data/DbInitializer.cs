@@ -16,6 +16,8 @@ namespace Proyecto_dsw1.Data
             await CrearAdministradorAsync(context, configuration);
 
             await DatosDePrueba.CargarPedidosAsync(context);
+
+            await DatosDePrueba.CargarChatAsync(context);
         }
 
         private static async Task CrearAdministradorAsync(
