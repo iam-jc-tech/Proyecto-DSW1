@@ -1,4 +1,7 @@
-CREATE OR ALTER PROCEDURE sp_buscar_productos_paginados
+IF OBJECT_ID('dbo.sp_buscar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_buscar_productos_paginados;
+GO
+
+CREATE PROCEDURE sp_buscar_productos_paginados
 (
 	@pageSize INT = 5,              /* Cantidad de elementos por página */
 	@page INT = 1,                  /* Índice de la página */
@@ -20,3 +23,4 @@ BEGIN
 	SELECT COUNT(*) FROM Producto p
 	WHERE p.nombre LIKE '%' + @nombre + '%' OR p.sku LIKE '%' + @nombre + '%';
 END
+GO

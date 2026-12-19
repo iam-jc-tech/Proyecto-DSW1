@@ -1,4 +1,7 @@
-CREATE OR ALTER PROCEDURE sp_agregar_producto
+IF OBJECT_ID('dbo.sp_agregar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_agregar_producto;
+GO
+
+CREATE PROCEDURE sp_agregar_producto
 (
 	@categoriaId INT,
 	@sku NVARCHAR(20),
@@ -19,3 +22,4 @@ BEGIN
 	        ISNULL(@imagenUrl, ''), ISNULL(@advertenciaLegal, ''), @activo, GETDATE());
 	SELECT CAST(SCOPE_IDENTITY() AS INT); /* Devuelve el Id generado */
 END
+GO

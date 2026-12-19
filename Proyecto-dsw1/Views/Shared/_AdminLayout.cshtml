@@ -1,11 +1,17 @@
-@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+﻿@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 
 @{
     var controlador =
         ViewContext.RouteData.Values["controller"]?.ToString();
 
+    var accion =
+        ViewContext.RouteData.Values["action"]?.ToString();
+
     string Activo(string nombre)
-        => controlador == nombre ? "active" : "";
+        => controlador == nombre && accion != "Graficos" ? "active" : "";
+
+    string ActivoGrafico(string nombre)
+        => controlador == nombre && accion == "Graficos" ? "active" : "";
 
     var token = Antiforgery
         .GetAndStoreTokens(Context).RequestToken;
@@ -53,6 +59,8 @@
     <link rel="stylesheet"
           href="~/css/gestion-admin.css"
           asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
 
 </head>
 
@@ -166,6 +174,28 @@
 
                     <span>▱</span>
                     Pagos
+
+                </a>
+
+                <p class="gestion-menu-title">
+                    GRÁFICOS
+                </p>
+
+                <a class="@ActivoGrafico("Productos")"
+                   asp-controller="Productos"
+                   asp-action="Graficos">
+
+                    <span>▥</span>
+                    Gráficos de productos
+
+                </a>
+
+                <a class="@ActivoGrafico("Pedidos")"
+                   asp-controller="Pedidos"
+                   asp-action="Graficos">
+
+                    <span>▥</span>
+                    Gráficos de pedidos
 
                 </a>
 

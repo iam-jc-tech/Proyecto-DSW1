@@ -1,7 +1,8 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Proyecto_dsw1.Data;
+using Proyecto_dsw1.Repositories;
 
 namespace Proyecto_dsw1.Controllers
 {
@@ -9,10 +10,47 @@ namespace Proyecto_dsw1.Controllers
     public class PedidosController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly GraficoRepository _graficoRepository;
 
-        public PedidosController(AppDbContext context)
+        public PedidosController(
+            AppDbContext context,
+            GraficoRepository graficoRepository)
         {
             _context = context;
+            _graficoRepository = graficoRepository;
+        }
+
+        // =====================================================
+        // GRÁFICOS DE PEDIDOS
+        // Vista: /Pedidos/Graficos  (dibuja con Chart.js)
+        // API:   GET api/pedidos/graficos?meses=6  (datos desde SP)
+        // =====================================================
+
+        [HttpGet]
+        public IActionResult Graficos()
+        {
+            return View();
+        }
+
+        [HttpGet("api/pedidos/graficos")]
+        public async Task<IActionResult> DatosGraficos(int meses = 6)
+        {
+            if (meses < 1 || meses > 24)
+            {
+                return BadRequest(new
+                {
+                    mensaje = "meses debe estar entre 1 y 24"
+                });
+            }
+
+            var porEstado = await _graficoRepository.PedidosPorEstadoSP();
+            var porMes = await _graficoRepository.PedidosPorMesSP(meses);
+
+            return Ok(new
+            {
+                porEstado,
+                porMes
+            });
         }
 
         [HttpGet]

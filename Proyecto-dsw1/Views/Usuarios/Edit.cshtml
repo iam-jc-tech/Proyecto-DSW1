@@ -1,4 +1,4 @@
-@model Proyecto_dsw1.DTOs.ActualizarUsuarioDto
+﻿@model Proyecto_dsw1.DTOs.ActualizarUsuarioDto
 
 @{
     Layout = "_AdminLayout";
@@ -19,8 +19,6 @@
         <form id="frmCrud">
 
             <input type="hidden" asp-for="Id" />
-
-            <input type="hidden" name="RolId" value="2" />
 
             <div class="row">
 
@@ -77,9 +75,12 @@
 
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Rol</label>
-                    <input value="Cliente"
-                           class="form-control"
-                           disabled />
+                    <select asp-for="RolId"
+                            class="form-select">
+                        <option value="">Cargando...</option>
+                    </select>
+                    <span asp-validation-for="RolId"
+                          class="text-danger small"></span>
                 </div>
 
                 <div class="col-md-6 mb-3">
@@ -134,23 +135,9 @@
             api: '/api/usuarios',
             id: @Model.Id,
             volver: '@Url.Action("Index")',
-            selects: [],
-            alCargar: function (datos, form) {
-                if (Number(datos.rolId) === 1) {
-                    form.querySelectorAll('input').forEach(
-                        input => input.disabled = true
-                    );
-
-                    form.addEventListener('submit', e => {
-                        e.preventDefault();
-                    }, true);
-
-                    form.querySelector('[type="submit"]').hidden = true;
-
-                    document.getElementById('mensajes').textContent =
-                        'Las cuentas administrativas se gestionan por separado.';
-                }
-            }
+            selects: [
+                { nombre: 'RolId', api: '/api/roles', texto: 'nombre' }
+            ]
         });
     </script>
 }

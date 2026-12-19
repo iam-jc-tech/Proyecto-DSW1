@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Proyecto_dsw1.Models;
 using Proyecto_dsw1.Repositories;
@@ -9,13 +9,43 @@ namespace Proyecto_dsw1.Controllers
     public class ProductosController : CrudController<Producto>
     {
         private readonly ProductoRepository _productoRepository;
+        private readonly GraficoRepository _graficoRepository;
 
         public ProductosController(
             IRepository<Producto> repository,
-            ProductoRepository productoRepository)
+            ProductoRepository productoRepository,
+            GraficoRepository graficoRepository)
             : base(repository)
         {
             _productoRepository = productoRepository;
+            _graficoRepository = graficoRepository;
+        }
+
+        // =====================================================
+        // GRÁFICOS DE PRODUCTOS
+        // Vista: /Productos/Graficos  (dibuja con Chart.js)
+        // API:   GET api/productos/graficos  (datos desde SP)
+        // =====================================================
+
+        [HttpGet]
+        public IActionResult Graficos()
+        {
+            return View();
+        }
+
+        [HttpGet("api/productos/graficos")]
+        public async Task<IActionResult> DatosGraficos()
+        {
+            var porCategoria = await _graficoRepository.ProductosPorCategoriaSP();
+            var masVendidos = await _graficoRepository.ProductosMasVendidosSP(5);
+            var stockBajo = await _graficoRepository.ProductosStockBajoSP(10);
+
+            return Ok(new
+            {
+                porCategoria,
+                masVendidos,
+                stockBajo
+            });
         }
 
         // El Index genérico (vía JavaScript) se reemplaza por el Index paginado con SP

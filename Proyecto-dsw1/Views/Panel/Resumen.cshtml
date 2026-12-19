@@ -504,9 +504,7 @@
 
                 <small class="gestion-activity-date">
 
-                    @usuario.fechaRegistro
-                    .AddHours(-5)
-                    .ToString("dd/MM/yyyy")
+                    @(usuario.fechaRegistro.AddHours(-5).ToString("dd/MM/yyyy"))
 
                 </small>
 

@@ -10,6 +10,18 @@ namespace Proyecto_dsw1.Data
             AppDbContext context,
             IConfiguration configuration)
         {
+            // Datos de prueba (solo si las tablas están vacías)
+            await DatosDePrueba.CargarCatalogoAsync(context);
+
+            await CrearAdministradorAsync(context, configuration);
+
+            await DatosDePrueba.CargarPedidosAsync(context);
+        }
+
+        private static async Task CrearAdministradorAsync(
+            AppDbContext context,
+            IConfiguration configuration)
+        {
             var correo = configuration["AdminInicial:Correo"];
             var clave = configuration["AdminInicial:Clave"];
 

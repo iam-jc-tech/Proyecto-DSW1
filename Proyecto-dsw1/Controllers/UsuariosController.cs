@@ -195,13 +195,28 @@ namespace Proyecto_dsw1.Controllers
                 });
             }
 
-            // Proteger las cuentas administrativas.
-            if (usuario.RolId == 1 || dto.RolId == 1)
+            // El rol elegido debe existir en la tabla Rol
+            if (!await _context.Roles.AnyAsync(r => r.Id == dto.RolId))
             {
                 return BadRequest(new
                 {
-                    mensaje = "Las cuentas administrativas se gestionan por separado"
+                    mensaje = "El rol seleccionado no existe"
                 });
+            }
+
+            // No dejar el sistema sin administradores activos
+            if (usuario.RolId == 1 && (dto.RolId != 1 || !dto.activo))
+            {
+                int otrosAdmins = await _context.Usuarios
+                    .CountAsync(u => u.RolId == 1 && u.activo && u.Id != id);
+
+                if (otrosAdmins == 0)
+                {
+                    return BadRequest(new
+                    {
+                        mensaje = "Debe quedar al menos un administrador activo"
+                    });
+                }
             }
 
             if (usuario.correo != correo)
@@ -216,6 +231,7 @@ namespace Proyecto_dsw1.Controllers
             usuario.celular = dto.celular.Trim();
             usuario.fechaNacimiento = dto.fechaNacimiento;
             usuario.activo = dto.activo;
+            usuario.RolId = dto.RolId;
 
             if (!string.IsNullOrWhiteSpace(dto.clave))
             {
@@ -403,14 +419,28 @@ namespace Proyecto_dsw1.Controllers
         }
 
         // ==========================================
-        // REGISTRAR NUEVO CLIENTE
+        // CREAR USUARIO DESDE EL PANEL (elige el rol)
+        // ==========================================
+
+        [HttpPost("api/usuarios")]
+        [ValidateAntiForgeryToken]
+        public Task<IActionResult> Crear(
+            [FromBody] RegistrarUsuarioDto dto)
+            => GuardarUsuario(dto, dto.RolId);
+
+        // ==========================================
+        // REGISTRAR NUEVO CLIENTE (registro público: siempre Cliente)
         // ==========================================
 
         [AllowAnonymous]
         [HttpPost("api/usuarios/registrar")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Registrar(
+        public Task<IActionResult> Registrar(
             [FromBody] RegistrarUsuarioDto dto)
+            => GuardarUsuario(dto, 2);
+
+        private async Task<IActionResult> GuardarUsuario(
+            RegistrarUsuarioDto dto, int rolId)
         {
             if (!ModelState.IsValid)
                 return ValidationProblem(ModelState);
@@ -440,6 +470,15 @@ namespace Proyecto_dsw1.Controllers
                 });
             }
 
+            // El rol debe existir en la tabla Rol
+            if (!await _context.Roles.AnyAsync(r => r.Id == rolId))
+            {
+                return BadRequest(new
+                {
+                    mensaje = "El rol seleccionado no existe"
+                });
+            }
+
             var usuario = new Usuario
             {
                 nombre = dto.nombre.Trim(),
@@ -448,7 +487,7 @@ namespace Proyecto_dsw1.Controllers
                 documentoIdentidad = dni,
                 celular = dto.celular.Trim(),
                 fechaNacimiento = dto.fechaNacimiento,
-                RolId = 2,
+                RolId = rolId,
                 activo = true,
                 correoVerificado = false,
                 ultimoAcceso = null,
@@ -481,6 +520,7 @@ namespace Proyecto_dsw1.Controllers
                 usuario.apellidos,
                 usuario.correo,
                 usuario.RolId,
+                rol = rolId == 1 ? "Administrador" : "Cliente",
                 redireccion = "/Home/Login"
             });
         }

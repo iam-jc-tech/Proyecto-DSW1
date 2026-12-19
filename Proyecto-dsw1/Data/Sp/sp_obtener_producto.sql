@@ -1,4 +1,7 @@
-CREATE OR ALTER PROCEDURE sp_obtener_producto
+IF OBJECT_ID('dbo.sp_obtener_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_obtener_producto;
+GO
+
+CREATE PROCEDURE sp_obtener_producto
 (
 	@Id INT
 )
@@ -12,3 +15,4 @@ BEGIN
 	INNER JOIN Categoria c ON c.Id = p.categoriaId
 	WHERE p.Id = @Id
 END
+GO

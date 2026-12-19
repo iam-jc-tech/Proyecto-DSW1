@@ -1,4 +1,4 @@
-@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
+﻿@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
 
 @{
     Layout = "_AdminLayout";
@@ -18,7 +18,7 @@
         <form id="frmCrud">
 
             <div class="alert alert-info">
-                La cuenta se registrará con el rol Cliente.
+                Elige el rol de la cuenta (Administrador o Cliente).
                 Utiliza datos ficticios para las pruebas.
             </div>
 
@@ -74,6 +74,17 @@
                            max="@DateTime.Today.ToString("yyyy-MM-dd")"
                            class="form-control" />
                     <span asp-validation-for="fechaNacimiento"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Rol</label>
+                    <select asp-for="RolId"
+                            class="form-select"
+                            data-valor="2">
+                        <option value="">Cargando...</option>
+                    </select>
+                    <span asp-validation-for="RolId"
                           class="text-danger small"></span>
                 </div>
 
@@ -138,8 +149,9 @@
             api: '/api/usuarios',
             id: 0,
             volver: '@Url.Action("Index")',
-            apiCrear: '/api/usuarios/registrar',
-            selects: []
+            selects: [
+                { nombre: 'RolId', api: '/api/roles', texto: 'nombre' }
+            ]
         });
     </script>
 }

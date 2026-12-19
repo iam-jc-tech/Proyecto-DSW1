@@ -37,6 +37,9 @@ builder.Services.AddScoped(
 // Repositorio con procedimientos almacenados (ADO.NET)
 builder.Services.AddScoped<ProductoRepository>();
 
+// Repositorio de los gráficos (Productos y Pedidos) con procedimientos almacenados
+builder.Services.AddScoped<GraficoRepository>();
+
 // ==========================================
 // gRPC
 // ==========================================
@@ -153,7 +156,9 @@ builder.Services.AddHttpContextAccessor();
 var app = builder.Build();
 
 // ==========================================
-// CREAR ADMINISTRADOR INICIAL
+// BASE DE DATOS: aplica las migraciones (tablas + procedimientos
+// almacenados), crea el administrador inicial y carga datos de prueba
+// si la base está vacía (Data/DbInitializer.cs y Data/DatosDePrueba.cs)
 // ==========================================
 
 if (app.Environment.IsDevelopment())
@@ -165,6 +170,8 @@ if (app.Environment.IsDevelopment())
 
     var configuration = scope.ServiceProvider
         .GetRequiredService<IConfiguration>();
+
+    await context.Database.MigrateAsync();
 
     await DbInitializer.InicializarAsync(
         context,

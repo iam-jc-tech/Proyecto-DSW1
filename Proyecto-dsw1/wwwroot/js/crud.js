@@ -1,4 +1,4 @@
-// =====================================================================
+﻿// =====================================================================
 //  crud.js  -  Funciones reutilizables para consumir la API REST
 //  (api/categorias, api/productos, ...) desde las vistas del área Admin.
 // =====================================================================
@@ -216,7 +216,7 @@ const Crud = (() => {
     }
 
     function llenarOpciones(select, lista, s, filtro) {
-        const actual = select.value;
+        const actual = select.value || select.dataset.valor || '';
         let items = lista;
         if (s.dependeDe && filtro) items = lista.filter(x => String(leer(x, s.campoFiltro)) === String(filtro));
         select.innerHTML = '<option value="">-- Seleccione --</option>' +

@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Proyecto_dsw1.DTOs
 {
@@ -52,6 +52,13 @@ namespace Proyecto_dsw1.DTOs
         public string confirmarClave { get; set; } = string.Empty;
 
         public bool aceptaTerminos { get; set; }
+
+        // Rol del usuario (1 = Administrador, 2 = Cliente).
+        // El registro público (/Home/Registro) siempre usa Cliente;
+        // desde el panel (/Usuarios/Create) el administrador lo elige.
+        [Range(1, 2, ErrorMessage = "Seleccione un rol válido.")]
+        [Display(Name = "Rol del usuario")]
+        public int RolId { get; set; } = 2;
 
         public IEnumerable<ValidationResult> Validate(
             ValidationContext validationContext)

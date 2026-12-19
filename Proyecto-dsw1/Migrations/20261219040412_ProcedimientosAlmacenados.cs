@@ -11,8 +11,11 @@ namespace Proyecto_dsw1.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             // Crea los procedimientos almacenados de Data/Sp
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_listar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_listar_productos_paginados;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_listar_productos_paginados
+CREATE PROCEDURE sp_listar_productos_paginados
 (
 	@pageSize INT = 5, /* Cantidad de elementos por página */
 	@page INT = 1      /* Índice de la página */
@@ -32,8 +35,11 @@ BEGIN
 	SELECT COUNT(*) FROM Producto;  /* Total de registros */
 END");
 
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_buscar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_buscar_productos_paginados;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_buscar_productos_paginados
+CREATE PROCEDURE sp_buscar_productos_paginados
 (
 	@pageSize INT = 5,              /* Cantidad de elementos por página */
 	@page INT = 1,                  /* Índice de la página */
@@ -56,8 +62,11 @@ BEGIN
 	WHERE p.nombre LIKE '%' + @nombre + '%' OR p.sku LIKE '%' + @nombre + '%';
 END");
 
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_obtener_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_obtener_producto;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_obtener_producto
+CREATE PROCEDURE sp_obtener_producto
 (
 	@Id INT
 )
@@ -72,8 +81,11 @@ BEGIN
 	WHERE p.Id = @Id
 END");
 
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_agregar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_agregar_producto;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_agregar_producto
+CREATE PROCEDURE sp_agregar_producto
 (
 	@categoriaId INT,
 	@sku NVARCHAR(20),
@@ -95,8 +107,11 @@ BEGIN
 	SELECT CAST(SCOPE_IDENTITY() AS INT); /* Devuelve el Id generado */
 END");
 
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_actualizar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_actualizar_producto;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_actualizar_producto
+CREATE PROCEDURE sp_actualizar_producto
 (
 	@Id INT,
 	@categoriaId INT,
@@ -124,8 +139,11 @@ BEGIN
 	WHERE Id = @Id
 END");
 
+            // Se borra y se vuelve a crear: funciona en cualquier versión de SQL Server
+            // (CREATE OR ALTER no existe en SQL Server 2014/LocalDB antiguo)
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_eliminar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_eliminar_producto;");
             migrationBuilder.Sql(@"
-CREATE OR ALTER PROCEDURE sp_eliminar_producto
+CREATE PROCEDURE sp_eliminar_producto
 (
 	@Id INT
 )
@@ -138,12 +156,12 @@ END");
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_listar_productos_paginados");
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_buscar_productos_paginados");
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_obtener_producto");
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_agregar_producto");
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_actualizar_producto");
-            migrationBuilder.Sql("DROP PROCEDURE IF EXISTS dbo.sp_eliminar_producto");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_listar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_listar_productos_paginados;");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_buscar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_buscar_productos_paginados;");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_obtener_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_obtener_producto;");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_agregar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_agregar_producto;");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_actualizar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_actualizar_producto;");
+            migrationBuilder.Sql("IF OBJECT_ID('dbo.sp_eliminar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_eliminar_producto;");
         }
     }
 }

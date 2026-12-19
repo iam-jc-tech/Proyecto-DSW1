@@ -1,4 +1,4 @@
-@using Proyecto_dsw1.Models
+﻿@using Proyecto_dsw1.Models
 @model IEnumerable<Pedido>
 
 @{
@@ -119,6 +119,8 @@
     align-items-center mb-3 flex-wrap gap-3">
 
     <h4 class="mb-0">Listado de pedidos</h4>
+
+    <a asp-action="Graficos" class="btn btn-outline-primary">Ver gráficos</a>
 
     <input type="search"
            id="buscarPedido"

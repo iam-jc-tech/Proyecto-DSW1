@@ -34,6 +34,9 @@
                 { "PA-005", "Compresa fría" }
             };
 
+        // SKU del catálogo en orden (lo usa Data/DatosDePrueba.cs)
+        public static string[] Skus => Productos.Keys.ToArray();
+
         public static bool EsPermitido(Producto producto)
         {
             return producto != null &&

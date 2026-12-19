@@ -1,0 +1,32 @@
+/* Estilos de las páginas de gráficos (Productos y Pedidos) */
+.graficos-banner {
+    background: linear-gradient(120deg, #111827, #263b55);
+    color: #fff;
+    padding: 28px 30px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+}
+.graficos-banner small { color: #c5a059; letter-spacing: 2px; }
+
+.grafico-indicador {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+}
+.grafico-indicador span { color: #64748b; display: block; font-size: 14px; }
+.grafico-indicador strong { font-size: 28px; color: #111827; }
+
+.grafico-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 20px;
+    height: 100%;
+}
+.grafico-card h5 { margin-bottom: 2px; color: #111827; }
+.grafico-card p.grafico-sub { color: #64748b; font-size: 13px; margin-bottom: 14px; }
+.grafico-lienzo { position: relative; height: 300px; }
+.grafico-card details { margin-top: 12px; font-size: 14px; }
+.grafico-card summary { cursor: pointer; color: #263b55; }

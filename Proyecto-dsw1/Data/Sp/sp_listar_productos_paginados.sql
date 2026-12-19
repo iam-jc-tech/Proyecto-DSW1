@@ -1,4 +1,7 @@
-CREATE OR ALTER PROCEDURE sp_listar_productos_paginados
+IF OBJECT_ID('dbo.sp_listar_productos_paginados', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_listar_productos_paginados;
+GO
+
+CREATE PROCEDURE sp_listar_productos_paginados
 (
 	@pageSize INT = 5, /* Cantidad de elementos por página */
 	@page INT = 1      /* Índice de la página */
@@ -17,3 +20,4 @@ BEGIN
 	FETCH NEXT @pageSize ROWS ONLY; /* Elementos paginados */
 	SELECT COUNT(*) FROM Producto;  /* Total de registros */
 END
+GO

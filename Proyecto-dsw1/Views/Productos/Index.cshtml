@@ -1,4 +1,4 @@
-@model IEnumerable<Producto>
+﻿@model IEnumerable<Producto>
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Productos";
@@ -22,6 +22,7 @@
     <form method="get" asp-action="Index" class="d-flex gap-2">
         <input type="search" name="nombre" value="@nombre" class="form-control" placeholder="Buscar por nombre o SKU..." />
         <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+        <a asp-action="Graficos" class="btn btn-outline-primary text-nowrap">Ver gráficos</a>
         <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo</a>
     </form>
 </div>

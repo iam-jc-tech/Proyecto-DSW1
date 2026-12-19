@@ -1,4 +1,7 @@
-CREATE OR ALTER PROCEDURE sp_actualizar_producto
+IF OBJECT_ID('dbo.sp_actualizar_producto', 'P') IS NOT NULL DROP PROCEDURE dbo.sp_actualizar_producto;
+GO
+
+CREATE PROCEDURE sp_actualizar_producto
 (
 	@Id INT,
 	@categoriaId INT,
@@ -25,3 +28,4 @@ BEGIN
 		activo = @activo
 	WHERE Id = @Id
 END
+GO
