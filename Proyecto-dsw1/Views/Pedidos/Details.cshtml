@@ -1,0 +1,48 @@
+@model Pedido
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalle de pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalle de pedido <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.numeroPedido)</dt>
+            <dd class="col-sm-8" data-campo="numeroPedido">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaPedido)</dt>
+            <dd class="col-sm-8" data-campo="fechaPedido" data-tipo="fechaHora">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.usuarioId)</dt>
+            <dd class="col-sm-8" data-campo="usuarioId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.direccionEnvioId)</dt>
+            <dd class="col-sm-8" data-campo="direccionEnvioId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.total)</dt>
+            <dd class="col-sm-8" data-campo="total" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.estado)</dt>
+            <dd class="col-sm-8" data-campo="estado" data-tipo="estado">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.aceptaTerminosLegales)</dt>
+            <dd class="col-sm-8" data-campo="aceptaTerminosLegales" data-tipo="bool">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.detalle({
+            api: '/api/pedidos',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            lookups: {
+                usuarioId: { api: '/api/usuarios', texto: u => `${u.nombre} (${u.correo})` },
+                direccionEnvioId: { api: '/api/direccionesenvio', texto: d => `${d.direccion} - ${d.ciudad}` }
+            }
+        });
+    </script>
+}

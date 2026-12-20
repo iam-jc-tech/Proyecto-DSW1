@@ -1,0 +1,134 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Chat en vivo";
+
+    string? abrirTipo = ViewBag.AbrirTipo;
+    int abrirId = ViewBag.AbrirId ?? 0;
+    int abrirClienteId = ViewBag.AbrirClienteId ?? 0;
+    string? abrirTitulo = ViewBag.AbrirTitulo;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/graficos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+}
+
+<section class="graficos-banner">
+    <small>PROTECCIÓN TOTAL</small>
+    <h2 class="mt-2 mb-1">Chat en vivo con clientes</h2>
+    <p class="mb-0">Consultas de los clientes sobre productos y pedidos. Los mensajes llegan en tiempo real (SignalR) y se guardan con procedimientos almacenados.</p>
+</section>
+
+<div class="row g-3">
+
+    <div class="col-lg-4">
+        <div class="chat-bandeja">
+            <div class="chat-bandeja-filtros">
+                <button type="button" data-filtro="Todos" class="activo">Todos</button>
+                <button type="button" data-filtro="Producto">Productos</button>
+                <button type="button" data-filtro="Pedido">Pedidos</button>
+            </div>
+            <div class="chat-bandeja-lista" id="bandeja">
+                <p class="text-muted p-3 mb-0">Cargando...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div id="chat">
+            <div class="chat-placeholder">
+                Elige una conversación de la lista para responder al cliente.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+    <script>
+        const bandeja = document.getElementById('bandeja');
+        let filtro = 'Todos';
+        let conversaciones = [];
+        const clave = (c) => `${c.clienteId}-${c.tipo}-${c.referenciaId}`;
+
+        function pintarBandeja() {
+            const abierta = ChatEnVivo.actual();
+            const lista = conversaciones.filter(c => filtro === 'Todos' || c.tipo === filtro);
+            if (lista.length === 0) {
+                bandeja.innerHTML = '<p class="text-muted p-3 mb-0">No hay conversaciones.</p>';
+                return;
+            }
+            bandeja.innerHTML = lista.map(c => {
+                const activa = abierta && clave(abierta) === clave(c);
+                return `
+                <button type="button" class="chat-item ${activa ? 'activo' : ''}" data-clave="${clave(c)}">
+                    <div class="chat-item-top">
+                        <strong>${ChatEnVivo.escapar(c.clienteNombre)}</strong>
+                        <span>
+                            <span class="chat-tipo chat-tipo-${c.tipo.toLowerCase()}">${c.tipo}</span>
+                            ${c.noLeidos > 0 && !activa ? `<span class="chat-no-leidos">${c.noLeidos}</span>` : ''}
+                        </span>
+                    </div>
+                    <small>${ChatEnVivo.escapar(c.referenciaNombre)}</small>
+                    <p>${c.ultimoEmisorRol === 'Administrador' ? 'Tú: ' : ''}${ChatEnVivo.escapar(c.ultimoMensaje)}</p>
+                    <small>${ChatEnVivo.hora(c.ultimaFecha)}</small>
+                </button>`;
+            }).join('');
+        }
+
+        async function recargar() {
+            try {
+                conversaciones = await ChatEnVivo.cargarConversaciones();
+                pintarBandeja();
+            } catch (e) {
+                bandeja.innerHTML = '<p class="text-danger p-3 mb-0">' + ChatEnVivo.escapar(e.message) + '</p>';
+            }
+        }
+
+        function abrir(c) {
+            ChatEnVivo.abrir({
+                contenedor: '#chat',
+                tipo: c.tipo,
+                referenciaId: c.referenciaId,
+                clienteId: c.clienteId,
+                miRol: 'Administrador',
+                titulo: c.titulo || (c.clienteNombre + ' · ' + c.referenciaNombre),
+                subtitulo: c.tipo === 'Pedido' ? 'Chat del pedido' : 'Consulta sobre producto'
+            }).then(() => setTimeout(recargar, 300));
+            setTimeout(pintarBandeja, 50);
+        }
+
+        bandeja.addEventListener('click', (e) => {
+            const item = e.target.closest('.chat-item');
+            if (!item) return;
+            const c = conversaciones.find(x => clave(x) === item.dataset.clave);
+            if (c) abrir(c);
+        });
+
+        document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('[data-filtro]').forEach(x => x.classList.remove('activo'));
+            b.classList.add('activo');
+            filtro = b.dataset.filtro;
+            pintarBandeja();
+        }));
+
+        // Cada mensaje nuevo (de cualquier cliente) refresca la bandeja en vivo
+        ChatEnVivo.onBandeja(() => recargar());
+
+        recargar();
+
+        @if (abrirTipo != null)
+        {
+            <text>
+            abrir({
+                tipo: '@abrirTipo',
+                referenciaId: @abrirId,
+                clienteId: @abrirClienteId,
+                titulo: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(abrirTitulo))
+            });
+            </text>
+        }
+    </script>
+}

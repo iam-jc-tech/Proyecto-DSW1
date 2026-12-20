@@ -1,0 +1,157 @@
+﻿@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nuevo usuario";
+}
+
+<div class="mb-4">
+    <h2>Registrar usuario</h2>
+    <p class="text-muted">
+        Completa los datos para crear una cuenta de cliente.
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+
+        <form id="frmCrud">
+
+            <div class="alert alert-info">
+                Elige el rol de la cuenta (Administrador o Cliente).
+                Utiliza datos ficticios para las pruebas.
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nombres</label>
+                    <input asp-for="nombre" class="form-control" />
+                    <span asp-validation-for="nombre"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Apellidos</label>
+                    <input asp-for="apellidos" class="form-control" />
+                    <span asp-validation-for="apellidos"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input asp-for="correo"
+                           type="email"
+                           class="form-control" />
+                    <span asp-validation-for="correo"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">DNI</label>
+                    <input asp-for="documentoIdentidad"
+                           maxlength="8"
+                           inputmode="numeric"
+                           class="form-control" />
+                    <span asp-validation-for="documentoIdentidad"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Celular</label>
+                    <input asp-for="celular"
+                           maxlength="9"
+                           inputmode="numeric"
+                           class="form-control" />
+                    <span asp-validation-for="celular"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha de nacimiento</label>
+                    <input asp-for="fechaNacimiento"
+                           type="date"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+                    <span asp-validation-for="fechaNacimiento"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Rol</label>
+                    <select asp-for="RolId"
+                            class="form-select"
+                            data-valor="2">
+                        <option value="">Cargando...</option>
+                    </select>
+                    <span asp-validation-for="RolId"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input asp-for="clave"
+                           type="password"
+                           autocomplete="new-password"
+                           placeholder="Mínimo 12 caracteres"
+                           class="form-control" />
+                    <span asp-validation-for="clave"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirmar contraseña</label>
+                    <input asp-for="confirmarClave"
+                           type="password"
+                           autocomplete="new-password"
+                           class="form-control" />
+                    <span asp-validation-for="confirmarClave"
+                          class="text-danger small"></span>
+                </div>
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                <input asp-for="aceptaTerminos"
+                       class="form-check-input"
+                       required />
+
+                <label asp-for="aceptaTerminos"
+                       class="form-check-label">
+                    Confirmo que esta cuenta utiliza datos de prueba.
+                </label>
+
+            </div>
+
+            <hr />
+
+            <button type="submit" class="btn btn-primary">
+                Registrar usuario
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Cancelar
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/usuarios',
+            id: 0,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'RolId', api: '/api/roles', texto: 'nombre' }
+            ]
+        });
+    </script>
+}

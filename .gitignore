@@ -1,6 +1,10 @@
+﻿################################################################################
+# Este archivo .gitignore ha sido creado automáticamente por Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
 .vs/
-[Bb]in/
-[Oo]bj/
+bin/
+obj/
 *.user
 *.suo
-*.vsidx

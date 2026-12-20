@@ -1,0 +1,31 @@
+@model DireccionEnvio
+
+@* Formulario compartido por Create.cshtml y Edit.cshtml *@
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-12 mb-3">
+        <label asp-for="usuarioId" class="form-label"></label>
+        <select asp-for="usuarioId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="usuarioId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-12 mb-3">
+        <label asp-for="direccion" class="form-label"></label>
+        <input asp-for="direccion" class="form-control" />
+        <span asp-validation-for="direccion" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="ciudad" class="form-label"></label>
+        <input asp-for="ciudad" class="form-control" />
+        <span asp-validation-for="ciudad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="telefono" class="form-label"></label>
+        <input asp-for="telefono" class="form-control" type="tel" />
+        <span asp-validation-for="telefono" class="text-danger small"></span>
+    </div>
+    <div class="col-md-12 mb-3">
+        <label asp-for="referencia" class="form-label"></label>
+        <input asp-for="referencia" class="form-control" />
+        <span asp-validation-for="referencia" class="text-danger small"></span>
+    </div>
+</div>

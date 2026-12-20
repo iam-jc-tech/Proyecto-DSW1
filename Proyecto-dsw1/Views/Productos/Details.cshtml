@@ -1,0 +1,53 @@
+@model Producto
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalle de producto";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalle de producto <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.imagenUrl)</dt>
+            <dd class="col-sm-8" data-campo="imagenUrl" data-tipo="imagen">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.sku)</dt>
+            <dd class="col-sm-8" data-campo="sku">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.nombre)</dt>
+            <dd class="col-sm-8" data-campo="nombre">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.categoriaId)</dt>
+            <dd class="col-sm-8" data-campo="categoriaId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.descripcion)</dt>
+            <dd class="col-sm-8" data-campo="descripcion">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.precio)</dt>
+            <dd class="col-sm-8" data-campo="precio" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.stock)</dt>
+            <dd class="col-sm-8" data-campo="stock">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.advertenciaLegal)</dt>
+            <dd class="col-sm-8" data-campo="advertenciaLegal">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.activo)</dt>
+            <dd class="col-sm-8" data-campo="activo" data-tipo="bool">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaRegistro)</dt>
+            <dd class="col-sm-8" data-campo="fechaRegistro" data-tipo="fechaHora">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.detalle({
+            api: '/api/productos',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            lookups: {
+                categoriaId: { api: '/api/categorias', texto: 'nombre' }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,44 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acceso denegado | ProtecciónTotal</title>
+    <link rel="stylesheet" href="~/css/auth.css" />
+</head>
+<body>
+
+    <main class="auth-container" style="display:block; max-width:500px">
+
+        <section class="form-panel" style="text-align:center">
+
+            <div class="brand-icon" style="margin:0 auto 25px">
+                403
+            </div>
+
+            <p class="eyebrow">ACCESO RESTRINGIDO</p>
+
+            <h1>Acceso denegado</h1>
+
+            <p class="subtitle">
+                No tienes los permisos necesarios para acceder
+                a esta sección del sistema.
+            </p>
+
+            <a class="primary-button"
+               style="display:block"
+               asp-controller="Home"
+               asp-action="Index">
+                Regresar al inicio
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+﻿@model Proyecto_dsw1.DTOs.CambiarClaveDto
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Seguridad de mi cuenta";
+}
+
+<link rel="stylesheet"
+      href="~/css/perfil.css"
+      asp-append-version="true" />
+
+<section class="container perfil-pagina">
+
+    <div class="perfil-encabezado">
+
+        <span>PROTECCIÓNTOTAL</span>
+
+        <h1>Seguridad de mi cuenta</h1>
+
+        <p>Protege el acceso a tu cuenta personal.</p>
+
+    </div>
+
+    <div class="perfil-grid">
+
+        <partial name="_MenuPerfil" />
+
+        <div class="perfil-card">
+
+            <h2>Cambiar contraseña</h2>
+
+            <p class="perfil-descripcion">
+                Utiliza una contraseña segura que no uses
+                en otras cuentas.
+            </p>
+
+            <form asp-controller="Perfil"
+                  asp-action="Seguridad"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="perfil-claves">
+
+                    <div>
+
+                        <label>Contraseña actual</label>
+
+                        <input asp-for="claveActual"
+                               type="password"
+                               autocomplete="current-password"
+                               class="form-control" />
+
+                        <span asp-validation-for="claveActual"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div>
+
+                        <label>Nueva contraseña</label>
+
+                        <input asp-for="nuevaClave"
+                               type="password"
+                               autocomplete="new-password"
+                               class="form-control" />
+
+                        <span asp-validation-for="nuevaClave"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div>
+
+                        <label>Confirmar nueva contraseña</label>
+
+                        <input asp-for="confirmarClave"
+                               type="password"
+                               autocomplete="new-password"
+                               class="form-control" />
+
+                        <span asp-validation-for="confirmarClave"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <label class="perfil-mostrar">
+
+                    <input type="checkbox"
+                           id="mostrarClaves" />
+
+                    Mostrar contraseñas
+
+                </label>
+
+                <div class="perfil-aviso">
+
+                    🔒 Tu nueva contraseña debe contener
+                    al menos 12 caracteres. Después de
+                    cambiarla deberás iniciar sesión nuevamente.
+
+                </div>
+
+                <button type="submit"
+                        class="perfil-guardar">
+
+                    Actualizar contraseña
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/perfil.js"
+            asp-append-version="true"></script>
+
+}

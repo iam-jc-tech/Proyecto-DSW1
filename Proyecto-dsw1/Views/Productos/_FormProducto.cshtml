@@ -1,0 +1,190 @@
+@model Producto
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="categoriaId" class="form-label"></label>
+        <select asp-for="categoriaId" class="form-select">
+            <option value="">Cargando...</option>
+        </select>
+        <span asp-validation-for="categoriaId"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="sku" class="form-label"></label>
+        <input asp-for="sku" class="form-control" />
+        <span asp-validation-for="sku"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="nombre" class="form-label"></label>
+        <input asp-for="nombre" class="form-control" />
+        <span asp-validation-for="nombre"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="precio" class="form-label"></label>
+        <input asp-for="precio" class="form-control"
+               type="number" step="0.01" min="0.10" />
+        <span asp-validation-for="precio"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="stock" class="form-label"></label>
+        <input asp-for="stock" class="form-control"
+               type="number" step="1" min="0" />
+        <span asp-validation-for="stock"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-12 mb-3">
+        <label asp-for="descripcion" class="form-label"></label>
+        <textarea asp-for="descripcion"
+                  class="form-control" rows="3"></textarea>
+        <span asp-validation-for="descripcion"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-8 mb-3">
+
+        <label asp-for="imagenUrl" class="form-label">
+            Imagen del producto
+        </label>
+
+        <input asp-for="imagenUrl"
+               id="imagenUrl"
+               class="form-control"
+               type="text"
+               placeholder="https://... o /images/producto.jpg" />
+
+        <span asp-validation-for="imagenUrl"
+              class="text-danger small"></span>
+
+        <small class="text-muted d-block mt-2">
+            Introduce la dirección directa de una imagen
+            o una ruta local del proyecto.
+        </small>
+
+        <div id="estadoImagen"
+             class="small mt-2 text-muted">
+            Vista previa de la imagen del producto.
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-3">
+
+        <label class="form-label">Vista previa</label>
+
+        <div style="background:#f8fafc;
+            border:2px dashed #cbd5e1;
+            border-radius:16px;
+            padding:15px;
+            text-align:center;">
+
+            <img id="vistaPreviaImagen"
+                 src="/images/sin-imagen.svg"
+                 alt="Vista previa del producto"
+                 style="width:100%;
+            height:190px;
+            object-fit:contain;
+            border-radius:12px;
+            transition:transform .3s;" />
+
+        </div>
+
+    </div>
+
+    <div class="col-md-12 mb-3">
+        <label asp-for="advertenciaLegal"
+               class="form-label"></label>
+        <textarea asp-for="advertenciaLegal"
+                  class="form-control" rows="3"></textarea>
+        <span asp-validation-for="advertenciaLegal"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="fechaRegistro"
+               class="form-label"></label>
+        <input asp-for="fechaRegistro"
+               class="form-control"
+               type="datetime-local" />
+        <span asp-validation-for="fechaRegistro"
+              class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="form-check form-switch mt-md-4">
+            <input asp-for="activo"
+                   class="form-check-input" />
+            <label asp-for="activo"
+                   class="form-check-label"></label>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const campo = document.getElementById('imagenUrl');
+        const imagen = document.getElementById('vistaPreviaImagen');
+        const estado = document.getElementById('estadoImagen');
+        const respaldo = '/images/sin-imagen.svg';
+
+        function actualizarImagen() {
+
+            const url = campo.value.trim();
+
+            estado.textContent = url
+                ? 'Cargando imagen...'
+                : 'No se ha seleccionado una imagen.';
+
+            estado.className = 'small mt-2 text-muted';
+
+            if (url && !/^https?:\/\//i.test(url)
+                && !url.startsWith('/images/')) {
+
+                imagen.src = respaldo;
+                estado.textContent = 'Introduce una dirección válida.';
+                estado.className = 'small mt-2 text-danger';
+                return;
+            }
+
+            imagen.src = url || respaldo;
+        }
+
+        imagen.addEventListener('load', function () {
+
+            if (imagen.getAttribute('src') !== respaldo) {
+                estado.textContent = 'Imagen cargada correctamente.';
+                estado.className = 'small mt-2 text-success';
+            }
+
+        });
+
+        imagen.addEventListener('error', function () {
+
+            if (imagen.getAttribute('src') !== respaldo) {
+                imagen.src = respaldo;
+            }
+
+            estado.textContent = 'No se pudo cargar la imagen.';
+            estado.className = 'small mt-2 text-danger';
+
+        });
+
+        campo.addEventListener('input', actualizarImagen);
+        campo.addEventListener('change', actualizarImagen);
+
+        actualizarImagen();
+
+    });
+</script>

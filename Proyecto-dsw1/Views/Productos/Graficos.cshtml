@@ -1,0 +1,115 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Gráficos de productos";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/graficos.css" asp-append-version="true" />
+}
+
+<section class="graficos-banner">
+    <small>PROTECCIÓN TOTAL</small>
+    <h2 class="mt-2 mb-1">Gráficos de productos</h2>
+    <p class="mb-0">Datos obtenidos con procedimientos almacenados desde <code class="text-warning">GET api/productos/graficos</code>.</p>
+</section>
+
+<div id="errorGraficos"></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Productos registrados</span><strong id="kpiProductos">-</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Unidades en stock</span><strong id="kpiStock">-</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Unidades vendidas (top 5)</span><strong id="kpiVendidas">-</strong></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="grafico-card">
+            <h5>Productos por categoría</h5>
+            <p class="grafico-sub">Cantidad de productos registrados en cada categoría</p>
+            <div class="grafico-lienzo"><canvas id="grafCategorias" aria-label="Productos por categoría" role="img"></canvas></div>
+                <details>
+                    <summary>Ver datos en tabla</summary>
+                    <table class="table table-sm mt-2" id="tablaCategorias">
+                        <thead><tr><th>Categoría</th><th class="text-end">Productos</th><th class="text-end">Stock total</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </details>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="grafico-card">
+            <h5>Productos más vendidos</h5>
+            <p class="grafico-sub">Top 5 por unidades vendidas (sin pedidos cancelados)</p>
+            <div class="grafico-lienzo"><canvas id="grafVendidos" aria-label="Productos más vendidos" role="img"></canvas></div>
+                <details>
+                    <summary>Ver datos en tabla</summary>
+                    <table class="table table-sm mt-2" id="tablaVendidos">
+                        <thead><tr><th>Producto</th><th class="text-end">Unidades</th><th class="text-end">Monto vendido</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </details>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="grafico-card">
+            <h5>Productos con menor stock</h5>
+            <p class="grafico-sub">Los 10 productos activos con menos unidades disponibles</p>
+            <div class="grafico-lienzo"><canvas id="grafStock" aria-label="Productos con menor stock" role="img"></canvas></div>
+                <details>
+                    <summary>Ver datos en tabla</summary>
+                    <table class="table table-sm mt-2" id="tablaStock">
+                        <thead><tr><th>Producto</th><th class="text-end">Stock</th><th class="text-end">Precio unitario</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </details>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a productos</a>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chart.js/chart.umd.js"></script>
+    <script src="~/js/graficos.js" asp-append-version="true"></script>
+    <script>
+        (async function () {
+            try {
+                const datos = await Graficos.pedir('/api/productos/graficos');
+
+                const sumar = (lista, campo) => lista.reduce((t, d) => t + Number(d[campo]), 0);
+                document.getElementById('kpiProductos').textContent = Graficos.formatear(sumar(datos.porCategoria, 'cantidad'));
+                document.getElementById('kpiStock').textContent = Graficos.formatear(sumar(datos.porCategoria, 'total'));
+                document.getElementById('kpiVendidas').textContent = Graficos.formatear(sumar(datos.masVendidos, 'cantidad'));
+
+                Graficos.dibujar({
+                    canvas: '#grafCategorias', tabla: '#tablaCategorias', tipoTotal: 'numero',
+                    datos: datos.porCategoria, campo: 'cantidad', tipo: 'numero',
+                    nombreSerie: 'Productos', horizontal: true,
+                    vacio: 'Aún no hay categorías registradas.'
+                });
+                Graficos.dibujar({
+                    canvas: '#grafVendidos', tabla: '#tablaVendidos',
+                    datos: datos.masVendidos, campo: 'cantidad', tipo: 'numero',
+                    nombreSerie: 'Unidades vendidas', horizontal: true,
+                    vacio: 'Aún no hay ventas registradas.'
+                });
+                Graficos.dibujar({
+                    canvas: '#grafStock', tabla: '#tablaStock',
+                    datos: datos.stockBajo, campo: 'cantidad', tipo: 'numero',
+                    nombreSerie: 'Stock', horizontal: false,
+                    vacio: 'Aún no hay productos activos.'
+                });
+            } catch (e) {
+                Graficos.error('#errorGraficos', e.message);
+            }
+        })();
+    </script>
+}

@@ -1,0 +1,45 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Panel";
+    var modulos = new[]
+    {
+        new { Nombre = "Categorías", Controlador = "Categorias", Api = "/api/categorias", Desc = "Tipos de productos y si exigen mayoría de edad." },
+        new { Nombre = "Productos", Controlador = "Productos", Api = "/api/productos", Desc = "Catálogo, precios, stock y advertencias legales." },
+        new { Nombre = "Usuarios", Controlador = "Usuarios", Api = "/api/usuarios", Desc = "Clientes y administradores registrados." },
+        new { Nombre = "Roles", Controlador = "Roles", Api = "/api/roles", Desc = "Perfiles de acceso del sistema." },
+        new { Nombre = "Direcciones de envío", Controlador = "DireccionesEnvio", Api = "/api/direccionesenvio", Desc = "Direcciones de entrega de cada cliente." },
+        new { Nombre = "Pedidos", Controlador = "Pedidos", Api = "/api/pedidos", Desc = "Compras realizadas y su estado." },
+        new { Nombre = "Detalles de pedido", Controlador = "DetallesPedido", Api = "/api/detallespedido", Desc = "Productos incluidos en cada pedido." },
+        new { Nombre = "Pagos", Controlador = "Pagos", Api = "/api/pagos", Desc = "Pagos registrados por pedido." }
+    };
+}
+
+<div class="titulo-pagina">
+    <h2>Panel de administración</h2>
+</div>
+
+<div class="row g-3">
+    @foreach (var m in modulos)
+    {
+        <div class="col-sm-6 col-lg-3">
+            <a class="text-decoration-none text-dark" asp-controller="@m.Controlador" asp-action="Index">
+                <div class="card card-crud tarjeta-modulo h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@m.Nombre</h5>
+                        <p class="display-6 mb-1 contador" data-api="@m.Api">–</p>
+                        <p class="card-text small text-muted">@m.Desc</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.contador').forEach(async el => {
+            try { el.textContent = (await Crud.pedir(el.dataset.api)).length; }
+            catch { el.textContent = '?'; }
+        });
+    </script>
+}

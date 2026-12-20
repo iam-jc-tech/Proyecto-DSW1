@@ -1,0 +1,177 @@
+﻿@model Proyecto_dsw1.DTOs.LoginDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | ProtecciónTotal</title>
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body>
+
+    <main class="auth-container">
+
+        <section class="brand-panel">
+            <div class="brand-icon">PT</div>
+            <h2>PROTECCIÓN<span>TOTAL</span></h2>
+            <p class="brand-tag">SEGURIDAD · CONFIANZA · RESPONSABILIDAD</p>
+
+            <div class="brand-content">
+                <h1>Tu seguridad,<br />nuestra prioridad.</h1>
+                <p>Bienvenido a nuestra plataforma de seguridad.</p>
+
+                <div class="feature">✓ Acceso seguro</div>
+                <div class="feature">✓ Protección de datos</div>
+                <div class="feature">✓ Atención personalizada</div>
+            </div>
+
+            <small>ProtecciónTotal | Prototipo académico</small>
+        </section>
+
+        <section class="form-panel">
+
+            <p class="eyebrow">BIENVENIDO DE NUEVO</p>
+            <h1>Iniciar sesión</h1>
+            <p class="subtitle">Ingresa tus credenciales para continuar.</p>
+
+            <form id="formLogin" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="field">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email"
+                           id="correo"
+                           name="correo"
+                           maxlength="254"
+                           autocomplete="email"
+                           placeholder="correo@ejemplo.com"
+                           required />
+                </div>
+
+                <div class="field">
+                    <label for="clave">Contraseña</label>
+
+                    <div class="password-field">
+                        <input type="password"
+                               id="clave"
+                               name="clave"
+                               maxlength="128"
+                               autocomplete="current-password"
+                               placeholder="Ingresa tu contraseña"
+                               required />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="clave">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="check-label">
+                        <input type="checkbox" id="recordarSesion" />
+                        Recordarme
+                    </label>
+
+                    <a asp-controller="Home"
+                       asp-action="RecuperarClave">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+
+                <div id="mensaje" class="message" role="alert" hidden></div>
+
+                <button type="submit" class="primary-button">
+                    Iniciar sesión
+                </button>
+
+                <p class="auth-bottom">
+                    ¿No tienes cuenta?
+                    <a asp-controller="Home" asp-action="Registro">
+                        Crear cuenta
+                    </a>
+                </p>
+
+            </form>
+
+            <footer class="auth-footer">
+                © 2026 ProtecciónTotal
+            </footer>
+
+        </section>
+
+    </main>
+
+    <script>
+            document.querySelectorAll('.toggle-password').forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const campo = document.getElementById(boton.dataset.target);
+                    const visible = campo.type === 'password';
+
+                    campo.type = visible ? 'text' : 'password';
+                    boton.textContent = visible ? 'Ocultar' : 'Mostrar';
+                });
+            });
+
+            const form = document.getElementById('formLogin');
+            const mensaje = document.getElementById('mensaje');
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+
+                mensaje.hidden = true;
+
+                const boton = form.querySelector('[type="submit"]');
+
+                boton.disabled = true;
+                boton.textContent = 'Ingresando...';
+
+                try {
+                    const token = form.querySelector(
+                        '[name="__RequestVerificationToken"]'
+                    ).value;
+
+                    const respuesta = await fetch('/api/usuarios/login', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify({
+                            correo: document.getElementById('correo').value.trim(),
+                            clave: document.getElementById('clave').value,
+                            recordarSesion: document.getElementById('recordarSesion').checked
+                        })
+                    });
+
+                    const datos = await respuesta.json().catch(() => ({}));
+
+                    if (!respuesta.ok) {
+                        throw new Error(
+                            datos.mensaje ||
+                            'No se pudo iniciar sesión. Revisa tus credenciales.'
+                        );
+                    }
+
+                    window.location.href = datos.redireccion || '/Home/Index';
+
+                } catch (error) {
+                    mensaje.textContent = error.message;
+                    mensaje.hidden = false;
+                } finally {
+                    boton.disabled = false;
+                    boton.textContent = 'Iniciar sesión';
+                }
+            });
+    </script>
+
+</body>
+</html>

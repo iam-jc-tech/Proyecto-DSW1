@@ -1,0 +1,361 @@
+:root {
+    --background: #080e19;
+    --panel: #111827;
+    --input: #0b1220;
+    --gold: #c5a059;
+    --gold-hover: #dfbd79;
+    --white: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --error: #f87171;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient( ellipse at top left, #1b2a41, #080e19 65% );
+    color: var(--white);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .45);
+}
+
+.brand-panel {
+    padding: 45px;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient( 145deg, #1e3049, #0b1220 80% );
+    border-right: 1px solid var(--border);
+}
+
+.brand-icon {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 24px;
+}
+
+.brand-panel h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+    .brand-panel h2 span {
+        color: var(--gold);
+    }
+
+.brand-tag {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.brand-content {
+    margin: auto 0;
+    padding: 35px 0;
+}
+
+    .brand-content h1 {
+        font-size: clamp(30px, 4vw, 44px);
+        line-height: 1.2;
+        margin: 0 0 20px;
+    }
+
+    .brand-content p {
+        color: var(--muted);
+        line-height: 1.7;
+    }
+
+.feature {
+    margin: 18px 0;
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.brand-panel small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.form-panel {
+    padding: 45px;
+    align-self: center;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.form-panel h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin: 10px 0 30px;
+    font-size: 14px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+    .field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .field input {
+        width: 100%;
+        min-width: 0;
+        height: 47px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: var(--input);
+        color: var(--white);
+        font: inherit;
+        font-size: 14px;
+        outline: none;
+        color-scheme: dark;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+        .field input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, .13);
+        }
+
+        .field input::placeholder {
+            color: #64748b;
+        }
+
+.password-field {
+    position: relative;
+}
+
+    .password-field input {
+        padding-right: 85px;
+    }
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+    font-size: 12px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 13px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+    a:hover {
+        color: var(--gold-hover);
+        text-decoration: underline;
+    }
+
+.primary-button {
+    width: 100%;
+    padding: 14px;
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+    .primary-button:hover {
+        background: var(--gold-hover);
+        transform: translateY(-1px);
+    }
+
+    .primary-button:disabled {
+        opacity: .6;
+        cursor: wait;
+        transform: none;
+    }
+
+.auth-bottom {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 25px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.message {
+    background: rgba(239, 68, 68, .1);
+    color: var(--error);
+    border: 1px solid rgba(239, 68, 68, .3);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+    .message.success {
+        color: #86efac;
+        background: rgba(34, 197, 94, .1);
+        border-color: rgba(34, 197, 94, .3);
+    }
+
+.register-container {
+    max-width: 1150px;
+    grid-template-columns: .8fr 1.2fr;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+}
+
+.strength-track {
+    height: 5px;
+    border-radius: 10px;
+    background: var(--border);
+    overflow: hidden;
+    margin: 10px 0 5px;
+}
+
+#strengthBar {
+    width: 0;
+    height: 100%;
+    transition: width .3s;
+}
+
+#strengthText {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.terms {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+    .terms summary {
+        cursor: pointer;
+        color: var(--gold);
+    }
+
+.terms-check {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 800px) {
+    body {
+        padding: 18px;
+    }
+
+    .auth-container,
+    .register-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .brand-panel {
+        min-height: auto;
+        padding: 25px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .brand-content,
+        .brand-panel small {
+            display: none;
+        }
+
+    .form-panel {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 420px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-panel {
+        padding: 22px;
+    }
+
+    .brand-panel h2 {
+        font-size: 19px;
+    }
+}

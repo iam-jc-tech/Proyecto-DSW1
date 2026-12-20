@@ -1,0 +1,154 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Centro de ayuda";
+}
+
+<section class="ayuda-hero">
+
+    <div class="container text-center">
+
+        <span class="hero-etiqueta">
+            ESTAMOS PARA AYUDARTE
+        </span>
+
+        <h1>¿En qué podemos ayudarte?</h1>
+
+        <p>Centro de atención ProtecciónTotal</p>
+
+    </div>
+
+</section>
+
+<div class="container py-5">
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
+        ← Volver al inicio
+    </a>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <div class="tarjeta-cliente">
+
+                <div class="categoria-icono">👤</div>
+
+                <h4>Mi cuenta</h4>
+
+                <p>
+                    Información sobre el registro
+                    y acceso a tu cuenta.
+                </p>
+
+                <a href="#pregunta1">Consultar información</a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="tarjeta-cliente">
+
+                <div class="categoria-icono">🔐</div>
+
+                <h4>Seguridad</h4>
+
+                <p>
+                    Conoce cómo protegemos
+                    tus credenciales.
+                </p>
+
+                <a href="#pregunta2">Consultar información</a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="tarjeta-cliente">
+
+                <div class="categoria-icono">📦</div>
+
+                <h4>Productos</h4>
+
+                <p>
+                    Información sobre nuestro
+                    catálogo académico.
+                </p>
+
+                <a href="#pregunta3">Consultar información</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="mb-4">Preguntas frecuentes</h2>
+
+    <div class="preguntas-frecuentes">
+
+        <details id="pregunta1">
+
+            <summary>¿Cómo funciona mi cuenta?</summary>
+
+            <p>
+                Tu cuenta te permite ingresar a la plataforma
+                mediante tu correo electrónico y contraseña.
+            </p>
+
+        </details>
+
+        <details id="pregunta2">
+
+            <summary>¿Mi contraseña está protegida?</summary>
+
+            <p>
+                Sí. Las contraseñas se almacenan mediante
+                hash para proteger tus credenciales.
+            </p>
+
+        </details>
+
+        <details id="pregunta3">
+
+            <summary>¿Cómo consulto los productos?</summary>
+
+            <p>
+                El catálogo académico organizará los productos
+                de protección por categorías.
+                Actualmente se encuentra en preparación.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>¿Qué hago si olvidé mi contraseña?</summary>
+
+            <p>
+                La recuperación mediante correo electrónico
+                estará disponible cuando se complete
+                la configuración del servicio.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>¿Cómo cierro mi sesión?</summary>
+
+            <p>
+                Presiona tu nombre en el menú superior
+                y selecciona Cerrar sesión.
+            </p>
+
+        </details>
+
+    </div>
+
+</div>

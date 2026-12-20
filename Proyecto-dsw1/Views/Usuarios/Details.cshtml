@@ -1,0 +1,45 @@
+@model Usuario
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalle de usuario";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalle de usuario <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.nombre)</dt>
+            <dd class="col-sm-8" data-campo="nombre">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.correo)</dt>
+            <dd class="col-sm-8" data-campo="correo">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.documentoIdentidad)</dt>
+            <dd class="col-sm-8" data-campo="documentoIdentidad">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaNacimiento)</dt>
+            <dd class="col-sm-8" data-campo="fechaNacimiento" data-tipo="fecha">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.RolId)</dt>
+            <dd class="col-sm-8" data-campo="RolId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaRegistro)</dt>
+            <dd class="col-sm-8" data-campo="fechaRegistro" data-tipo="fechaHora">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.detalle({
+            api: '/api/usuarios',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            lookups: {
+                RolId: { api: '/api/roles', texto: 'nombre' }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,50 @@
+@model Pago
+
+@* Formulario compartido por Create.cshtml y Edit.cshtml *@
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="pedidoId" class="form-label"></label>
+        <select asp-for="pedidoId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="pedidoId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="metodoPago" class="form-label"></label>
+        <select asp-for="metodoPago" class="form-select">
+            <option value="">-- Seleccione --</option>
+            <option value="Yape">Yape</option>
+            <option value="Plin">Plin</option>
+            <option value="Tarjeta de crédito">Tarjeta de crédito</option>
+            <option value="Tarjeta de débito">Tarjeta de débito</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Efectivo">Efectivo</option>
+        </select>
+        <span asp-validation-for="metodoPago" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="codigoTransaccion" class="form-label"></label>
+        <input asp-for="codigoTransaccion" class="form-control" />
+        <span asp-validation-for="codigoTransaccion" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="monto" class="form-label"></label>
+        <input asp-for="monto" class="form-control" type="number" step="0.01" min="0" />
+        <span asp-validation-for="monto" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="estadoPago" class="form-label"></label>
+        <select asp-for="estadoPago" class="form-select">
+            <option value="">-- Seleccione --</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Rechazado">Rechazado</option>
+            <option value="Reembolsado">Reembolsado</option>
+        </select>
+        <span asp-validation-for="estadoPago" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="fechaPago" class="form-label"></label>
+        <input asp-for="fechaPago" class="form-control" type="datetime-local" />
+        <span asp-validation-for="fechaPago" class="text-danger small"></span>
+    </div>
+</div>

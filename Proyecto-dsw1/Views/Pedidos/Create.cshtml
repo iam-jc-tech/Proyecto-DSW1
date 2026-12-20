@@ -1,0 +1,36 @@
+@model Pedido
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nuevo pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Nuevo pedido</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <partial name="_Form" model="Model" />
+            <hr />
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/pedidos',
+            id: 0,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'usuarioId', api: '/api/usuarios', texto: u => `${u.nombre} (${u.correo})` },
+                { nombre: 'direccionEnvioId', api: '/api/direccionesenvio', texto: d => `${d.direccion} - ${d.ciudad}`, dependeDe: 'usuarioId', campoFiltro: 'usuarioId' }
+            ]
+        });
+    </script>
+}
