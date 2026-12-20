@@ -1,0 +1,315 @@
+﻿@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | ProtecciónTotal</title>
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body>
+
+    <main class="auth-container register-container">
+
+        <section class="brand-panel">
+
+            <div class="brand-icon">PT</div>
+            <h2>PROTECCIÓN<span>TOTAL</span></h2>
+
+            <div class="brand-content">
+                <h1>Bienvenido a nuestra comunidad.</h1>
+
+                <p>Crea tu cuenta y accede a nuestra plataforma.</p>
+
+                <div class="feature">✓ Registro gratuito</div>
+                <div class="feature">✓ Información protegida</div>
+                <div class="feature">✓ Perfil personalizado</div>
+            </div>
+
+            <small>ProtecciónTotal | Prototipo académico</small>
+
+        </section>
+
+        <section class="form-panel">
+
+            <p class="eyebrow">REGISTRO DE CLIENTES</p>
+            <h1>Crea tu cuenta</h1>
+            <p class="subtitle">Completa tus datos personales.</p>
+
+            <form id="formRegistro" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="nombre">Nombres</label>
+                        <input id="nombre" name="nombre"
+                               minlength="2" maxlength="50"
+                               autocomplete="given-name"
+                               placeholder="Tus nombres" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="apellidos">Apellidos</label>
+                        <input id="apellidos" name="apellidos"
+                               minlength="2" maxlength="80"
+                               autocomplete="family-name"
+                               placeholder="Tus apellidos" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="documentoIdentidad">DNI</label>
+                        <input id="documentoIdentidad"
+                               name="documentoIdentidad"
+                               inputmode="numeric"
+                               pattern="[0-9]{8}"
+                               maxlength="8"
+                               placeholder="8 dígitos" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="celular">Celular</label>
+                        <input id="celular" name="celular"
+                               type="tel"
+                               inputmode="numeric"
+                               pattern="9[0-9]{8}"
+                               maxlength="9"
+                               placeholder="987654321" required />
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="correo">Correo electrónico</label>
+                    <input id="correo" name="correo"
+                           type="email" maxlength="254"
+                           autocomplete="email"
+                           placeholder="correo@ejemplo.com" required />
+                </div>
+
+                <div class="field">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input id="fechaNacimiento"
+                           name="fechaNacimiento"
+                           type="date"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           required />
+                </div>
+
+                <div class="field">
+                    <label for="clave">Contraseña</label>
+
+                    <div class="password-field">
+                        <input id="clave" name="clave"
+                               type="password"
+                               minlength="12" maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Mínimo 12 caracteres"
+                               required />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="clave">
+                            Mostrar
+                        </button>
+                    </div>
+
+                    <div class="strength-track">
+                        <div id="strengthBar"></div>
+                    </div>
+
+                    <small id="strengthText">
+                        Utiliza una contraseña larga y única.
+                    </small>
+                </div>
+
+                <div class="field">
+                    <label for="confirmarClave">Confirmar contraseña</label>
+
+                    <div class="password-field">
+                        <input id="confirmarClave"
+                               name="confirmarClave"
+                               type="password"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Repite tu contraseña"
+                               required />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="confirmarClave">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <details class="terms">
+                    <summary>Términos de uso del prototipo</summary>
+                    <p>
+                        Esta plataforma es una demostración académica.
+                        Utiliza únicamente datos de prueba y no información
+                        personal real. No permite operaciones comerciales
+                        reales con artículos regulados.
+                    </p>
+                </details>
+
+                <label class="check-label terms-check">
+                    <input type="checkbox"
+                           id="aceptaTerminos"
+                           required />
+                    Acepto los términos de uso.
+                </label>
+
+                <div id="mensaje" class="message" role="alert" hidden></div>
+
+                <button type="submit" class="primary-button">
+                    Crear mi cuenta
+                </button>
+
+                <p class="auth-bottom">
+                    ¿Ya tienes cuenta?
+                    <a asp-controller="Home" asp-action="Login">
+                        Iniciar sesión
+                    </a>
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script>
+            document.querySelectorAll('.toggle-password').forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const campo = document.getElementById(boton.dataset.target);
+                    const visible = campo.type === 'password';
+
+                    campo.type = visible ? 'text' : 'password';
+                    boton.textContent = visible ? 'Ocultar' : 'Mostrar';
+                });
+            });
+
+            ['documentoIdentidad', 'celular'].forEach(id => {
+                const campo = document.getElementById(id);
+
+                campo.addEventListener('input', () => {
+                    campo.value = campo.value.replace(/[^0-9]/g, '');
+                });
+            });
+
+            const clave = document.getElementById('clave');
+
+            clave.addEventListener('input', () => {
+                const valor = clave.value;
+                let puntos = 0;
+
+                if (valor.length >= 12) puntos++;
+                if (valor.length >= 16) puntos++;
+                if (/[a-z]/.test(valor) && /[A-Z]/.test(valor)) puntos++;
+                if (/[0-9]/.test(valor)) puntos++;
+                if (/[^a-zA-Z0-9]/.test(valor)) puntos++;
+
+                const barra = document.getElementById('strengthBar');
+                const texto = document.getElementById('strengthText');
+
+                barra.style.width = (puntos * 20) + '%';
+
+                if (valor.length < 12) {
+                    barra.style.background = '#ef4444';
+                    texto.textContent = 'Mínimo 12 caracteres';
+                } else if (puntos < 4) {
+                    barra.style.background = '#eab308';
+                    texto.textContent = 'Complejidad media';
+                } else {
+                    barra.style.background = '#22c55e';
+                    texto.textContent = 'Complejidad alta';
+                }
+            });
+
+            const form = document.getElementById('formRegistro');
+            const mensaje = document.getElementById('mensaje');
+
+            const valor = id => document.getElementById(id).value;
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+
+                mensaje.hidden = true;
+                mensaje.className = 'message';
+
+                if (valor('clave') !== valor('confirmarClave')) {
+                    mensaje.textContent = 'Las contraseñas no coinciden.';
+                    mensaje.hidden = false;
+                    return;
+                }
+
+                const boton = form.querySelector('[type="submit"]');
+
+                boton.disabled = true;
+                boton.textContent = 'Creando cuenta...';
+
+                const datos = {
+                    nombre: valor('nombre').trim(),
+                    apellidos: valor('apellidos').trim(),
+                    correo: valor('correo').trim(),
+                    documentoIdentidad: valor('documentoIdentidad'),
+                    celular: valor('celular'),
+                    fechaNacimiento: valor('fechaNacimiento'),
+                    clave: valor('clave'),
+                    confirmarClave: valor('confirmarClave'),
+                    aceptaTerminos: document.getElementById('aceptaTerminos').checked
+                };
+
+                try {
+                    const token = form.querySelector(
+                        '[name="__RequestVerificationToken"]'
+                    ).value;
+
+                    const respuesta = await fetch('/api/usuarios/registrar', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify(datos)
+                    });
+
+                    const resultado = await respuesta.json().catch(() => ({}));
+
+                    if (!respuesta.ok) {
+                        let error = resultado.mensaje || 'No se pudo crear la cuenta.';
+
+                        if (resultado.errors) {
+                            error = Object.values(resultado.errors).flat().join(' ');
+                        }
+
+                        throw new Error(error);
+                    }
+
+                    mensaje.className = 'message success';
+                    mensaje.textContent = '¡Cuenta creada correctamente!';
+                    mensaje.hidden = false;
+
+                    setTimeout(() => {
+                        window.location.href = '/Home/Login';
+                    }, 1500);
+
+                } catch (error) {
+                    mensaje.textContent = error.message;
+                    mensaje.hidden = false;
+                    boton.disabled = false;
+                    boton.textContent = 'Crear mi cuenta';
+                }
+            });
+    </script>
+
+</body>
+</html>

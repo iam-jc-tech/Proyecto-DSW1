@@ -1,0 +1,31 @@
+@model DetallePedido
+
+@* Formulario compartido por Create.cshtml y Edit.cshtml *@
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="pedidoId" class="form-label"></label>
+        <select asp-for="pedidoId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="pedidoId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="productoId" class="form-label"></label>
+        <select asp-for="productoId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="productoId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="cantidad" class="form-label"></label>
+        <input asp-for="cantidad" class="form-control" type="number" step="1" />
+        <span asp-validation-for="cantidad" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="precioUnitario" class="form-label"></label>
+        <input asp-for="precioUnitario" class="form-control" type="number" step="0.01" min="0" />
+        <span asp-validation-for="precioUnitario" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="subtotal" class="form-label"></label>
+        <input asp-for="subtotal" class="form-control" type="number" step="0.01" min="0" readonly />
+        <span asp-validation-for="subtotal" class="text-danger small"></span>
+    </div>
+</div>

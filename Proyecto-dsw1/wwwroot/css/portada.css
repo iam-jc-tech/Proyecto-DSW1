@@ -1,0 +1,323 @@
+﻿/* =====================================
+   PORTADA PREMIUM - PROTECCIONTOTAL
+===================================== */
+
+.portada-premium {
+    background: #111827;
+    overflow: hidden;
+}
+
+.banner-premium {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    color: white;
+}
+
+.banner-proteccion {
+    background-image: linear-gradient(90deg, rgba(10, 16, 28, .97), rgba(10, 16, 28, .65), rgba(10, 16, 28, .12)), url('../images/banners/banner-proteccion.jpg');
+}
+
+.banner-seguridad {
+    background-image: linear-gradient(90deg, rgba(10, 16, 28, .97), rgba(10, 16, 28, .65), rgba(10, 16, 28, .12)), url('../images/banners/banner-seguridad.jpg');
+}
+
+.banner-emergencias {
+    background-image: linear-gradient(90deg, rgba(10, 16, 28, .97), rgba(10, 16, 28, .65), rgba(10, 16, 28, .12)), url('../images/banners/banner-emergencias.jpg');
+}
+
+.banner-texto {
+    max-width: 780px;
+    padding: 75px 30px;
+}
+
+.banner-etiqueta {
+    display: inline-block;
+    color: #d4b475;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px 20px;
+    border: 1px solid rgba(197,160,89,.45);
+    border-radius: 40px;
+    margin-bottom: 25px;
+}
+
+.banner-texto h1 {
+    font-size: clamp(42px, 5vw, 82px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+
+    .banner-texto h1 span {
+        display: block;
+        color: #c5a059;
+    }
+
+.banner-texto p {
+    max-width: 620px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin-bottom: 35px;
+}
+
+.banner-texto .tienda-btn-dorado {
+    display: inline-flex;
+    transition: transform .3s, box-shadow .3s;
+}
+
+    .banner-texto .tienda-btn-dorado:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(197,160,89,.35);
+    }
+
+.carousel-item.active .banner-etiqueta {
+    animation: entradaBanner .7s both;
+}
+
+.carousel-item.active h1 {
+    animation: entradaBanner .9s .15s both;
+}
+
+.carousel-item.active p {
+    animation: entradaBanner .9s .3s both;
+}
+
+.carousel-item.active .tienda-btn-dorado {
+    animation: entradaBanner .9s .45s both;
+}
+
+@keyframes entradaBanner {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portada-premium .carousel-control-prev,
+.portada-premium .carousel-control-next {
+    width: 5%;
+}
+
+.portada-premium .carousel-indicators button {
+    width: 35px;
+    height: 5px;
+    border-radius: 8px;
+    background-color: #c5a059;
+}
+
+.portada-premium .carousel-indicators .active {
+    width: 55px;
+}
+
+/* FRANJA DE CONFIANZA */
+
+.franja-confianza {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 32px 0;
+}
+
+.franja-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+    .franja-grid > div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 7px;
+        transition: transform .3s;
+    }
+
+        .franja-grid > div:hover {
+            transform: translateY(-5px);
+        }
+
+    .franja-grid span {
+        font-size: 30px;
+    }
+
+    .franja-grid strong {
+        color: #111827;
+        font-size: 16px;
+    }
+
+    .franja-grid small {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+/* CENTRO DE INFORMACION */
+
+.normativa-seccion {
+    padding: 85px 0;
+    background: linear-gradient( 135deg, #111827, #22344b);
+    color: #fff;
+}
+
+.normativa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.normativa-texto h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+    .normativa-texto h2 span {
+        color: #c5a059;
+    }
+
+.normativa-texto p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.normativa-texto a {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.normativa-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+    .normativa-tarjetas article {
+        padding: 25px;
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 16px;
+        transition: transform .3s, border-color .3s;
+    }
+
+        .normativa-tarjetas article:hover {
+            transform: translateY(-7px);
+            border-color: #c5a059;
+        }
+
+        .normativa-tarjetas article span {
+            font-size: 30px;
+        }
+
+    .normativa-tarjetas h3 {
+        font-size: 18px;
+        margin: 15px 0 10px;
+        color: #d4b475;
+    }
+
+    .normativa-tarjetas p {
+        color: #cbd5e1;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+/* ANIMACIONES DE PRODUCTOS */
+
+.tienda-producto {
+    transition: transform .3s, box-shadow .3s;
+}
+
+    .tienda-producto:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 35px rgba(15,23,42,.12);
+    }
+
+.tienda-producto-imagen img {
+    transition: transform .5s;
+}
+
+.tienda-producto:hover .tienda-producto-imagen img {
+    transform: scale(1.06);
+}
+
+.tienda-categoria {
+    transition: transform .3s, box-shadow .3s;
+}
+
+    .tienda-categoria:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 30px rgba(15,23,42,.12);
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+
+    .banner-premium {
+        min-height: 560px;
+    }
+
+    .normativa-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .franja-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+
+    .banner-premium {
+        min-height: 550px;
+    }
+
+    .banner-texto {
+        padding: 55px 20px;
+    }
+
+        .banner-texto h1 {
+            font-size: 42px;
+        }
+
+        .banner-texto p {
+            font-size: 16px;
+        }
+
+    .banner-etiqueta {
+        font-size: 10px;
+    }
+
+    .normativa-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .normativa-seccion {
+        padding: 50px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portada-premium *,
+    .normativa-seccion *,
+    .tienda-producto,
+    .tienda-categoria {
+        animation: none !important;
+        transition: none !important;
+    }
+}

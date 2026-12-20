@@ -1,0 +1,49 @@
+@model Usuario
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Eliminar usuario";
+}
+
+<div class="titulo-pagina">
+    <h2>Eliminar usuario <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="alert alert-warning">¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.</div>
+
+<div class="card card-crud border-danger">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.nombre)</dt>
+            <dd class="col-sm-8" data-campo="nombre">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.correo)</dt>
+            <dd class="col-sm-8" data-campo="correo">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.documentoIdentidad)</dt>
+            <dd class="col-sm-8" data-campo="documentoIdentidad">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaNacimiento)</dt>
+            <dd class="col-sm-8" data-campo="fechaNacimiento" data-tipo="fecha">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.RolId)</dt>
+            <dd class="col-sm-8" data-campo="RolId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaRegistro)</dt>
+            <dd class="col-sm-8" data-campo="fechaRegistro" data-tipo="fechaHora">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <button type="button" id="btnEliminar" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.eliminar({
+            api: '/api/usuarios',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            boton: '#btnEliminar',
+            volver: '@Url.Action("Index")',
+            lookups: {
+                RolId: { api: '/api/roles', texto: 'nombre' }
+            }
+        });
+    </script>
+}

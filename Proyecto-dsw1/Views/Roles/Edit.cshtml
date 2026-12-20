@@ -1,0 +1,33 @@
+@model Rol
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Editar rol";
+}
+
+<div class="titulo-pagina">
+    <h2>Editar rol</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <partial name="_Form" model="Model" />
+            <hr />
+            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/roles',
+            id: @Model.Id,
+            volver: '@Url.Action("Index")',
+            selects: []
+        });
+    </script>
+}

@@ -1,0 +1,197 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primario: #1a2b4a;
+    --secundario: #2e436b;
+    --acento: #d4a028;
+    --acento-claro: #e6b33a;
+    --fondo: #f0f2f5;
+    --blanco: #ffffff;
+    --texto-oscuro: #333;
+    --borde: #ddd;
+    --error: #dc3545;
+    --exito: #28a745;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primario) 0%, var(--secundario) 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.contenedor-registro {
+    background: var(--blanco);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 460px;
+    padding: 2.2rem;
+    animation: aparecer 0.4s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contenedor-registro h2 {
+    text-align: center;
+    color: var(--primario);
+    font-size: 1.7rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+}
+
+.grupo-form {
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+    .grupo-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--texto-oscuro);
+        font-weight: 500;
+        font-size: 0.92rem;
+    }
+
+    .grupo-form input,
+    .grupo-form select {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--borde);
+        border-radius: 8px;
+        font-size: 0.98rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        outline: none;
+        background: white;
+    }
+
+        .grupo-form input:focus,
+        .grupo-form select:focus {
+            border-color: var(--acento);
+            box-shadow: 0 0 0 3px rgba(212, 160, 40, 0.2);
+        }
+
+        .grupo-form input.input-invalido,
+        .grupo-form select.input-invalido {
+            border-color: var(--error);
+        }
+
+.texto-validacion {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+/* Icono ojito contraseña */
+.icono-contraseña {
+    position: absolute;
+    right: 14px;
+    top: 36px;
+    cursor: pointer;
+    color: #777;
+    font-size: 1.15rem;
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+    .icono-contraseña:hover {
+        color: var(--primario);
+    }
+
+.contenedor-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    padding: 0.9rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-registrar {
+    background: linear-gradient(90deg, var(--acento) 0%, var(--acento-claro) 100%);
+    color: var(--primario);
+}
+
+    .btn-registrar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 160, 40, 0.35);
+    }
+
+.btn-volver {
+    background: transparent;
+    color: var(--secundario);
+    border: 2px solid var(--borde);
+}
+
+    .btn-volver:hover {
+        border-color: var(--secundario);
+        color: var(--primario);
+    }
+
+.link-login {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid #eee;
+    font-size: 0.92rem;
+    color: #666;
+}
+
+    .link-login a {
+        color: var(--acento);
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .link-login a:hover {
+            color: var(--primario);
+            text-decoration: underline;
+        }
+
+.campo-oculto {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .contenedor-registro {
+        padding: 1.5rem;
+    }
+
+        .contenedor-registro h2 {
+            font-size: 1.45rem;
+        }
+}

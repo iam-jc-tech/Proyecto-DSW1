@@ -1,0 +1,133 @@
+﻿@model Proyecto_dsw1.DTOs.ActualizarPerfilDto
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Mi perfil";
+}
+
+<link rel="stylesheet"
+      href="~/css/perfil.css"
+      asp-append-version="true" />
+
+<section class="container perfil-pagina">
+
+    <div class="perfil-encabezado">
+
+        <span>PROTECCIÓNTOTAL</span>
+
+        <h1>Mi cuenta</h1>
+
+        <p>Administra tu información personal.</p>
+
+    </div>
+
+    <div class="perfil-grid">
+
+        <partial name="_MenuPerfil" />
+
+        <div class="perfil-card">
+
+            <h2>Información personal</h2>
+
+            <p class="perfil-descripcion">
+                Consulta y actualiza tus datos.
+            </p>
+
+            @if (TempData["Exito"] != null)
+            {
+                <div class="perfil-exito">
+                    ✓ @TempData["Exito"]
+                </div>
+            }
+
+            <form asp-controller="Perfil"
+                  asp-action="Index"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="perfil-campos">
+
+                    <div>
+                        <label asp-for="nombre"></label>
+
+                        <input asp-for="nombre"
+                               class="form-control" />
+
+                        <span asp-validation-for="nombre"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="apellidos"></label>
+
+                        <input asp-for="apellidos"
+                               class="form-control" />
+
+                        <span asp-validation-for="apellidos"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div>
+                        <label>Correo electrónico</label>
+
+                        <input value="@ViewBag.Correo"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                    <div>
+                        <label>DNI</label>
+
+                        <input value="@ViewBag.Dni"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                    <div>
+                        <label asp-for="celular"></label>
+
+                        <input asp-for="celular"
+                               class="form-control"
+                               type="tel"
+                               maxlength="9" />
+
+                        <span asp-validation-for="celular"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div>
+                        <label>Fecha de nacimiento</label>
+
+                        <input value="@ViewBag.FechaNacimiento"
+                               class="form-control"
+                               readonly />
+                    </div>
+
+                </div>
+
+                <div class="perfil-registro">
+
+                    <span>Cliente desde</span>
+
+                    <strong>@ViewBag.FechaRegistro</strong>
+
+                </div>
+
+                <button type="submit"
+                        class="perfil-guardar">
+                    Guardar cambios
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

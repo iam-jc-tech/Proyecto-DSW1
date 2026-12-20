@@ -1,0 +1,285 @@
+/* ==========================================
+   ANIMACIONES DEL CENTRO DE GESTIÓN
+========================================== */
+
+@keyframes ptEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ptCrecimiento {
+    from {
+        transform: scaleY(0);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes ptCircular {
+    from {
+        opacity: 0;
+        transform: scale(.65) rotate(-60deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes ptProgreso {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes ptBrillo {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 150%;
+    }
+}
+
+/* Bienvenida */
+
+.gestion-bienvenida {
+    position: relative;
+    overflow: hidden;
+    animation: ptEntrada .65s ease both;
+}
+
+    .gestion-bienvenida::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 45%;
+        height: 100%;
+        background: linear-gradient( 110deg, transparent, rgba(255, 255, 255, .08), transparent );
+        transform: skewX(-20deg);
+        animation: ptBrillo 2s ease .5s both;
+        pointer-events: none;
+    }
+
+/* Indicadores principales */
+
+.gestion-kpi {
+    animation: ptEntrada .65s ease both;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+    .gestion-kpi:nth-child(1) {
+        animation-delay: .10s;
+    }
+
+    .gestion-kpi:nth-child(2) {
+        animation-delay: .20s;
+    }
+
+    .gestion-kpi:nth-child(3) {
+        animation-delay: .30s;
+    }
+
+    .gestion-kpi:nth-child(4) {
+        animation-delay: .40s;
+    }
+
+    .gestion-kpi:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 28px rgba(17, 24, 39, .13);
+        border-color: #c5a059;
+    }
+
+.gestion-kpi-icon {
+    transition: transform .3s ease;
+}
+
+.gestion-kpi:hover .gestion-kpi-icon {
+    transform: scale(1.15);
+}
+
+/* Tarjetas de estadísticas */
+
+.gestion-card {
+    animation: ptEntrada .75s ease both;
+    animation-delay: .25s;
+    transition: box-shadow .3s ease;
+}
+
+    .gestion-card:hover {
+        box-shadow: 0 8px 24px rgba(17, 24, 39, .09);
+    }
+
+/* Gráfico de barras */
+
+.gestion-bar {
+    transform-origin: bottom;
+    animation: ptCrecimiento 1.2s cubic-bezier(.22, 1, .36, 1) both;
+    animation-delay: .45s;
+    transition: filter .25s ease;
+}
+
+    .gestion-bar:hover {
+        filter: brightness(1.15);
+    }
+
+/* Gráfico circular */
+
+.gestion-donut {
+    animation: ptCircular 1.1s ease both;
+    animation-delay: .4s;
+}
+
+/* Barra de cuentas habilitadas */
+
+.gestion-progress > div {
+    transform-origin: left;
+    animation: ptProgreso 1.4s ease both;
+    animation-delay: .5s;
+}
+
+/* Registros recientes */
+
+.gestion-activity {
+    animation: ptEntrada .6s ease both;
+    transition: background-color .25s ease, padding .25s ease;
+    border-radius: 8px;
+}
+
+    .gestion-activity:nth-of-type(1) {
+        animation-delay: .35s;
+    }
+
+    .gestion-activity:nth-of-type(2) {
+        animation-delay: .45s;
+    }
+
+    .gestion-activity:nth-of-type(3) {
+        animation-delay: .55s;
+    }
+
+    .gestion-activity:nth-of-type(4) {
+        animation-delay: .65s;
+    }
+
+    .gestion-activity:nth-of-type(5) {
+        animation-delay: .75s;
+    }
+
+    .gestion-activity:hover {
+        background-color: #f5f7fa;
+    }
+
+.gestion-activity-avatar {
+    transition: transform .25s ease;
+}
+
+.gestion-activity:hover .gestion-activity-avatar {
+    transform: scale(1.10);
+}
+
+/* Corrección visual de las fechas */
+
+.gestion-activity-date {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+.gestion-activity-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Menú lateral */
+
+.sidebar-menu a {
+    transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+    .sidebar-menu a:hover {
+        transform: translateX(4px);
+        color: #c5a059;
+    }
+
+/* Enlaces del dashboard */
+
+.gestion-link {
+    transition: color .25s ease;
+}
+
+    .gestion-link:hover {
+        color: #94743c;
+    }
+
+/* Barra de desplazamiento lateral */
+
+.sidebar-menu {
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+}
+
+    .sidebar-menu::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+/* Adaptación para celulares */
+
+@media (max-width: 576px) {
+
+    .gestion-activity {
+        flex-wrap: wrap;
+    }
+
+    .gestion-activity-date {
+        margin-left: 0;
+    }
+
+    .gestion-bienvenida h1 {
+        font-size: 25px;
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gestion-bienvenida,
+    .gestion-bienvenida::after,
+    .gestion-kpi,
+    .gestion-card,
+    .gestion-bar,
+    .gestion-donut,
+    .gestion-progress > div,
+    .gestion-activity {
+        animation: none !important;
+        transition: none !important;
+    }
+}

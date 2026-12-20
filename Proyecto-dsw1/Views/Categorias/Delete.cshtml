@@ -1,0 +1,41 @@
+@model Categoria
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Eliminar categoría";
+}
+
+<div class="titulo-pagina">
+    <h2>Eliminar categoría <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="alert alert-warning">¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.</div>
+
+<div class="card card-crud border-danger">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.nombre)</dt>
+            <dd class="col-sm-8" data-campo="nombre">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.descripcion)</dt>
+            <dd class="col-sm-8" data-campo="descripcion">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.requiereMayoriaEdad)</dt>
+            <dd class="col-sm-8" data-campo="requiereMayoriaEdad" data-tipo="bool">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <button type="button" id="btnEliminar" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.eliminar({
+            api: '/api/categorias',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            boton: '#btnEliminar',
+            volver: '@Url.Action("Index")',
+            lookups: {}
+        });
+    </script>
+}

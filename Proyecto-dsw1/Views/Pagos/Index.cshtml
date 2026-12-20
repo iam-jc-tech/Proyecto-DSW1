@@ -1,0 +1,401 @@
+@using Proyecto_dsw1.Models
+@model IEnumerable<Pago>
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Pagos";
+
+    var pagos = Model.ToList();
+
+    var totalPagado = pagos
+        .Where(p => p.estadoPago == "Pagado")
+        .Sum(p => p.monto);
+}
+
+<style>
+    .pagos-banner {
+        background: linear-gradient(120deg, #111827, #263b55);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+     .pagos-banner small {
+            color: #c5a059;
+            letter-spacing: 2px;
+        }
+
+    .pago-tabla th {
+        background: #f8fafc;
+        color: #475569;
+        padding: 16px;
+        font-size: 13px;
+        white-space: nowrap;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .pago-tabla td {
+        padding: 16px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .pago-indicador {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 22px;
+        height: 100%;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+        .pago-indicador:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #00000012;
+        }
+
+        .pago-indicador span {
+            display: block;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .pago-indicador strong {
+            font-size: 28px;
+            color: #111827;
+        }
+
+    .pago-tabla {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+        .pago-tabla th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 16px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .pago-tabla td {
+            padding: 16px;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+    th.ordenable {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+    }
+
+        th.ordenable:hover {
+            background: #eef2f7;
+            color: #111827;
+        }
+
+    .icono-orden {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-left: 6px;
+    }
+
+    .pago-badge {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #e2e8f0;
+        color: #475569;
+    }
+
+        .pago-badge.pendiente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .pago-badge.pagado {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .pago-badge.rechazado,
+        .pago-badge.cancelado {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+    .pago-metodo {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .pago-modo {
+        display: inline-block;
+        background: #f4eedf;
+        color: #80652f;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-top: 15px;
+    }
+</style>
+
+<section class="pagos-banner">
+
+    <small>PROTECCIÓNTOTAL</small>
+
+    <h1 class="mt-2">Gestión de pagos</h1>
+
+    <p class="mb-0">
+        Consulta el historial y estado de las operaciones.
+    </p>
+
+    <span class="pago-modo">
+        Modo de prueba
+    </span>
+
+</section>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos registrados</span>
+
+            <strong>@pagos.Count</strong>
+
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos pendientes</span>
+
+            <strong>
+                @pagos.Count(p => p.estadoPago == "Pendiente")
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Pagos completados</span>
+
+            <strong>
+                @pagos.Count(p => p.estadoPago == "Pagado")
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+
+        <div class="pago-indicador">
+
+            <span>Total registrado</span>
+
+            <strong>
+                S/ @totalPagado.ToString("N2")
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="d-flex justify-content-between
+    align-items-center mb-3 flex-wrap gap-3">
+
+    <h4 class="mb-0">Historial de pagos</h4>
+
+    <input type="search"
+           id="buscarPago"
+           class="form-control"
+           style="max-width:320px"
+           placeholder="Buscar pago, pedido o método..." />
+
+</div>
+
+<div class="pago-tabla table-responsive">
+
+    <table class="table table-hover mb-0">
+
+        <thead>
+            <tr>
+                <th class="ordenable" onclick="ordenarTabla(0, 'texto')">
+                    Pedido <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(1, 'texto')">
+                    Método de pago <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(2, 'texto')">
+                    Transacción <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(3, 'numero')">
+                    Monto registrado <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(4, 'texto')">
+                    Estado <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(5, 'fecha')">
+                    Fecha <span class="icono-orden">↕</span>
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaPagos">
+
+            @foreach (var pago in pagos)
+            {
+                <tr>
+
+                    <td>
+                        <strong>
+                            @(pago.pedido?.numeroPedido
+                                ?? pago.pedidoId.ToString())
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="pago-metodo">
+                            @pago.metodoPago
+                        </span>
+                    </td>
+
+                    <td>
+                        @pago.codigoTransaccion
+                    </td>
+
+                    <td>
+                        <strong>
+                            S/ @pago.monto.ToString("N2")
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="pago-badge @(pago.estadoPago?.ToLowerInvariant())">
+                            @pago.estadoPago
+                        </span>
+                    </td>
+
+                    <td>
+                        @Html.DisplayFor(m => pago.fechaPago)
+                    </td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@pago.Id"
+                           class="btn btn-outline-dark btn-sm">
+
+                            Ver detalle
+
+                        </a>
+                    </td>
+
+                </tr>
+            }
+
+            @if (pagos.Count == 0)
+            {
+                <tr>
+                    <td colspan="7"
+                        class="text-center text-muted py-5">
+
+                        No hay pagos registrados.
+
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Buscador
+        document.getElementById("buscarPago")
+            .addEventListener("input", function () {
+                const texto = this.value.toLowerCase().trim();
+                document.querySelectorAll("#listaPagos tr").forEach(fila => {
+                    if (fila.cells.length < 2) return;
+                    fila.hidden = !fila.textContent.toLowerCase().includes(texto);
+                });
+            });
+
+        // Ordenamiento por encabezados
+        const estadoOrden = {};
+
+        function ordenarTabla(colIndex, tipo) {
+            const tbody = document.getElementById("listaPagos");
+            const filas = Array.from(tbody.rows);
+
+            if (filas.length === 0 || filas[0].cells.length < 2) return;
+
+            const asc = estadoOrden[colIndex] = !estadoOrden[colIndex];
+
+            document.querySelectorAll(".pago-tabla th.ordenable .icono-orden")
+                .forEach((icono, i) => {
+                    icono.textContent = i === colIndex ? (asc ? "▲" : "▼") : "↕";
+                    icono.style.color = i === colIndex ? "#111827" : "#94a3b8";
+                });
+
+            filas.sort((a, b) => {
+                let valA = a.cells[colIndex].textContent.trim();
+                let valB = b.cells[colIndex].textContent.trim();
+
+                if (tipo === "numero") {
+                    valA = parseFloat(valA.replace(/[^0-9.-]+/g, "")) || 0;
+                    valB = parseFloat(valB.replace(/[^0-9.-]+/g, "")) || 0;
+                    return asc ? valA - valB : valB - valA;
+                }
+
+                if (tipo === "fecha") {
+                    const toTime = (str) => {
+                        const match = str.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/i);
+                        if (!match) return 0;
+
+                        let [, d, m, y, hh, mm, ss = "00", ampm = ""] = match;
+                        hh = parseInt(hh, 10);
+
+                        if (/p/i.test(ampm) && hh < 12) hh += 12;
+                        if (/a/i.test(ampm) && hh === 12) hh = 0;
+
+                        return new Date(y, m - 1, d, hh, mm, ss).getTime() || 0;
+                    };
+                    return asc ? toTime(valA) - toTime(valB) : toTime(valB) - toTime(valA);
+                }
+
+                return asc
+                    ? valA.localeCompare(valB, 'es', { sensitivity: 'base' })
+                    : valB.localeCompare(valA, 'es', { sensitivity: 'base' });
+            });
+
+            filas.forEach(fila => tbody.appendChild(fila));
+        }
+    </script>
+}
+}

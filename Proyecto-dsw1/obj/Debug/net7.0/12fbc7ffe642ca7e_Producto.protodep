@@ -1,0 +1,2 @@
+obj\Debug\net7.0\Protos/Producto.cs \
+obj\Debug\net7.0\Protos/ProductoGrpc.cs: Protos/Producto.proto

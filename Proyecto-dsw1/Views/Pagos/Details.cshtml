@@ -1,0 +1,45 @@
+@model Pago
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalle de pago";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalle de pago <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.pedidoId)</dt>
+            <dd class="col-sm-8" data-campo="pedidoId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.metodoPago)</dt>
+            <dd class="col-sm-8" data-campo="metodoPago">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.codigoTransaccion)</dt>
+            <dd class="col-sm-8" data-campo="codigoTransaccion">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.monto)</dt>
+            <dd class="col-sm-8" data-campo="monto" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.estadoPago)</dt>
+            <dd class="col-sm-8" data-campo="estadoPago" data-tipo="estado">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaPago)</dt>
+            <dd class="col-sm-8" data-campo="fechaPago" data-tipo="fechaHora">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.detalle({
+            api: '/api/pagos',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            lookups: {
+                pedidoId: { api: '/api/pedidos', texto: 'numeroPedido' }
+            }
+        });
+    </script>
+}

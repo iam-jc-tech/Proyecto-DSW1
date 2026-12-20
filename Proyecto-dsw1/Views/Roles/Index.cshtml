@@ -1,0 +1,138 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Roles y permisos";
+}
+
+<link rel="stylesheet"
+      href="~/css/roles.css"
+      asp-append-version="true" />
+
+<div class="container-fluid py-4">
+
+    <a asp-controller="Panel"
+       asp-action="Index"
+       class="btn btn-outline-secondary mb-4">
+        ← Volver al resumen
+    </a>
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">Roles y permisos</h2>
+
+        <p class="text-muted">
+            Consulta los niveles de acceso de ProtecciónTotal.
+        </p>
+
+    </div>
+
+    <div class="row g-4" id="contenedorRoles">
+
+        <p class="text-muted">
+            Cargando roles...
+        </p>
+
+    </div>
+
+    <div class="alert alert-light border mt-4">
+
+        <strong>Información de seguridad</strong>
+
+        <p class="mb-0 mt-2">
+            Los roles son perfiles fundamentales del sistema.
+            No pueden editarse ni eliminarse desde este módulo.
+        </p>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        async function cargarRoles() {
+
+            const contenedor =
+                document.getElementById('contenedorRoles');
+
+            try {
+
+                const respuesta = await fetch('/api/roles');
+
+                if (!respuesta.ok) {
+                    throw new Error('No se pudieron cargar los roles.');
+                }
+
+                const roles = await respuesta.json();
+
+                contenedor.innerHTML = '';
+
+                for (const rol of roles) {
+
+                    const esAdmin = rol.id === 1;
+
+                    const tarjeta = document.createElement('div');
+
+                    tarjeta.className = 'col-lg-6';
+
+                    tarjeta.innerHTML = `
+                                <div class="tarjeta-rol">
+
+                                    <div class="cabecera-rol">
+
+                                        <div class="icono-rol">
+                                            ${esAdmin ? '🛡️' : '👤'}
+                                        </div>
+
+                                        <div>
+
+                                            <h4 class="nombre-rol"></h4>
+
+                                            <small class="text-muted">
+                                                Rol del sistema · ID ${rol.id}
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                    <hr>
+
+                                    <h6 class="fw-bold mb-3">
+                                        Funciones principales
+                                    </h6>
+
+                                    ${esAdmin ? `
+                                        <p>✓ Gestión de usuarios</p>
+                                        <p>✓ Consulta de estadísticas</p>
+                                        <p>✓ Acceso al centro de gestión</p>
+                                    ` : `
+                                        <p>✓ Acceso a su cuenta</p>
+                                        <p>✓ Consulta del centro de ayuda</p>
+                                        <p>✓ Acceso a la página del cliente</p>
+                                    `}
+
+                                    <div class="rol-protegido">
+                                        🔒 Rol protegido
+                                    </div>
+
+                                </div>
+                            `;
+
+                    tarjeta.querySelector('.nombre-rol')
+                        .textContent = rol.nombre;
+
+                    contenedor.appendChild(tarjeta);
+                }
+
+            } catch (error) {
+
+                contenedor.textContent = error.message;
+
+            }
+        }
+
+        cargarRoles();
+
+    </script>
+}

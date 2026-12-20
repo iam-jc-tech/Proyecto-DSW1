@@ -1,0 +1,49 @@
+@model Pedido
+
+@* Formulario compartido por Create.cshtml y Edit.cshtml *@
+<input type="hidden" asp-for="Id" />
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="numeroPedido" class="form-label"></label>
+        <input asp-for="numeroPedido" class="form-control" />
+        <span asp-validation-for="numeroPedido" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="fechaPedido" class="form-label"></label>
+        <input asp-for="fechaPedido" class="form-control" type="datetime-local" />
+        <span asp-validation-for="fechaPedido" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="usuarioId" class="form-label"></label>
+        <select asp-for="usuarioId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="usuarioId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="direccionEnvioId" class="form-label"></label>
+        <select asp-for="direccionEnvioId" class="form-select"><option value="">Cargando...</option></select>
+        <span asp-validation-for="direccionEnvioId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="total" class="form-label"></label>
+        <input asp-for="total" class="form-control" type="number" step="0.01" min="0" />
+        <span asp-validation-for="total" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="estado" class="form-label"></label>
+        <select asp-for="estado" class="form-select">
+            <option value="">-- Seleccione --</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Pagado">Pagado</option>
+            <option value="Enviado">Enviado</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+        </select>
+        <span asp-validation-for="estado" class="text-danger small"></span>
+    </div>
+    <div class="col-md-12 mb-3">
+        <div class="form-check form-switch mt-md-4">
+            <input asp-for="aceptaTerminosLegales" class="form-check-input" />
+            <label asp-for="aceptaTerminosLegales" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

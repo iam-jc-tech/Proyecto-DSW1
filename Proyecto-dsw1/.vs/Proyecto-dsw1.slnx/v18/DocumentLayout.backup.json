@@ -1,0 +1,793 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\pagos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\pagos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\pedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\detallespedido\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\detallespedido\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\detallespedido\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\detallespedido\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\detallespedido\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\detallespedido\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\detallespedido\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\detallespedido\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\detallespedido\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\detallespedido\\_form.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\mispedidos\\detalle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\mispedidos\\detalle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\mispedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\mispedidos\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\productoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\productoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\perfilcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\perfilcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\pedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\panelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\panelcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\pagoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\pagoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\mispedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\mispedidoscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\direccionesenviocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\direccionesenviocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\detallespedidocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\detallespedidocontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\crudcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\crudcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\compracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\compracontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\chatcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\categoriascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\controllers\\armascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:controllers\\armascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\datosdeprueba.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\datosdeprueba.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\actualizarperfildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\actualizarperfildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\actualizarusuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\actualizarusuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\cambiarclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\cambiarclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\confirmarcompradto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\confirmarcompradto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\conversacionchatdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\conversacionchatdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\graficoitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\graficoitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\logindto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\restablecerclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\restablecerclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\recuperarclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\recuperarclavedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\dtos\\registrarusuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:dtos\\registrarusuariodto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\views\\armas\\almacenamiento.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:views\\armas\\almacenamiento.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\protos\\producto.proto||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:protos\\producto.proto||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\sp\\sp_chat_listar_mensajes.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\sp\\sp_chat_listar_mensajes.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\sp\\sp_chat_listar_conversaciones.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\sp\\sp_chat_listar_conversaciones.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\sp\\sp_actualizar_producto.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\sp\\sp_actualizar_producto.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\sp\\script_procedimientos_almacenados.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\sp\\script_procedimientos_almacenados.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|d:\\final_dsw1_ultimo\\proyecto-dsw1\\proyecto-dsw1\\proyecto-dsw1\\data\\sp\\limpiar_sp_en_master.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{F89A0519-AA43-9F2E-AFA9-526CD8954BEE}|Proyecto-dsw1.csproj|solutionrelative:data\\sp\\limpiar_sp_en_master.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Pagos\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Pagos\\Index.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Pagos\\Index.cshtml",
+              "RelativeToolTip": "Views\\Pagos\\Index.cshtml",
+              "ViewState": "AgIAANAAAAAAAAAAAAAAAFABAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:28:12.982Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Pedidos\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Pedidos\\Index.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Pedidos\\Index.cshtml",
+              "RelativeToolTip": "Views\\Pedidos\\Index.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:27:08.643Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\DetallesPedido\\Index.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Index.cshtml",
+              "RelativeToolTip": "Views\\DetallesPedido\\Index.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA1wBYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:42.137Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\DetallesPedido\\Details.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Details.cshtml",
+              "RelativeToolTip": "Views\\DetallesPedido\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:41.516Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\DetallesPedido\\Delete.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Delete.cshtml",
+              "RelativeToolTip": "Views\\DetallesPedido\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:40.73Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\DetallesPedido\\Create.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\Create.cshtml",
+              "RelativeToolTip": "Views\\DetallesPedido\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:40.032Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Form.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\_Form.cshtml",
+              "RelativeDocumentMoniker": "Views\\DetallesPedido\\_Form.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\DetallesPedido\\_Form.cshtml",
+              "RelativeToolTip": "Views\\DetallesPedido\\_Form.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:39.151Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Detalle.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\MisPedidos\\Detalle.cshtml",
+              "RelativeDocumentMoniker": "Views\\MisPedidos\\Detalle.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\MisPedidos\\Detalle.cshtml",
+              "RelativeToolTip": "Views\\MisPedidos\\Detalle.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:01.775Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\MisPedidos\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\MisPedidos\\Index.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\MisPedidos\\Index.cshtml",
+              "RelativeToolTip": "Views\\MisPedidos\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T02:16:00.72Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ChatHub.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Hubs\\ChatHub.cs",
+              "RelativeDocumentMoniker": "Hubs\\ChatHub.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Hubs\\ChatHub.cs",
+              "RelativeToolTip": "Hubs\\ChatHub.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAABcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:47:46.883Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "UsuariosController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\UsuariosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UsuariosController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\UsuariosController.cs",
+              "RelativeToolTip": "Controllers\\UsuariosController.cs",
+              "ViewState": "AgIAAB8BAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:46:09.507Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "RolesController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\RolesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\RolesController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\RolesController.cs",
+              "RelativeToolTip": "Controllers\\RolesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:46:07.747Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ProductosController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ProductosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ProductosController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ProductosController.cs",
+              "RelativeToolTip": "Controllers\\ProductosController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:46:01.743Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "PerfilController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PerfilController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PerfilController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PerfilController.cs",
+              "RelativeToolTip": "Controllers\\PerfilController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:46:00.397Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "PedidosController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PedidosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PedidosController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PedidosController.cs",
+              "RelativeToolTip": "Controllers\\PedidosController.cs",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAABYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:45:51.921Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "PanelController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PanelController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PanelController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PanelController.cs",
+              "RelativeToolTip": "Controllers\\PanelController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:45:51.216Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "PagosController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PagosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PagosController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\PagosController.cs",
+              "RelativeToolTip": "Controllers\\PagosController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:45:50.723Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:45:49.108Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ChatController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ChatController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ChatController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ChatController.cs",
+              "RelativeToolTip": "Controllers\\ChatController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAqwGoAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:45:23.279Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CompraController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CompraController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CompraController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CompraController.cs",
+              "RelativeToolTip": "Controllers\\CompraController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:17:42.412Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CrudController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CrudController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CrudController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CrudController.cs",
+              "RelativeToolTip": "Controllers\\CrudController.cs",
+              "ViewState": "AgIAANsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:17:43.162Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "DetallesPedidoController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\DetallesPedidoController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DetallesPedidoController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\DetallesPedidoController.cs",
+              "RelativeToolTip": "Controllers\\DetallesPedidoController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:20:44.157Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MisPedidosController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\MisPedidosController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MisPedidosController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\MisPedidosController.cs",
+              "RelativeToolTip": "Controllers\\MisPedidosController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:20:45.004Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ArmasController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ArmasController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ArmasController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\ArmasController.cs",
+              "RelativeToolTip": "Controllers\\ArmasController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:17:38.579Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DireccionesEnvioController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\DireccionesEnvioController.cs",
+              "RelativeDocumentMoniker": "Controllers\\DireccionesEnvioController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\DireccionesEnvioController.cs",
+              "RelativeToolTip": "Controllers\\DireccionesEnvioController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:20:43.481Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "DatosDePrueba.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\DatosDePrueba.cs",
+              "RelativeDocumentMoniker": "Data\\DatosDePrueba.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\DatosDePrueba.cs",
+              "RelativeToolTip": "Data\\DatosDePrueba.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:44.167Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "Data\\DbInitializer.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "Data\\DbInitializer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:44.609Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "CambiarClaveDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\CambiarClaveDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\CambiarClaveDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\CambiarClaveDto.cs",
+              "RelativeToolTip": "DTOs\\CambiarClaveDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:34:47.903Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ConfirmarCompraDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ConfirmarCompraDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ConfirmarCompraDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ConfirmarCompraDto.cs",
+              "RelativeToolTip": "DTOs\\ConfirmarCompraDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:34:48.524Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "CategoriasController.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CategoriasController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CategoriasController.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Controllers\\CategoriasController.cs",
+              "RelativeToolTip": "Controllers\\CategoriasController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:17:40.764Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ConversacionChatDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ConversacionChatDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ConversacionChatDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ConversacionChatDto.cs",
+              "RelativeToolTip": "DTOs\\ConversacionChatDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:30.139Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "GraficoItemDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\GraficoItemDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\GraficoItemDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\GraficoItemDto.cs",
+              "RelativeToolTip": "DTOs\\GraficoItemDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:22.119Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ActualizarUsuarioDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ActualizarUsuarioDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ActualizarUsuarioDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ActualizarUsuarioDto.cs",
+              "RelativeToolTip": "DTOs\\ActualizarUsuarioDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:32:31.323Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ActualizarPerfilDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ActualizarPerfilDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\ActualizarPerfilDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\ActualizarPerfilDto.cs",
+              "RelativeToolTip": "DTOs\\ActualizarPerfilDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:31:25.747Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "LoginDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\LoginDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\LoginDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\LoginDto.cs",
+              "RelativeToolTip": "DTOs\\LoginDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:22.613Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "RestablecerClaveDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RestablecerClaveDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\RestablecerClaveDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RestablecerClaveDto.cs",
+              "RelativeToolTip": "DTOs\\RestablecerClaveDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:10.98Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RecuperarClaveDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RecuperarClaveDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\RecuperarClaveDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RecuperarClaveDto.cs",
+              "RelativeToolTip": "DTOs\\RecuperarClaveDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:20.689Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "RegistrarUsuarioDto.cs",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RegistrarUsuarioDto.cs",
+              "RelativeDocumentMoniker": "DTOs\\RegistrarUsuarioDto.cs",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\DTOs\\RegistrarUsuarioDto.cs",
+              "RelativeToolTip": "DTOs\\RegistrarUsuarioDto.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T01:44:12.112Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Almacenamiento.cshtml",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Armas\\Almacenamiento.cshtml",
+              "RelativeDocumentMoniker": "Views\\Armas\\Almacenamiento.cshtml",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Views\\Armas\\Almacenamiento.cshtml",
+              "RelativeToolTip": "Views\\Armas\\Almacenamiento.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T01:25:08.806Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Producto.proto",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Protos\\Producto.proto",
+              "RelativeDocumentMoniker": "Protos\\Producto.proto",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Protos\\Producto.proto",
+              "RelativeToolTip": "Protos\\Producto.proto",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003853|",
+              "WhenOpened": "2026-12-20T01:24:57.19Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "sp_chat_listar_mensajes.sql ",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_chat_listar_mensajes.sql",
+              "RelativeDocumentMoniker": "Data\\Sp\\sp_chat_listar_mensajes.sql",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_chat_listar_mensajes.sql",
+              "RelativeToolTip": "Data\\Sp\\sp_chat_listar_mensajes.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T01:21:11.702Z",
+              "OwnerCaption": "%2 "
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "sp_chat_listar_conversaciones.sql ",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_chat_listar_conversaciones.sql",
+              "RelativeDocumentMoniker": "Data\\Sp\\sp_chat_listar_conversaciones.sql",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_chat_listar_conversaciones.sql",
+              "RelativeToolTip": "Data\\Sp\\sp_chat_listar_conversaciones.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T01:21:07.731Z",
+              "OwnerCaption": "%2 "
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "sp_actualizar_producto.sql ",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_actualizar_producto.sql",
+              "RelativeDocumentMoniker": "Data\\Sp\\sp_actualizar_producto.sql",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\sp_actualizar_producto.sql",
+              "RelativeToolTip": "Data\\Sp\\sp_actualizar_producto.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T01:21:06.143Z",
+              "OwnerCaption": "%2 "
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "script_procedimientos_almacenados.sql ",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\script_procedimientos_almacenados.sql",
+              "RelativeDocumentMoniker": "Data\\Sp\\script_procedimientos_almacenados.sql",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\script_procedimientos_almacenados.sql",
+              "RelativeToolTip": "Data\\Sp\\script_procedimientos_almacenados.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T01:20:58.021Z",
+              "OwnerCaption": "%2 "
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "limpiar_sp_en_master.sql ",
+              "DocumentMoniker": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\limpiar_sp_en_master.sql",
+              "RelativeDocumentMoniker": "Data\\Sp\\limpiar_sp_en_master.sql",
+              "ToolTip": "D:\\FINAL_DSW1_ULTIMO\\Proyecto-DSW1\\Proyecto-DSW1\\Proyecto-dsw1\\Data\\Sp\\limpiar_sp_en_master.sql",
+              "RelativeToolTip": "Data\\Sp\\limpiar_sp_en_master.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-12-20T01:20:49.129Z",
+              "OwnerCaption": "%2 "
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

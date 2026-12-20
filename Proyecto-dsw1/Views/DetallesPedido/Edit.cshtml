@@ -1,0 +1,56 @@
+@model DetallePedido
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Editar detalle de pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Editar detalle de pedido</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <partial name="_Form" model="Model" />
+            <hr />
+            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/detallespedido',
+            id: @Model.Id,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'pedidoId', api: '/api/pedidos', texto: 'numeroPedido' },
+                { nombre: 'productoId', api: '/api/productos', texto: p => `${p.sku} - ${p.nombre}` }
+            ]
+        });
+        // Calcula el subtotal y propone el precio del producto elegido
+        (function () {
+            const f = document.querySelector('#frmCrud');
+            const cant = f.querySelector('[name="cantidad"]');
+            const precio = f.querySelector('[name="precioUnitario"]');
+            const sub = f.querySelector('[name="subtotal"]');
+            const prod = f.querySelector('[name="productoId"]');
+            const calcular = () => {
+                const v = (Number(cant.value) || 0) * (Number(precio.value) || 0);
+                sub.value = v ? v.toFixed(2) : '';
+            };
+            cant.addEventListener('input', calcular);
+            precio.addEventListener('input', calcular);
+            precio.addEventListener('change', calcular);
+            prod.addEventListener('change', async () => {
+                const lista = await Crud.catalogo('/api/productos');
+                const p = lista.find(x => String(x.id) === prod.value);
+                if (p) { precio.value = Number(p.precio).toFixed(2); calcular(); }
+            });
+        })();
+    </script>
+}

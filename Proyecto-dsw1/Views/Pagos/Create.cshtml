@@ -1,0 +1,47 @@
+@model Pago
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nuevo pago";
+}
+
+<div class="titulo-pagina">
+    <h2>Nuevo pago</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <partial name="_Form" model="Model" />
+            <hr />
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/pagos',
+            id: 0,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'pedidoId', api: '/api/pedidos', texto: p => `${p.numeroPedido} (S/ ${Number(p.total).toFixed(2)})` }
+            ]
+        });
+        // Propone el monto del pedido seleccionado si aún está vacío
+        (function () {
+            const f = document.querySelector('#frmCrud');
+            const pedido = f.querySelector('[name="pedidoId"]');
+            const monto = f.querySelector('[name="monto"]');
+            pedido.addEventListener('change', async () => {
+                if (monto.value) return;
+                const lista = await Crud.catalogo('/api/pedidos');
+                const p = lista.find(x => String(x.id) === pedido.value);
+                if (p) monto.value = Number(p.total).toFixed(2);
+            });
+        })();
+    </script>
+}

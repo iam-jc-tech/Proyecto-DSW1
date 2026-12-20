@@ -1,0 +1,52 @@
+@model Pedido
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Eliminar pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Eliminar pedido <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="alert alert-warning">¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.</div>
+
+<div class="card card-crud border-danger">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.numeroPedido)</dt>
+            <dd class="col-sm-8" data-campo="numeroPedido">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaPedido)</dt>
+            <dd class="col-sm-8" data-campo="fechaPedido" data-tipo="fechaHora">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.usuarioId)</dt>
+            <dd class="col-sm-8" data-campo="usuarioId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.direccionEnvioId)</dt>
+            <dd class="col-sm-8" data-campo="direccionEnvioId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.total)</dt>
+            <dd class="col-sm-8" data-campo="total" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.estado)</dt>
+            <dd class="col-sm-8" data-campo="estado" data-tipo="estado">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.aceptaTerminosLegales)</dt>
+            <dd class="col-sm-8" data-campo="aceptaTerminosLegales" data-tipo="bool">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <button type="button" id="btnEliminar" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.eliminar({
+            api: '/api/pedidos',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            boton: '#btnEliminar',
+            volver: '@Url.Action("Index")',
+            lookups: {
+                usuarioId: { api: '/api/usuarios', texto: u => `${u.nombre} (${u.correo})` },
+                direccionEnvioId: { api: '/api/direccionesenvio', texto: d => `${d.direccion} - ${d.ciudad}` }
+            }
+        });
+    </script>
+}

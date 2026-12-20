@@ -1,0 +1,134 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Gráficos de pedidos";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/graficos.css" asp-append-version="true" />
+}
+
+<section class="graficos-banner">
+    <small>PROTECCIÓN TOTAL</small>
+    <h2 class="mt-2 mb-1">Gráficos de pedidos</h2>
+    <p class="mb-0">Datos obtenidos con procedimientos almacenados desde <code class="text-warning">GET api/pedidos/graficos</code>.</p>
+</section>
+
+<div class="d-flex justify-content-end mb-3">
+    <label for="selMeses" class="me-2 align-self-center text-muted">Periodo:</label>
+    <select id="selMeses" class="form-select" style="max-width:200px">
+        <option value="3">Últimos 3 meses</option>
+        <option value="6" selected>Últimos 6 meses</option>
+        <option value="12">Últimos 12 meses</option>
+    </select>
+</div>
+
+<div id="errorGraficos"></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Pedidos registrados</span><strong id="kpiPedidos">-</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Pedidos en el periodo</span><strong id="kpiPeriodo">-</strong></div>
+    </div>
+    <div class="col-md-4">
+        <div class="grafico-indicador"><span>Ventas en el periodo</span><strong id="kpiVentas">-</strong></div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="grafico-card">
+            <h5>Pedidos por estado</h5>
+            <p class="grafico-sub">Cantidad de pedidos en cada estado</p>
+            <div class="grafico-lienzo"><canvas id="grafEstados" aria-label="Pedidos por estado" role="img"></canvas></div>
+                <details>
+                    <summary>Ver datos en tabla</summary>
+                    <table class="table table-sm mt-2" id="tablaEstados">
+                        <thead><tr><th>Estado</th><th class="text-end">Pedidos</th><th class="text-end">Monto total</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </details>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="grafico-card">
+            <h5>Pedidos por mes</h5>
+            <p class="grafico-sub">Cantidad de pedidos registrados cada mes</p>
+            <div class="grafico-lienzo" id="lienzoMes"><canvas id="grafMes" aria-label="Pedidos por mes" role="img"></canvas></div>
+                <details>
+                    <summary>Ver datos en tabla</summary>
+                    <table class="table table-sm mt-2" id="tablaMes">
+                        <thead><tr><th>Mes</th><th class="text-end">Pedidos</th><th class="text-end">Ventas</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </details>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="grafico-card">
+            <h5>Ventas por mes (S/)</h5>
+            <p class="grafico-sub">Monto de los pedidos de cada mes, sin contar los cancelados</p>
+            <div class="grafico-lienzo" id="lienzoVentas"><canvas id="grafVentas" aria-label="Ventas por mes" role="img"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a pedidos</a>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chart.js/chart.umd.js"></script>
+    <script src="~/js/graficos.js" asp-append-version="true"></script>
+    <script>
+        const selMeses = document.getElementById('selMeses');
+
+        // Vuelve a crear los canvas para poder redibujar al cambiar el periodo
+        function limpiar(id, canvasId, etiqueta) {
+            const div = document.getElementById(id);
+            div.innerHTML = '<canvas id="' + canvasId + '" aria-label="' + etiqueta + '" role="img"></canvas>';
+        }
+
+        async function cargar(primeraVez) {
+            try {
+                const datos = await Graficos.pedir('/api/pedidos/graficos?meses=' + selMeses.value);
+                const sumar = (lista, campo) => lista.reduce((t, d) => t + Number(d[campo]), 0);
+
+                document.getElementById('kpiPedidos').textContent = Graficos.formatear(sumar(datos.porEstado, 'cantidad'));
+                document.getElementById('kpiPeriodo').textContent = Graficos.formatear(sumar(datos.porMes, 'cantidad'));
+                document.getElementById('kpiVentas').textContent = Graficos.formatear(sumar(datos.porMes, 'total'), 'soles');
+
+                if (primeraVez) {
+                    Graficos.dibujar({
+                        canvas: '#grafEstados', tabla: '#tablaEstados',
+                        datos: datos.porEstado, campo: 'cantidad', tipo: 'numero',
+                        nombreSerie: 'Pedidos', horizontal: true,
+                        vacio: 'Aún no hay pedidos registrados.'
+                    });
+                } else {
+                    limpiar('lienzoMes', 'grafMes', 'Pedidos por mes');
+                    limpiar('lienzoVentas', 'grafVentas', 'Ventas por mes');
+                }
+
+                Graficos.dibujar({
+                    canvas: '#grafMes', tabla: '#tablaMes',
+                    datos: datos.porMes, campo: 'cantidad', tipo: 'numero',
+                    nombreSerie: 'Pedidos', horizontal: false,
+                    vacio: 'No hay pedidos en este periodo.'
+                });
+                Graficos.dibujar({
+                    canvas: '#grafVentas',
+                    datos: datos.porMes, campo: 'total', tipo: 'soles',
+                    nombreSerie: 'Ventas', linea: true,
+                    vacio: 'No hay ventas en este periodo.'
+                });
+            } catch (e) {
+                Graficos.error('#errorGraficos', e.message);
+            }
+        }
+
+        selMeses.addEventListener('change', () => cargar(false));
+        cargar(true);
+    </script>
+}

@@ -1,0 +1,490 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador = document.getElementById("buscarProducto");
+    const filtro = document.getElementById("filtroCategoria");
+
+    const productos = Array.from(
+        document.querySelectorAll(".tienda-producto")
+    );
+
+    const resultados = document.getElementById("cantidadResultados");
+    const sinResultados = document.getElementById("sinResultados");
+
+    // =====================================
+    // IMÁGENES
+    // =====================================
+
+    document.querySelectorAll(".imagen-catalogo").forEach(img => {
+
+        function imagenAlternativa() {
+
+            if (!img.dataset.errorImagen) {
+
+                img.dataset.errorImagen = "true";
+                img.src = "/images/sin-imagen.svg";
+            }
+        }
+
+        img.addEventListener("error", imagenAlternativa);
+
+        if (img.complete && img.naturalWidth === 0) {
+            imagenAlternativa();
+        }
+
+    });
+
+    // =====================================
+    // ANIMACIONES
+    // =====================================
+
+    const elementos = document.querySelectorAll(".revelar");
+
+    if ("IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+        const observador = new IntersectionObserver(entradas => {
+
+            entradas.forEach(entrada => {
+
+                if (entrada.isIntersecting) {
+
+                    entrada.target.classList.remove(
+                        "animacion-pendiente"
+                    );
+
+                    entrada.target.classList.add(
+                        "animacion-visible"
+                    );
+
+                    observador.unobserve(entrada.target);
+                }
+
+            });
+
+        }, {
+            threshold: 0.08
+        });
+
+        elementos.forEach(elemento => {
+
+            elemento.classList.add("animacion-pendiente");
+
+            observador.observe(elemento);
+
+        });
+    }
+
+    // =====================================
+    // BUSCADOR Y FILTROS
+    // =====================================
+
+    function normalizar(texto) {
+
+        return String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+    function filtrarProductos() {
+
+        if (!buscador || !filtro) return;
+
+        const texto = normalizar(buscador.value);
+        const categoria = filtro.value;
+
+        let cantidad = 0;
+
+        productos.forEach(producto => {
+
+            const nombre = normalizar(producto.dataset.nombre);
+            const sku = normalizar(producto.dataset.sku);
+
+            const coincideTexto =
+                nombre.includes(texto) || sku.includes(texto);
+
+            const coincideCategoria =
+                categoria === "todos" ||
+                producto.dataset.categoria === categoria;
+
+            const mostrar = coincideTexto && coincideCategoria;
+
+            producto.hidden = !mostrar;
+
+            if (mostrar) cantidad++;
+
+        });
+
+        if (resultados) {
+
+            resultados.textContent =
+                cantidad + " productos encontrados";
+        }
+
+        if (sinResultados) {
+
+            sinResultados.hidden = cantidad !== 0;
+        }
+    }
+
+    buscador?.addEventListener("input", filtrarProductos);
+
+    filtro?.addEventListener("change", filtrarProductos);
+
+    document.querySelectorAll("[data-filtro]").forEach(boton => {
+
+        boton.addEventListener("click", function () {
+
+            if (!filtro) return;
+
+            filtro.value = boton.dataset.filtro;
+
+            if (buscador) buscador.value = "";
+
+            filtrarProductos();
+
+            document.getElementById("catalogo")
+                ?.scrollIntoView({ behavior: "smooth" });
+
+        });
+
+    });
+
+    document.getElementById("limpiarFiltros")
+        ?.addEventListener("click", function () {
+
+            if (buscador) buscador.value = "";
+
+            if (filtro) filtro.value = "todos";
+
+            filtrarProductos();
+
+        });
+
+    // =====================================
+    // CARRITO LOCAL DE DEMOSTRACIÓN
+    // =====================================
+
+    const usuario = document.body.dataset.usuario;
+
+    const claveCarrito = usuario
+        ? "protecciontotal_carrito_" + usuario
+        : null;
+
+    let carrito = [];
+
+    if (claveCarrito) {
+
+        try {
+
+            const datos = JSON.parse(
+                localStorage.getItem(claveCarrito) || "[]"
+            );
+
+            if (Array.isArray(datos)) {
+
+                carrito = datos.filter(item =>
+                    item &&
+                    typeof item.nombre === "string" &&
+                    Number.isFinite(item.precio) &&
+                    item.precio > 0 &&
+                    Number.isInteger(item.cantidad) &&
+                    item.cantidad > 0 &&
+                    Number.isInteger(item.stock) &&
+                    item.cantidad <= item.stock
+                );
+            }
+
+        } catch {
+
+            carrito = [];
+        }
+    }
+
+    // Actualizar información con el catálogo visible.
+
+    if (productos.length > 0) {
+
+        const botones = Array.from(
+            document.querySelectorAll(".agregar-carrito")
+        );
+
+        carrito = carrito.filter(item => {
+
+            const actual = botones.find(b =>
+                b.dataset.id === item.id
+            );
+
+            if (!actual) return false;
+
+            item.nombre = actual.dataset.nombre;
+            item.precio = Number(actual.dataset.precio);
+            item.stock = Number(actual.dataset.stock);
+
+            item.cantidad = Math.min(
+                item.cantidad,
+                item.stock
+            );
+
+            return item.cantidad > 0;
+
+        });
+    }
+
+    const moneda = new Intl.NumberFormat("es-PE", {
+
+        style: "currency",
+        currency: "PEN"
+
+    });
+
+    function guardarCarrito() {
+
+        if (!claveCarrito) return;
+
+        try {
+
+            localStorage.setItem(
+                claveCarrito,
+                JSON.stringify(carrito)
+            );
+
+        } catch {
+
+            // El carrito sigue funcionando en memoria.
+        }
+    }
+
+    let tiempoNotificacion;
+
+    function notificar(mensaje) {
+
+        const aviso = document.getElementById("tiendaNotificacion");
+
+        if (!aviso) return;
+
+        aviso.textContent = mensaje;
+
+        aviso.classList.add("visible");
+
+        clearTimeout(tiempoNotificacion);
+
+        tiempoNotificacion = setTimeout(() => {
+
+            aviso.classList.remove("visible");
+
+        }, 3000);
+    }
+
+    function crearBoton(texto, accion) {
+
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.textContent = texto;
+
+        boton.addEventListener("click", accion);
+
+        return boton;
+    }
+
+    function renderizarCarrito() {
+
+        const contenido = document.getElementById("contenidoCarrito");
+
+        const contador = document.getElementById("contadorCarrito");
+
+        const totalElemento = document.getElementById("totalCarrito");
+
+        const cantidad = carrito.reduce(
+            (total, item) => total + item.cantidad, 0
+        );
+
+        const total = carrito.reduce(
+            (suma, item) => suma + item.precio * item.cantidad, 0
+        );
+
+        if (contador) {
+
+            contador.textContent = cantidad;
+        }
+
+        if (totalElemento) {
+
+            totalElemento.textContent = moneda.format(total);
+        }
+
+        if (!contenido) return;
+
+        contenido.replaceChildren();
+
+        if (carrito.length === 0) {
+
+            const mensaje = document.createElement("p");
+
+            mensaje.className = "text-muted text-center py-5";
+
+            mensaje.textContent = "Tu carrito está vacío.";
+
+            contenido.appendChild(mensaje);
+
+            return;
+        }
+
+        carrito.forEach(item => {
+
+            const fila = document.createElement("div");
+
+            fila.className = "carrito-item";
+
+            const nombre = document.createElement("strong");
+
+            nombre.textContent = item.nombre;
+
+            const precio = document.createElement("span");
+
+            precio.textContent = moneda.format(
+                item.precio * item.cantidad
+            );
+
+            const controles = document.createElement("div");
+
+            controles.className = "carrito-controles";
+
+            const cantidadTexto = document.createElement("span");
+
+            cantidadTexto.textContent = item.cantidad;
+
+            const menos = crearBoton("−", () => {
+
+                item.cantidad--;
+
+                if (item.cantidad <= 0) {
+
+                    carrito = carrito.filter(
+                        producto => producto.id !== item.id
+                    );
+                }
+
+                actualizarCarrito();
+
+            });
+
+            const mas = crearBoton("+", () => {
+
+                if (item.cantidad >= item.stock) {
+
+                    notificar("Alcanzaste el stock disponible.");
+
+                    return;
+                }
+
+                item.cantidad++;
+
+                actualizarCarrito();
+
+            });
+
+            const eliminar = crearBoton("Quitar", () => {
+
+                carrito = carrito.filter(
+                    producto => producto.id !== item.id
+                );
+
+                actualizarCarrito();
+
+            });
+
+            controles.append(
+                menos,
+                cantidadTexto,
+                mas,
+                eliminar
+            );
+
+            fila.append(nombre, precio, controles);
+
+            contenido.appendChild(fila);
+
+        });
+    }
+
+    function actualizarCarrito() {
+
+        guardarCarrito();
+
+        renderizarCarrito();
+    }
+
+    document.querySelectorAll(".agregar-carrito")
+        .forEach(boton => {
+
+            boton.addEventListener("click", function () {
+
+                const id = boton.dataset.id;
+
+                const stock = Number(boton.dataset.stock);
+
+                const precio = Number(boton.dataset.precio);
+
+                if (!Number.isInteger(stock) ||
+                    stock <= 0 ||
+                    !Number.isFinite(precio) ||
+                    precio <= 0) {
+
+                    notificar("Producto no disponible.");
+
+                    return;
+                }
+
+                const existente = carrito.find(
+                    item => item.id === id
+                );
+
+                if (existente) {
+
+                    if (existente.cantidad >= stock) {
+
+                        notificar("Alcanzaste el stock disponible.");
+
+                        return;
+                    }
+
+                    existente.cantidad++;
+
+                } else {
+
+                    carrito.push({
+
+                        id: id,
+                        nombre: boton.dataset.nombre,
+                        precio: precio,
+                        stock: stock,
+                        cantidad: 1
+
+                    });
+                }
+
+                actualizarCarrito();
+
+                notificar("Producto agregado al carrito.");
+
+            });
+
+        });
+
+    document.getElementById("vaciarCarrito")
+        ?.addEventListener("click", function () {
+
+            carrito = [];
+
+            actualizarCarrito();
+
+            notificar("Carrito vaciado correctamente.");
+
+        });
+
+    actualizarCarrito();
+
+});

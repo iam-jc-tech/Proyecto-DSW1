@@ -1,0 +1,35 @@
+@model DireccionEnvio
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Nueva dirección de envío";
+}
+
+<div class="titulo-pagina">
+    <h2>Nueva dirección de envío</h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body">
+        <form id="frmCrud">
+            <partial name="_Form" model="Model" />
+            <hr />
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        Crud.formulario({
+            form: '#frmCrud',
+            api: '/api/direccionesenvio',
+            id: 0,
+            volver: '@Url.Action("Index")',
+            selects: [
+                { nombre: 'usuarioId', api: '/api/usuarios', texto: u => `${u.nombre} (${u.correo})` }
+            ]
+        });
+    </script>
+}

@@ -1,0 +1,85 @@
+﻿@using Proyecto_dsw1.Models
+@model IEnumerable<FichaInformativa>
+
+<section class="container armas-seccion">
+
+    <div class="armas-titulo">
+        <span>PROTECCIÓNTOTAL</span>
+        <h2>Galería de referencia</h2>
+        <p>Conocimiento y responsabilidad.</p>
+
+        <small class="text-muted">
+            Valores ficticios de exhibición
+        </small>
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var ficha in Model)
+        {
+            var valor = 1000m + ficha.Id * 125m;
+
+            <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+                <article class="armas-card h-100">
+
+                    <div class="armas-foto"
+                         style="background:#f8fafc;">
+
+                        <img src="@ficha.ImagenUrl"
+                             alt="@ficha.Nombre"
+                             loading="lazy"
+                             style="object-fit:contain;"
+                             onerror="this.onerror=null;this.src='/images/sin-imagen.svg';" />
+
+                    </div>
+
+                    <div class="armas-card-body d-flex flex-column">
+
+                        <span class="armas-etiqueta">
+                            @ficha.Tipo
+                        </span>
+
+                        <h3>@ficha.Nombre</h3>
+
+                        <p>@ficha.Descripcion</p>
+
+                        <small class="text-muted mb-3">
+                            SKU: @ficha.Codigo
+                        </small>
+
+                        <div class="mt-auto">
+
+                            <h3 style="color:#111827;
+                                font-size:26px;
+                                font-weight:800;
+                                margin-bottom:12px;">
+
+                                S/ @valor.ToString("N2")
+
+                            </h3>
+
+                            <p class="small text-muted mb-0">
+                                Requiere autorización legal.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+        }
+
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Armas"
+       class="armas-volver">
+
+        ← Volver a armas y seguridad
+
+    </a>
+
+</section>

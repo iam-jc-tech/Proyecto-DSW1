@@ -1,0 +1,44 @@
+@model DetallePedido
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Detalle de detalle de pedido";
+}
+
+<div class="titulo-pagina">
+    <h2>Detalle de detalle de pedido <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="card card-crud">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.pedidoId)</dt>
+            <dd class="col-sm-8" data-campo="pedidoId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.productoId)</dt>
+            <dd class="col-sm-8" data-campo="productoId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.cantidad)</dt>
+            <dd class="col-sm-8" data-campo="cantidad">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.precioUnitario)</dt>
+            <dd class="col-sm-8" data-campo="precioUnitario" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.subtotal)</dt>
+            <dd class="col-sm-8" data-campo="subtotal" data-tipo="moneda">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.detalle({
+            api: '/api/detallespedido',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            lookups: {
+                pedidoId: { api: '/api/pedidos', texto: 'numeroPedido' },
+                productoId: { api: '/api/productos', texto: p => `${p.sku} - ${p.nombre}` }
+            }
+        });
+    </script>
+}

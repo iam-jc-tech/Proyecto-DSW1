@@ -1,0 +1,49 @@
+@model Pago
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Eliminar pago";
+}
+
+<div class="titulo-pagina">
+    <h2>Eliminar pago <small class="text-muted">#@Model.Id</small></h2>
+</div>
+
+<div class="alert alert-warning">¿Seguro que deseas eliminar este registro? Esta acción no se puede deshacer.</div>
+
+<div class="card card-crud border-danger">
+    <div class="card-body" id="detalle">
+        <dl class="row detalle mb-0">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.pedidoId)</dt>
+            <dd class="col-sm-8" data-campo="pedidoId">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.metodoPago)</dt>
+            <dd class="col-sm-8" data-campo="metodoPago">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.codigoTransaccion)</dt>
+            <dd class="col-sm-8" data-campo="codigoTransaccion">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.monto)</dt>
+            <dd class="col-sm-8" data-campo="monto" data-tipo="moneda">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.estadoPago)</dt>
+            <dd class="col-sm-8" data-campo="estadoPago" data-tipo="estado">...</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.fechaPago)</dt>
+            <dd class="col-sm-8" data-campo="fechaPago" data-tipo="fechaHora">...</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white">
+        <button type="button" id="btnEliminar" class="btn btn-danger">Sí, eliminar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        Crud.eliminar({
+            api: '/api/pagos',
+            id: @Model.Id,
+            contenedor: '#detalle',
+            boton: '#btnEliminar',
+            volver: '@Url.Action("Index")',
+            lookups: {
+                pedidoId: { api: '/api/pedidos', texto: 'numeroPedido' }
+            }
+        });
+    </script>
+}

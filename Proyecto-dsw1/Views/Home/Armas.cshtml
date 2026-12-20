@@ -1,0 +1,105 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Armas y seguridad";
+
+    var secciones = new[]
+    {
+        new {
+            Titulo = "Armas cortas",
+            Imagen = "cortas.jpg",
+            Accion = "Cortas",
+            Descripcion = "Conoce su clasificación general y contexto histórico."
+        },
+        new {
+            Titulo = "Armas largas",
+            Imagen = "largas.jpg",
+            Accion = "Largas",
+            Descripcion = "Explora información general y su evolución histórica."
+        },
+        new {
+            Titulo = "Almacenamiento seguro",
+            Imagen = "almacenamiento.jpg",
+            Accion = "Almacenamiento",
+            Descripcion = "Conoce las medidas de prevención y protección familiar."
+        },
+        new {
+            Titulo = "Responsabilidad legal",
+            Imagen = "responsabilidad.jpg",
+            Accion = "Responsabilidad",
+            Descripcion = "Información sobre normativa y responsabilidad en el Perú."
+        }
+    };
+}
+
+<link rel="stylesheet"
+      href="~/css/armas.css"
+      asp-append-version="true" />
+
+<section class="armas-hero">
+
+    <span>PROTECCIÓNTOTAL</span>
+
+    <h1>Armas y seguridad</h1>
+
+    <p>
+        Conocimiento, prevención y responsabilidad.
+        Explora nuestras secciones de información.
+    </p>
+
+</section>
+
+<section class="container armas-seccion">
+
+    <div class="armas-titulo">
+
+        <span>EXPLORA NUESTRAS SECCIONES</span>
+
+        <h2>Conocimiento y prevención</h2>
+
+        <p>
+            Selecciona una categoría para conocer más.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var seccion in secciones)
+        {
+            <div class="col-md-6">
+
+                <a href="@Url.Action(seccion.Accion, "Armas")"
+                   class="armas-card">
+
+                    <div class="armas-foto">
+
+                        <img src="@Url.Content("~/images/armas/" + seccion.Imagen)"
+                             alt="@seccion.Titulo"
+                             loading="lazy" />
+
+                    </div>
+
+                    <div class="armas-card-body">
+
+                        <span class="armas-etiqueta">
+                            PROTECCIÓNTOTAL
+                        </span>
+
+                        <h3>@seccion.Titulo</h3>
+
+                        <p>@seccion.Descripcion</p>
+
+                        <div class="armas-enlace">
+                            Explorar sección →
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>

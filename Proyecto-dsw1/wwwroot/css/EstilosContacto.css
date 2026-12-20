@@ -1,0 +1,311 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primario: #1a2b4a;
+    --secundario: #2e436b;
+    --acento: #d4a028;
+    --acento-claro: #e6b33a;
+    --texto-claro: #f0f0f0;
+    --texto-oscuro: #333;
+    --borde: #ddd;
+    --fondo-claro: #f8f9fa;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--texto-oscuro);
+}
+
+/* ---------- CABECERA / MENÚ ---------- */
+header {
+    background-color: var(--primario);
+    color: var(--texto-claro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.contenedor-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.barra-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--acento);
+    text-decoration: none;
+}
+
+.menu-principal {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+    .menu-principal a {
+        color: var(--texto-claro);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+        .menu-principal a:hover,
+        .menu-principal a.activo {
+            color: var(--acento);
+        }
+
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* ---------- BANNER ---------- */
+.banner {
+    background: linear-gradient(rgba(26, 43, 74, 0.8), rgba(46, 67, 107, 0.7)), url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.contenido-banner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--acento);
+}
+
+.banner p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ---------- CONTENIDO PRINCIPAL ---------- */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.seccion-contacto {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+/* ---------- INFORMACIÓN EMPRESA ---------- */
+.info-empresa h2 {
+    color: var(--primario);
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--acento);
+    display: inline-block;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+    .info-item span {
+        font-size: 1.4rem;
+        flex-shrink: 0;
+    }
+
+    .info-item h4 {
+        color: var(--secundario);
+        font-size: 0.95rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .info-item p {
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+.horario {
+    background: var(--fondo-claro);
+    padding: 1.2rem;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+    .horario h4 {
+        color: var(--primario);
+        margin-bottom: 0.8rem;
+    }
+
+    .horario p {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 0.3rem;
+    }
+
+/* ---------- FORMULARIO CONTACTO ---------- */
+.formulario-contacto h2 {
+    color: var(--primario);
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--acento);
+    display: inline-block;
+}
+
+.grupo-form {
+    margin-bottom: 1rem;
+}
+
+    .grupo-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--texto-oscuro);
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .grupo-form input,
+    .grupo-form textarea {
+        width: 100%;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--borde);
+        border-radius: 8px;
+        font-size: 0.98rem;
+        transition: border-color 0.3s ease;
+        outline: none;
+    }
+
+        .grupo-form input:focus,
+        .grupo-form textarea:focus {
+            border-color: var(--acento);
+        }
+
+    .grupo-form textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+.btn-enviar {
+    background: linear-gradient(90deg, var(--acento) 0%, var(--acento-claro) 100%);
+    color: var(--primario);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .btn-enviar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(212, 160, 40, 0.35);
+    }
+
+/* ---------- MAPA ---------- */
+.seccion-mapa h2 {
+    text-align: center;
+    color: var(--primario);
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.contenedor-mapa {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 3px solid var(--acento);
+}
+
+    .contenedor-mapa iframe {
+        width: 100%;
+        height: 400px;
+        border: 0;
+        display: block;
+    }
+
+/* ---------- FOOTER ---------- */
+footer {
+    background-color: var(--primario);
+    color: var(--texto-claro);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    margin-top: 3rem;
+}
+
+    footer p {
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    footer .derechos {
+        color: #aaa;
+        font-size: 0.85rem;
+        margin-top: 1rem;
+    }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+    .seccion-contacto {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .boton-menu {
+        display: block;
+    }
+
+    .menu-principal {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--primario);
+        flex-direction: column;
+        padding: 1rem;
+        display: none;
+        gap: 0.8rem;
+    }
+
+        .menu-principal.activo {
+            display: flex;
+        }
+
+    .banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .contenedor-mapa iframe {
+        height: 300px;
+    }
+}

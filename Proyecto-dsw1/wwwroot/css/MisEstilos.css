@@ -1,0 +1,204 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primario: #1a2b4a;
+    --secundario: #2e436b;
+    --acento: #d4a028;
+    --texto-claro: #f0f0f0;
+    --texto-oscuro: #333;
+}
+
+body {
+    line-height: 1.6;
+    color: var(--texto-oscuro);
+}
+
+header {
+    background-color: var(--primario);
+    color: var(--texto-claro);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.contenedor-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.barra-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--acento);
+    text-decoration: none;
+}
+
+.menu-principal {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+    .menu-principal a {
+        color: var(--texto-claro);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+        .menu-principal a:hover {
+            color: var(--acento);
+        }
+
+.boton-menu {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.banner {
+    background: linear-gradient(rgba(26, 43, 74, 0.85), rgba(46, 67, 107, 0.75)), url('https://www.cientifiko.com/wp-content/uploads/2021/06/armas-de-fuego-2.jpg?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.contenido-banner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.banner h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--acento);
+}
+
+.banner p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.boton-principal {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    background-color: var(--acento);
+    color: var(--primario);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+    .boton-principal:hover {
+        background-color: #b8891f;
+    }
+
+.seccion-categorias {
+    padding: 4rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+    .seccion-categorias h2 {
+        text-align: center;
+        font-size: 2rem;
+        color: var(--primario);
+        margin-bottom: 3rem;
+    }
+
+.cuadricula-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta-categoria {
+    text-align: center;
+    padding: 2rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .tarjeta-categoria:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .tarjeta-categoria h3 {
+        color: var(--secundario);
+        margin-bottom: 1rem;
+    }
+
+    .tarjeta-categoria p {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+.aviso-legal {
+    background-color: #f8f9fa;
+    border-left: 4px solid var(--acento);
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+}
+
+    .aviso-legal h4 {
+        color: var(--primario);
+        margin-bottom: 0.5rem;
+    }
+
+footer {
+    background-color: var(--primario);
+    color: var(--texto-claro);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .boton-menu {
+        display: block;
+    }
+
+    .menu-principal {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--primario);
+        flex-direction: column;
+        padding: 1rem;
+        display: none;
+        gap: 1rem;
+    }
+
+        .menu-principal.activo {
+            display: flex;
+        }
+
+    .banner h1 {
+        font-size: 2rem;
+    }
+}
