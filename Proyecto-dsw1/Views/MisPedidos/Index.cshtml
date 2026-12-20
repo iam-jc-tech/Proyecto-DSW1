@@ -1,0 +1,266 @@
+﻿@using Proyecto_dsw1.Models
+@model IEnumerable<Pedido>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Mis pedidos";
+
+    var pedidos = Model.ToList();
+
+    var pendientes = pedidos.Count(
+        p => p.estado == "Pendiente");
+
+    var entregados = pedidos.Count(
+        p => p.estado == "Entregado");
+}
+
+<link rel="stylesheet"
+      href="~/css/mis-pedidos.css"
+      asp-append-version="true" />
+
+<style>
+    .historial-resumen {
+        margin-bottom: 30px;
+    }
+
+    .historial-indicador {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        padding: 22px;
+        height: 100%;
+    }
+
+        .historial-indicador small {
+            color: #64748b;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .historial-indicador strong {
+            font-size: 30px;
+            color: #111827;
+        }
+
+        .historial-indicador.pendientes strong {
+            color: #b7791f;
+        }
+
+        .historial-indicador.entregados strong {
+            color: #15803d;
+        }
+
+    .pedido-estado.estado-entregado {
+        background: #dcfce7;
+        color: #166534;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .pedido-check {
+        background: #15803d;
+        color: white;
+        border-radius: 50%;
+        width: 19px;
+        height: 19px;
+        display: inline-grid;
+        place-items: center;
+        font-size: 12px;
+    }
+
+    .pedido-mensaje-entregado {
+        background: #f0fdf4;
+        border-radius: 9px;
+        color: #166534;
+        padding: 12px 15px;
+        font-size: 13px;
+        margin: 0 0 18px;
+    }
+
+    .historial-orden {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+</style>
+
+<section class="container pedidos-pagina">
+
+    <div class="pedidos-encabezado">
+
+        <span>MI CUENTA · PROTECCIÓNTOTAL</span>
+
+        <h1>Mis pedidos</h1>
+
+        <p>
+            Consulta tu historial de compras y
+            el estado de tus pedidos.
+        </p>
+
+    </div>
+
+    @if (!pedidos.Any())
+    {
+        <div class="pedidos-vacio">
+
+            <div class="pedidos-icono">📦</div>
+
+            <h2>Aún no tienes pedidos</h2>
+
+            <p>
+                Explora nuestro catálogo y encuentra
+                los productos que necesitas.
+            </p>
+
+            <a href="@Url.Action("Index", "Home")#catalogo"
+               class="pedidos-boton">
+
+                Explorar catálogo →
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-3 historial-resumen">
+
+            <div class="col-md-4">
+
+                <div class="historial-indicador">
+
+                    <small>Total de pedidos</small>
+
+                    <strong>@pedidos.Count</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="historial-indicador pendientes">
+
+                    <small>Pedidos pendientes</small>
+
+                    <strong>@pendientes</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="historial-indicador entregados">
+
+                    <small>Pedidos entregados</small>
+
+                    <strong>@entregados</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-2 mb-3">
+
+            <h4 class="mb-0">
+                Historial de pedidos
+            </h4>
+
+            <span class="historial-orden mb-0">
+                Más recientes primero
+            </span>
+
+        </div>
+
+        <div class="pedidos-lista">
+
+            @foreach (var pedido in pedidos)
+            {
+                bool entregado =
+                    pedido.estado == "Entregado";
+
+                <article class="pedido-tarjeta">
+
+                    <div class="pedido-cabecera">
+
+                        <div>
+
+                            <small>NÚMERO DE PEDIDO</small>
+
+                            <h3>@pedido.numeroPedido</h3>
+
+                        </div>
+
+                        <span class="pedido-estado estado-@pedido.estado.ToLowerInvariant()">
+
+                            @if (entregado)
+                            {
+                                <span class="pedido-check">
+                                    ✓
+                                </span>
+                            }
+
+                            @pedido.estado
+
+                        </span>
+
+                    </div>
+
+                    <div class="pedido-datos">
+
+                        <div>
+
+                            <small>Fecha del pedido</small>
+
+                            <strong>
+                                @pedido.fechaPedido.ToString("dd/MM/yyyy")
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <small>Total del pedido</small>
+
+                            <strong class="pedido-total">
+                                S/ @pedido.total.ToString("0.00")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    @if (entregado)
+                    {
+                        <div class="pedido-mensaje-entregado">
+
+                            ✓ Tu pedido fue entregado correctamente.
+
+                        </div>
+                    }
+
+                    <div class="pedido-pie">
+
+                        <a asp-controller="MisPedidos"
+                           asp-action="Detalle"
+                           asp-route-id="@pedido.Id"
+                           class="pedidos-boton">
+
+                            Ver detalle del pedido →
+
+                        </a>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>

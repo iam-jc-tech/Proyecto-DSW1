@@ -1,4 +1,4 @@
-// =====================================================================
+﻿// =====================================================================
 //  crud.js  -  Funciones reutilizables para consumir la API REST
 //  (api/categorias, api/productos, ...) desde las vistas del área Admin.
 // =====================================================================
@@ -23,7 +23,30 @@ const Crud = (() => {
         fecha: v => v ? new Date(v).toLocaleDateString('es-PE') : '',
         fechaHora: v => v ? new Date(v).toLocaleString('es-PE') : '',
         bool: v => v ? '<span class="badge bg-success">Sí</span>' : '<span class="badge bg-secondary">No</span>',
-        imagen: v => v ? `<img src="${escapar(v)}" alt="" style="max-height:60px;max-width:90px" class="rounded">` : '',
+        imagen: v => {
+            const url = String(v ?? '').trim();
+
+            const valida = /^https?:\/\//i.test(url)
+                || url.startsWith('/images/');
+
+            const src = valida
+                ? url
+                : '/images/sin-imagen.svg';
+
+            return `
+        <img src="${escapar(src)}"
+             alt="Imagen del producto"
+             loading="lazy"
+             onerror="this.onerror=null;this.src='/images/sin-imagen.svg';"
+             style="width:75px;
+                    height:75px;
+                    object-fit:contain;
+                    background:#f8fafc;
+                    padding:5px;
+                    border:1px solid #e2e8f0;
+                    border-radius:12px;">
+    `;
+        },
         estado: v => {
             const colores = {
                 pendiente: 'warning', pagado: 'primary', aprobado: 'success', enviado: 'info',
@@ -35,19 +58,57 @@ const Crud = (() => {
     };
 
     async function pedir(url, opciones = {}) {
+
+        const token = document.querySelector(
+            'meta[name="csrf-token"]'
+        )?.content || document.querySelector(
+            'input[name="__RequestVerificationToken"]'
+        )?.value;
+
+        const metodo = (opciones.method || 'GET')
+            .toUpperCase();
+
+        const headers = new Headers(opciones.headers || {});
+
+        headers.set('Content-Type', 'application/json');
+        headers.set('Accept', 'application/json');
+
+        if (token && !['GET', 'HEAD', 'OPTIONS'].includes(metodo)) {
+            headers.set('RequestVerificationToken', token);
+        }
+
         const resp = await fetch(url, {
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            ...opciones
+            ...opciones,
+            headers: headers,
+            credentials: 'same-origin'
         });
+
         let cuerpo = null;
+
         const texto = await resp.text();
-        if (texto) { try { cuerpo = JSON.parse(texto); } catch { cuerpo = texto; } }
-        if (!resp.ok) {
-            const error = new Error(mensajeError(resp.status, cuerpo));
+
+        if (texto) {
+            try {
+                cuerpo = JSON.parse(texto);
+            } catch {
+                cuerpo = texto;
+            }
+        }
+
+        if (!resp.ok || resp.redirected) {
+
+            const error = new Error(
+                resp.redirected
+                    ? 'Acceso denegado o sesión expirada.'
+                    : mensajeError(resp.status, cuerpo)
+            );
+
             error.status = resp.status;
             error.cuerpo = cuerpo;
+
             throw error;
         }
+
         return cuerpo;
     }
 
@@ -155,7 +216,7 @@ const Crud = (() => {
     }
 
     function llenarOpciones(select, lista, s, filtro) {
-        const actual = select.value;
+        const actual = select.value || select.dataset.valor || '';
         let items = lista;
         if (s.dependeDe && filtro) items = lista.filter(x => String(leer(x, s.campoFiltro)) === String(filtro));
         select.innerHTML = '<option value="">-- Seleccione --</option>' +

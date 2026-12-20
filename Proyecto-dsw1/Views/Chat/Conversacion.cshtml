@@ -1,0 +1,55 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Chat en vivo";
+
+    string tipo = ViewBag.Tipo;
+    int referenciaId = ViewBag.ReferenciaId;
+    int clienteId = ViewBag.ClienteId;
+    string titulo = ViewBag.Titulo;
+}
+
+<link rel="stylesheet" href="~/css/mis-pedidos.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/chat.css" asp-append-version="true" />
+
+<section class="container pedidos-pagina">
+
+    @if (tipo == "Pedido")
+    {
+        <a asp-controller="MisPedidos" asp-action="Detalle" asp-route-id="@referenciaId" class="pedidos-volver">
+            ← Volver al pedido
+        </a>
+    }
+    else
+    {
+        <a href="@Url.Action("Index", "Home")#catalogo" class="pedidos-volver">
+            ← Volver al catálogo
+        </a>
+    }
+
+    <div class="pedidos-encabezado">
+        <span>PROTECCIÓNTOTAL · CHAT EN VIVO</span>
+        <h1>@titulo</h1>
+        <p>
+            Escríbele al administrador. Te responderá en esta misma pantalla, en tiempo real.
+            <a asp-action="MisChats">Ver todos mis chats</a>
+        </p>
+    </div>
+
+    <div id="chat"></div>
+
+</section>
+
+@section Scripts {
+    <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+    <script>
+        ChatEnVivo.abrir({
+            contenedor: '#chat',
+            tipo: '@tipo',
+            referenciaId: @referenciaId,
+            clienteId: @clienteId,
+            miRol: 'Cliente',
+            titulo: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(titulo))
+        });
+    </script>
+}

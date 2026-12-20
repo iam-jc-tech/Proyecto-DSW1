@@ -1,0 +1,160 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Responsabilidad legal";
+
+    var temas = new[]
+    {
+        new {
+            Icono = "⚖",
+            Titulo = "Marco normativo",
+            Texto = "Conocer la legislación peruana vigente y las restricciones aplicables."
+        },
+        new {
+            Icono = "📄",
+            Titulo = "Documentación",
+            Texto = "Respetar las obligaciones documentarias establecidas por las autoridades."
+        },
+        new {
+            Icono = "🏛",
+            Titulo = "Autoridad competente",
+            Texto = "Consultar información oficial publicada por SUCAMEC."
+        },
+        new {
+            Icono = "🛡",
+            Titulo = "Responsabilidad ciudadana",
+            Texto = "Priorizar la seguridad y el respeto por la integridad de las personas."
+        },
+        new {
+            Icono = "⚠",
+            Titulo = "Restricciones legales",
+            Texto = "Conocer las prohibiciones y consecuencias del incumplimiento normativo."
+        },
+        new {
+            Icono = "📚",
+            Titulo = "Información actualizada",
+            Texto = "Verificar periódicamente las disposiciones legales vigentes."
+        }
+    };
+}
+
+<link rel="stylesheet"
+      href="~/css/armas.css"
+      asp-append-version="true" />
+
+<section class="armas-hero">
+
+    <span>INFORMACIÓN Y RESPONSABILIDAD</span>
+
+    <h1>Responsabilidad legal</h1>
+
+    <p>
+        Conoce la importancia del cumplimiento
+        normativo y la seguridad ciudadana.
+    </p>
+
+</section>
+
+<section class="container armas-seccion">
+
+    <div class="row align-items-center g-5 mb-5">
+
+        <div class="col-lg-6">
+
+            <img src="~/images/armas/responsabilidad.jpg"
+                 class="img-fluid w-100"
+                 style="border-radius:20px"
+                 alt="Normativa y responsabilidad legal" />
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <span class="armas-etiqueta">
+                NORMATIVA PERUANA
+            </span>
+
+            <h2 class="fw-bold mt-3">
+                Seguridad dentro del marco legal
+            </h2>
+
+            <p class="text-muted lh-lg">
+
+                La responsabilidad legal implica
+                respetar las normas establecidas,
+                conocer las obligaciones aplicables
+                y contribuir a la protección
+                de la sociedad.
+
+            </p>
+
+            <p class="text-muted lh-lg">
+
+                En el Perú, SUCAMEC es una de las
+                autoridades competentes en materia
+                de control de armas de uso civil.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="armas-titulo">
+
+        <h2>Aspectos fundamentales</h2>
+
+    </div>
+
+    <div class="row g-4">
+
+        @foreach (var tema in temas)
+        {
+            <div class="col-md-6 col-lg-4">
+
+                <article class="armas-info">
+
+                    <div class="armas-icono">
+                        @tema.Icono
+                    </div>
+
+                    <h3>@tema.Titulo</h3>
+
+                    <p>@tema.Texto</p>
+
+                </article>
+
+            </div>
+        }
+
+    </div>
+
+    <div class="armas-bloque">
+
+        <h3>Consulta las fuentes oficiales</h3>
+
+        <p>
+            La normativa puede actualizarse.
+            Consulta el portal oficial de SUCAMEC
+            para obtener información vigente.
+        </p>
+
+        <a href="https://www.gob.pe/sucamec"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="armas-boton">
+
+            Visitar SUCAMEC ↗
+
+        </a>
+
+    </div>
+
+    <a asp-controller="Home"
+       asp-action="Armas"
+       class="armas-volver">
+
+        ← Volver a armas y seguridad
+
+    </a>
+
+</section>

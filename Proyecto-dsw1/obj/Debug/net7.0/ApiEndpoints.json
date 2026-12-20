@@ -1,1 +1,579 @@
-[]
+[
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Categoria, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Listar",
+    "RelativePath": "api/Categorias",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Categoria, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Registrar",
+    "RelativePath": "api/Categorias",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.Categoria",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Categoria, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Buscar",
+    "RelativePath": "api/Categorias/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Categoria, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Actualizar",
+    "RelativePath": "api/Categorias/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.Categoria",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Categoria, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Eliminar",
+    "RelativePath": "api/Categorias/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.ChatController",
+    "Method": "Conversaciones",
+    "RelativePath": "api/chat/conversaciones",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.ChatController",
+    "Method": "Mensajes",
+    "RelativePath": "api/chat/mensajes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tipo",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "referenciaId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "clienteId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DetallePedido, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Listar",
+    "RelativePath": "api/DetallesPedido",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DetallePedido, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Registrar",
+    "RelativePath": "api/DetallesPedido",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.DetallePedido",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DetallePedido, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Buscar",
+    "RelativePath": "api/DetallesPedido/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DetallePedido, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Actualizar",
+    "RelativePath": "api/DetallesPedido/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.DetallePedido",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DetallePedido, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Eliminar",
+    "RelativePath": "api/DetallesPedido/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DireccionEnvio, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Listar",
+    "RelativePath": "api/DireccionesEnvio",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DireccionEnvio, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Registrar",
+    "RelativePath": "api/DireccionesEnvio",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.DireccionEnvio",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DireccionEnvio, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Buscar",
+    "RelativePath": "api/DireccionesEnvio/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DireccionEnvio, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Actualizar",
+    "RelativePath": "api/DireccionesEnvio/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.DireccionEnvio",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.DireccionEnvio, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Eliminar",
+    "RelativePath": "api/DireccionesEnvio/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.PagosController",
+    "Method": "Listar",
+    "RelativePath": "api/pagos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.PedidosController",
+    "Method": "Listar",
+    "RelativePath": "api/pedidos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.PedidosController",
+    "Method": "DatosGraficos",
+    "RelativePath": "api/pedidos/graficos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "meses",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Producto, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Listar",
+    "RelativePath": "api/Productos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Producto, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Registrar",
+    "RelativePath": "api/Productos",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.Producto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Producto, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Buscar",
+    "RelativePath": "api/Productos/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Producto, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Actualizar",
+    "RelativePath": "api/Productos/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "entidad",
+        "Type": "Proyecto_dsw1.Models.Producto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.CrudController\u00601[[Proyecto_dsw1.Models.Producto, Proyecto-dsw1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+    "Method": "Eliminar",
+    "RelativePath": "api/Productos/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.ProductosController",
+    "Method": "DatosGraficos",
+    "RelativePath": "api/productos/graficos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.ProductosController",
+    "Method": "ListarPaginado",
+    "RelativePath": "api/productos/paginado",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "nombre",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.ProductosController",
+    "Method": "RegistrarSP",
+    "RelativePath": "api/productos/sp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "producto",
+        "Type": "Proyecto_dsw1.Models.Producto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.RolesController",
+    "Method": "Listar",
+    "RelativePath": "api/roles",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.RolesController",
+    "Method": "Buscar",
+    "RelativePath": "api/roles/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Listar",
+    "RelativePath": "api/usuarios",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Crear",
+    "RelativePath": "api/usuarios",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Proyecto_dsw1.DTOs.RegistrarUsuarioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Buscar",
+    "RelativePath": "api/usuarios/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Actualizar",
+    "RelativePath": "api/usuarios/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Proyecto_dsw1.DTOs.ActualizarUsuarioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Eliminar",
+    "RelativePath": "api/usuarios/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Login",
+    "RelativePath": "api/usuarios/login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Proyecto_dsw1.DTOs.LoginDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Proyecto_dsw1.Controllers.UsuariosController",
+    "Method": "Registrar",
+    "RelativePath": "api/usuarios/registrar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Proyecto_dsw1.DTOs.RegistrarUsuarioDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

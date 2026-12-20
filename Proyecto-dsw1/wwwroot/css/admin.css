@@ -1,11 +1,253 @@
-/* Estilos del panel de administración (Areas/Admin) */
-.titulo-pagina { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
-.titulo-pagina h2 { margin: 0; font-size: 1.6rem; }
-.card-crud { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.table thead th { white-space: nowrap; font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; color: #555; }
-.tarjeta-modulo { transition: transform .15s, box-shadow .15s; }
-.tarjeta-modulo:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.12); }
-dl.detalle dt { color: #666; font-weight: 600; }
-dl.detalle dd { margin-bottom: .75rem; }
-.field-validation-error, .input-validation-error + .text-danger { font-size: .85rem; }
-.input-validation-error { border-color: #dc3545 !important; }
+:root {
+    --sidebar: #111827;
+    --gold: #c5a059;
+    --background: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--sidebar);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.sidebar-brand {
+    padding: 30px 20px;
+    border-bottom: 1px solid #334155;
+}
+
+    .sidebar-brand h4 {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .sidebar-brand span {
+        color: var(--gold);
+    }
+
+    .sidebar-brand small {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: var(--muted);
+    }
+
+.sidebar-menu {
+    padding: 20px 12px;
+}
+
+.menu-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    padding: 12px;
+    margin: 5px 0;
+}
+
+.sidebar-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 14px;
+    transition: background .2s;
+}
+
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+        background: #263449;
+        color: var(--gold);
+    }
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px;
+    border-top: 1px solid #334155;
+}
+
+.logout-button {
+    width: 100%;
+    border: 1px solid #ef4444;
+    background: transparent;
+    color: #f87171;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .logout-button:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+.admin-main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    background: white;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-user {
+    margin-left: auto;
+    text-align: right;
+}
+
+    .admin-user strong {
+        display: block;
+        font-size: 14px;
+        color: #1e293b;
+    }
+
+    .admin-user small {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+.admin-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.admin-footer {
+    text-align: center;
+    padding: 20px;
+    background: white;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .3s;
+    }
+
+        .sidebar.visible {
+            transform: translateX(0);
+        }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .admin-content {
+        padding: 18px;
+    }
+
+    .admin-topbar {
+        padding: 15px;
+    }
+}
+/* =========================================
+   DISEÑO DEL CATÁLOGO ADMINISTRATIVO
+========================================= */
+
+.producto-miniatura {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    padding: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .producto-miniatura:hover {
+        transform: scale(1.12);
+        box-shadow: 0 5px 15px #00000015;
+    }
+
+#tabla {
+    font-size: 14px;
+}
+
+    #tabla thead th {
+        background: #1e293b;
+        color: #ffffff;
+        padding: 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        vertical-align: middle;
+    }
+
+    #tabla tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    #tabla tbody tr {
+        transition: background .2s ease;
+    }
+
+        #tabla tbody tr:hover {
+            background: #f8fafc;
+        }
+
+.producto-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 15px;
+    min-height: 180px;
+}
+
+    .producto-preview img {
+        width: 180px;
+        height: 180px;
+        object-fit: contain;
+        transition: transform .3s ease;
+    }
+
+        .producto-preview img:hover {
+            transform: scale(1.05);
+        }

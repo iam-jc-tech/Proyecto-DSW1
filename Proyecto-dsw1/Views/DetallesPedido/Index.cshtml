@@ -3,6 +3,55 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Detalles de pedido";
 }
+<style>
+    #tabla th.ordenable {
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+    }
+
+        #tabla th.ordenable:hover {
+            opacity: 0.85;
+        }
+
+    .icono-orden {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-left: 5px;
+    }
+
+    .titulo-pagina {
+        margin-bottom: 16px;
+    }
+
+    #tabla tbody td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #tabla thead th {
+        text-align: center;
+        vertical-align: middle;
+        padding: 14px 18px;
+        white-space: nowrap;
+    }
+
+    #tabla th.ordenable {
+        cursor: pointer;
+        user-select: none;
+    }
+
+        #tabla th.ordenable:hover {
+            opacity: 0.85;
+        }
+
+    .icono-orden {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-left: 8px; /* Más espacio entre el texto y la flecha */
+        display: inline-block;
+    }
+</style>
 
 <div class="titulo-pagina">
     <h2>Detalles de pedido <span class="badge bg-secondary fs-6 align-middle" id="totalRegistros">0</span></h2>
@@ -18,12 +67,22 @@
             <table class="table table-hover align-middle mb-0" id="tabla">
                 <thead class="table-light">
                     <tr>
-                        <th>@Html.DisplayNameFor(m => m.pedidoId)</th>
-                        <th>@Html.DisplayNameFor(m => m.productoId)</th>
-                        <th>@Html.DisplayNameFor(m => m.cantidad)</th>
-                        <th>@Html.DisplayNameFor(m => m.precioUnitario)</th>
-                        <th>@Html.DisplayNameFor(m => m.subtotal)</th>
-                        <th class="text-end">Acciones</th>
+                        <th class="ordenable" onclick="ordenarTabla(0, 'texto')">
+                            @Html.DisplayNameFor(m => m.pedidoId) <span class="icono-orden">↕</span>
+                        </th>
+                        <th class="ordenable" onclick="ordenarTabla(1, 'texto')">
+                            @Html.DisplayNameFor(m => m.productoId) <span class="icono-orden">↕</span>
+                        </th>
+                        <th class="ordenable" onclick="ordenarTabla(2, 'numero')">
+                            @Html.DisplayNameFor(m => m.cantidad) <span class="icono-orden">↕</span>
+                        </th>
+                        <th class="ordenable" onclick="ordenarTabla(3, 'numero')">
+                            @Html.DisplayNameFor(m => m.precioUnitario) <span class="icono-orden">↕</span>
+                        </th>
+                        <th class="ordenable" onclick="ordenarTabla(4, 'numero')">
+                            @Html.DisplayNameFor(m => m.subtotal) <span class="icono-orden">↕</span>
+                        </th>
+                        <th>Acciones</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -46,5 +105,44 @@
                 { campo: 'subtotal', tipo: 'moneda' }
             ]
         });
+
+        const estadoOrden = {};
+
+        function ordenarTabla(colIndex, tipo) {
+            const tabla = document.getElementById("tabla");
+            const tbody = tabla.tBodies[0];
+            const filas = Array.from(tbody.rows);
+
+            // Evita errores si la tabla aún no carga o solo tiene una fila de mensaje
+            if (filas.length === 0 || filas[0].cells.length < 2) return;
+
+            const asc = estadoOrden[colIndex] = !estadoOrden[colIndex];
+
+            // Actualiza las flechas visuales en los encabezados
+            tabla.querySelectorAll("th.ordenable .icono-orden")
+                .forEach((icono, i) => {
+                    icono.textContent = i === colIndex ? (asc ? "▲" : "▼") : "↕";
+                    icono.style.color = i === colIndex ? "#ffffff" : "#94a3b8";
+                });
+
+            filas.sort((a, b) => {
+                let valA = a.cells[colIndex].textContent.trim();
+                let valB = b.cells[colIndex].textContent.trim();
+
+                if (tipo === "numero") {
+                    // Funciona tanto para Cantidad (2) como para moneda (S/ 45.90)
+                    valA = parseFloat(valA.replace(/[^0-9.-]+/g, "")) || 0;
+                    valB = parseFloat(valB.replace(/[^0-9.-]+/g, "")) || 0;
+                    return asc ? valA - valB : valB - valA;
+                }
+
+                // Orden alfabético en español (Pedido y Producto)
+                return asc
+                    ? valA.localeCompare(valB, 'es', { sensitivity: 'base' })
+                    : valB.localeCompare(valA, 'es', { sensitivity: 'base' });
+            });
+
+            filas.forEach(fila => tbody.appendChild(fila));
+        }
     </script>
 }

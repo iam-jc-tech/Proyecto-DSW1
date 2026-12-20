@@ -1,0 +1,245 @@
+﻿.armas-hero {
+    position: relative;
+    background: linear-gradient(120deg, #111827, #293e57);
+    color: white;
+    text-align: center;
+    padding: 90px 25px;
+    overflow: hidden;
+}
+
+    .armas-hero span {
+        color: #c5a059;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 4px;
+    }
+
+    .armas-hero h1 {
+        font-size: clamp(32px, 5vw, 54px);
+        font-weight: 800;
+        margin: 18px 0;
+    }
+
+    .armas-hero p {
+        color: #cbd5e1;
+        max-width: 720px;
+        margin: auto;
+        line-height: 1.8;
+    }
+
+.armas-seccion {
+    padding-top: 55px;
+    padding-bottom: 55px;
+}
+
+.armas-titulo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+    .armas-titulo span {
+        color: #a58240;
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 800;
+    }
+
+    .armas-titulo h2 {
+        color: #111827;
+        font-size: 36px;
+        font-weight: 800;
+        margin: 12px 0;
+    }
+
+    .armas-titulo p {
+        color: #64748b;
+    }
+
+.armas-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none !important;
+    color: #111827;
+    transition: transform .35s, box-shadow .35s;
+    animation: armasEntrada .65s ease both;
+}
+
+    .armas-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 15px 35px #11182720;
+        color: #111827;
+    }
+
+.armas-foto {
+    height: 230px;
+    background: #e9edf2;
+    overflow: hidden;
+}
+
+    .armas-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .6s;
+    }
+
+.armas-card:hover img {
+    transform: scale(1.06);
+}
+
+.armas-card-body {
+    padding: 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+    .armas-card-body h3 {
+        font-size: 23px;
+        font-weight: 800;
+        color: #111827;
+    }
+
+    .armas-card-body p {
+        color: #64748b;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+
+.armas-enlace {
+    color: #a58240;
+    font-weight: 700;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+.armas-etiqueta {
+    color: #a58240;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.armas-info {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 30px;
+    height: 100%;
+    transition: .3s;
+}
+
+    .armas-info:hover {
+        box-shadow: 0 10px 25px #11182712;
+        transform: translateY(-4px);
+    }
+
+    .armas-info h3 {
+        color: #111827;
+        font-size: 21px;
+        font-weight: 800;
+    }
+
+    .armas-info p {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+.armas-icono {
+    background: #f4eedf;
+    color: #a58240;
+    border-radius: 14px;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.armas-bloque {
+    background: #111827;
+    color: white;
+    border-radius: 18px;
+    padding: 35px;
+    margin-top: 35px;
+}
+
+    .armas-bloque p {
+        color: #cbd5e1;
+        line-height: 1.8;
+    }
+
+.armas-boton {
+    display: inline-block;
+    background: #c5a059;
+    color: #111827 !important;
+    padding: 13px 24px;
+    border-radius: 9px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: .3s;
+}
+
+    .armas-boton:hover {
+        background: #b38d43;
+        transform: translateY(-2px);
+    }
+
+.armas-volver {
+    display: inline-block;
+    color: #111827;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 30px;
+}
+
+    .armas-volver:hover {
+        color: #a58240;
+    }
+
+@keyframes armasEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .armas-hero {
+        padding: 55px 20px;
+    }
+
+    .armas-foto {
+        height: 200px;
+    }
+
+    .armas-titulo h2 {
+        font-size: 28px;
+    }
+
+    .armas-card-body {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .armas-card,
+    .armas-info,
+    .armas-foto img {
+        animation: none;
+        transition: none;
+    }
+}

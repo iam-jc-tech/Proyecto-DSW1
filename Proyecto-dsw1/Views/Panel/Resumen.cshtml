@@ -1,0 +1,653 @@
+﻿@using Proyecto_dsw1.Models
+@using System.Globalization
+
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Resumen general";
+
+    int total = ViewBag.TotalUsuarios ?? 0;
+    int clientes = ViewBag.TotalClientes ?? 0;
+    int administradores = ViewBag.TotalAdministradores ?? 0;
+    int activos = ViewBag.UsuariosActivos ?? 0;
+    int inactivos = ViewBag.UsuariosInactivos ?? 0;
+
+    int totalProductos = ViewBag.TotalProductos ?? 0;
+    int totalCategorias = ViewBag.TotalCategorias ?? 0;
+    int totalPedidos = ViewBag.TotalPedidos ?? 0;
+    int pendientes = ViewBag.PedidosPendientes ?? 0;
+    int pagados = ViewBag.PedidosPagados ?? 0;
+    int enviados = ViewBag.PedidosEnviados ?? 0;
+    int entregados = ViewBag.PedidosEntregados ?? 0;
+    int cancelados = ViewBag.PedidosCancelados ?? 0;
+    int stockBajo = ViewBag.StockBajo ?? 0;
+
+    decimal ingresos = ViewBag.TotalIngresos ?? 0m;
+
+    int porcentajeClientes = total == 0
+        ? 0
+        : (int)Math.Round(clientes * 100.0 / total);
+
+    int porcentajeAdmin = total == 0
+        ? 0
+        : (int)Math.Round(administradores * 100.0 / total);
+
+    int porcentajeActivos = total == 0
+        ? 0
+        : (int)Math.Round(activos * 100.0 / total);
+
+    var ultimosUsuarios =
+        ViewBag.UltimosUsuarios as List<Usuario>
+        ?? new List<Usuario>();
+
+    var ultimosPedidos =
+        ViewBag.UltimosPedidos as List<Pedido>
+        ?? new List<Pedido>();
+
+    var productosStockBajo =
+        ViewBag.ProductosStockBajo as List<Producto>
+        ?? new List<Producto>();
+
+    var meses = ViewBag.Meses as List<string>
+        ?? new List<string>();
+
+    var registros = ViewBag.Registros as List<int>
+        ?? new List<int>();
+
+    int maximo = registros.Count == 0
+        ? 1
+        : Math.Max(1, registros.Max());
+
+    var cultura = new CultureInfo("es-PE");
+
+    var fechaActual = DateTime.UtcNow
+        .AddHours(-5)
+        .ToString(
+            "dddd, dd 'de' MMMM 'de' yyyy",
+            cultura);
+}
+
+<link rel="stylesheet"
+      href="~/css/resumen-admin.css"
+      asp-append-version="true" />
+
+<section class="gestion-bienvenida">
+
+    <div>
+        <span class="gestion-etiqueta">
+            PROTECCIÓNTOTAL
+        </span>
+
+        <h1>Bienvenido, @User.Identity?.Name</h1>
+
+        <p>
+            Consulta la actividad y el rendimiento
+            general de tu sistema.
+        </p>
+    </div>
+
+    <div class="gestion-fecha">
+        @fechaActual
+    </div>
+
+</section>
+
+<div class="gestion-section-heading">
+    <h2>Indicadores principales</h2>
+    <span>Información general del sistema</span>
+</div>
+
+<div class="gestion-kpis">
+
+    <a asp-controller="Usuarios"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">♙</div>
+
+        <span>Usuarios registrados</span>
+
+        <strong>@total</strong>
+
+        <small>Consultar usuarios →</small>
+
+    </a>
+
+    <a asp-controller="Usuarios"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">♧</div>
+
+        <span>Clientes registrados</span>
+
+        <strong>@clientes</strong>
+
+        <small>Cuentas de clientes</small>
+
+    </a>
+
+    <a asp-controller="Productos"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">▣</div>
+
+        <span>Productos registrados</span>
+
+        <strong>@totalProductos</strong>
+
+        <small>Consultar catálogo →</small>
+
+    </a>
+
+    <a asp-controller="Categorias"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">▤</div>
+
+        <span>Categorías registradas</span>
+
+        <strong>@totalCategorias</strong>
+
+        <small>Consultar categorías →</small>
+
+    </a>
+
+    <a asp-controller="Pedidos"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">▧</div>
+
+        <span>Total de pedidos de prueba</span>
+
+        <strong>@totalPedidos</strong>
+
+        <small>Consultar registros →</small>
+
+    </a>
+
+    <a asp-controller="Pedidos"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">◷</div>
+
+        <span>Pedidos pendientes</span>
+
+        <strong>@pendientes</strong>
+
+        <small>Pendientes de revisión</small>
+
+    </a>
+
+    <a asp-controller="Pagos"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon">S/</div>
+
+        <span>Ingresos registrados de prueba</span>
+
+        <strong class="resumen-dinero">
+            S/ @ingresos.ToString("N2", cultura)
+        </strong>
+
+        <small>Consultar pagos →</small>
+
+    </a>
+
+    <a asp-controller="Productos"
+       asp-action="Index"
+       class="gestion-kpi">
+
+        <div class="gestion-kpi-icon resumen-alerta">
+            !
+        </div>
+
+        <span>Productos con stock bajo</span>
+
+        <strong>@stockBajo</strong>
+
+        <small>5 unidades o menos</small>
+
+    </a>
+
+</div>
+
+<div class="gestion-section-heading">
+    <h2>Análisis de usuarios</h2>
+    <span>Estadísticas de cuentas</span>
+</div>
+
+<div class="gestion-graficos">
+
+    <section class="gestion-card">
+
+        <h3>Crecimiento de usuarios</h3>
+
+        <p class="gestion-description">
+            Registros durante los últimos seis meses.
+        </p>
+
+        <div class="gestion-chart">
+
+            @for (int i = 0;
+                i < Math.Min(meses.Count, registros.Count);
+                i++)
+            {
+                int altura = registros[i] * 100 / maximo;
+
+                <div class="gestion-chart-column">
+
+                    <div class="gestion-bar-area">
+
+                        <div class="gestion-bar"
+                             style="height: @(altura)%;">
+
+                            <span>@registros[i]</span>
+
+                        </div>
+
+                    </div>
+
+                    <small>@meses[i]</small>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+    <section class="gestion-card">
+
+        <h3>Distribución de usuarios</h3>
+
+        <p class="gestion-description">
+            Participación por tipo de cuenta.
+        </p>
+
+        <div class="gestion-donut"
+             style="background: @(total == 0
+                 ? "#e2e8f0"
+                 : $"conic-gradient(#24364e 0% {porcentajeClientes}%, #c5a059 {porcentajeClientes}% 100%)");">
+
+            <div class="gestion-donut-center">
+
+                <strong>@total</strong>
+
+                <small>Usuarios</small>
+
+            </div>
+
+        </div>
+
+        <div class="gestion-legend">
+
+            <div>
+                <span class="gestion-dot azul"></span>
+                Clientes
+                <strong>@porcentajeClientes%</strong>
+            </div>
+
+            <div>
+                <span class="gestion-dot dorado"></span>
+                Administradores
+                <strong>@porcentajeAdmin%</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<div class="gestion-section-heading">
+
+    <h2>Actividad de pedidos de prueba</h2>
+
+    <span>Seguimiento de registros</span>
+
+</div>
+
+<div class="gestion-graficos">
+
+    <section class="gestion-card">
+
+        <h3>Estado de los pedidos</h3>
+
+        <p class="gestion-description">
+            Distribución según su estado actual.
+        </p>
+
+        @{
+            var estados = new[]
+            {
+                new {
+                    Nombre = "Pendientes",
+                    Cantidad = pendientes,
+                    Color = "#d4a72c"
+                },
+                new {
+                    Nombre = "Pagados",
+                    Cantidad = pagados,
+                    Color = "#2563eb"
+                },
+                new {
+                    Nombre = "Enviados",
+                    Cantidad = enviados,
+                    Color = "#7c3aed"
+                },
+                new {
+                    Nombre = "Entregados",
+                    Cantidad = entregados,
+                    Color = "#16a34a"
+                },
+                new {
+                    Nombre = "Cancelados",
+                    Cantidad = cancelados,
+                    Color = "#dc2626"
+                }
+            };
+        }
+
+        @foreach (var estado in estados)
+        {
+            int porcentaje = totalPedidos == 0
+                ? 0
+                : (int)Math.Round(
+                    estado.Cantidad * 100.0 / totalPedidos);
+
+            <div class="resumen-estado">
+
+                <div class="resumen-estado-titulo">
+
+                    <span>@estado.Nombre</span>
+
+                    <strong>@estado.Cantidad</strong>
+
+                </div>
+
+                <div class="resumen-barra">
+
+                    <div style="width: @(porcentaje)%;
+                        background: @estado.Color;">
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </section>
+
+    <section class="gestion-card">
+
+        <h3>Últimos pedidos de prueba</h3>
+
+        <p class="gestion-description">
+            Registros recientes del sistema.
+        </p>
+
+        @if (ultimosPedidos.Count == 0)
+        {
+            <div class="resumen-vacio">
+                No hay pedidos registrados.
+            </div>
+        }
+
+        @foreach (var pedido in ultimosPedidos)
+        {
+            <div class="resumen-pedido">
+
+                <div class="resumen-pedido-icono">
+                    ▧
+                </div>
+
+                <div class="resumen-pedido-info">
+
+                    <strong>@pedido.numeroPedido</strong>
+
+                    <small>
+                        @pedido.usuario?.nombre
+                        @pedido.usuario?.apellidos
+                    </small>
+
+                    <small>
+                        @pedido.fechaPedido.ToString("dd/MM/yyyy")
+                    </small>
+
+                </div>
+
+                <div class="resumen-pedido-monto">
+
+                    <strong>
+                        S/ @pedido.total.ToString("N2", cultura)
+                    </strong>
+
+                    <span class="resumen-badge
+                        @pedido.estado.ToLowerInvariant()">
+
+                        @pedido.estado
+
+                    </span>
+
+                </div>
+
+            </div>
+        }
+
+        <a asp-controller="Pedidos"
+           asp-action="Index"
+           class="gestion-link">
+
+            Ver todos los pedidos →
+
+        </a>
+
+    </section>
+
+</div>
+
+<div class="gestion-section-heading">
+
+    <h2>Usuarios y seguridad</h2>
+
+    <span>Actividad de las cuentas</span>
+
+</div>
+
+<div class="gestion-graficos">
+
+    <section class="gestion-card">
+
+        <h3>Registros recientes</h3>
+
+        <p class="gestion-description">
+            Últimas cuentas creadas en ProtecciónTotal.
+        </p>
+
+        @if (ultimosUsuarios.Count == 0)
+        {
+            <div class="resumen-vacio">
+                No hay usuarios registrados.
+            </div>
+        }
+
+        @foreach (var usuario in ultimosUsuarios)
+        {
+            <div class="gestion-activity">
+
+                <div class="gestion-activity-avatar">
+
+                    @(string.IsNullOrEmpty(usuario.nombre)
+                        ? "U"
+                        : usuario.nombre.Substring(0, 1).ToUpper())
+
+                </div>
+
+                <div class="gestion-activity-info">
+
+                    <strong>
+                        @usuario.nombre @usuario.apellidos
+                    </strong>
+
+                    <small>
+                        @(usuario.RolId == 1
+                            ? "Administrador"
+                            : "Cliente")
+                    </small>
+
+                </div>
+
+                <small class="gestion-activity-date">
+
+                    @(usuario.fechaRegistro.AddHours(-5).ToString("dd/MM/yyyy"))
+
+                </small>
+
+            </div>
+        }
+
+        <a asp-controller="Usuarios"
+           asp-action="Index"
+           class="gestion-link">
+
+            Ver todos los usuarios →
+
+        </a>
+
+    </section>
+
+    <section class="gestion-card">
+
+        <h3>Estado de las cuentas</h3>
+
+        <p class="gestion-description">
+            Disponibilidad de acceso al sistema.
+        </p>
+
+        <div class="gestion-status">
+
+            <span>Cuentas habilitadas</span>
+
+            <strong class="gestion-green">
+                @activos
+            </strong>
+
+        </div>
+
+        <div class="gestion-progress">
+
+            <div style="width: @(porcentajeActivos)%;">
+            </div>
+
+        </div>
+
+        <div class="gestion-status">
+
+            <span>Cuentas deshabilitadas</span>
+
+            <strong class="gestion-red">
+                @inactivos
+            </strong>
+
+        </div>
+
+        <div class="gestion-note">
+
+            Las cuentas habilitadas pueden iniciar sesión.
+            Este indicador no representa usuarios
+            conectados en tiempo real.
+
+        </div>
+
+    </section>
+
+</div>
+
+<div class="gestion-section-heading">
+
+    <h2>Control de inventario</h2>
+
+    <span>Alertas de disponibilidad</span>
+
+</div>
+
+<section class="gestion-card">
+
+    <h3>Productos con stock bajo</h3>
+
+    <p class="gestion-description">
+        Productos activos con cinco unidades o menos.
+    </p>
+
+    @if (productosStockBajo.Count == 0)
+    {
+        <div class="resumen-inventario-ok">
+
+            <span>✓</span>
+
+            <div>
+                <strong>Sin alertas de stock bajo</strong>
+
+                <p>
+                    No hay productos activos con
+                    existencias iguales o inferiores a 5.
+                </p>
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table resumen-tabla">
+
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Producto</th>
+                        <th>Stock actual</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var producto in productosStockBajo)
+                    {
+                        <tr>
+                            <td>@producto.sku</td>
+
+                            <td>@producto.nombre</td>
+
+                            <td>@producto.stock</td>
+
+                            <td>
+                                <span class="resumen-badge pendiente">
+                                    Stock bajo
+                                </span>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+    <a asp-controller="Productos"
+       asp-action="Index"
+       class="gestion-link">
+
+        Ver inventario →
+
+    </a>
+
+</section>

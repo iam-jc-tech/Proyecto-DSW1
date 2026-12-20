@@ -1,58 +1,134 @@
-@model ActualizarUsuarioDto
+﻿@model Proyecto_dsw1.DTOs.ActualizarUsuarioDto
+
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Editar usuario";
 }
 
-<div class="titulo-pagina">
+<div class="mb-4">
     <h2>Editar usuario</h2>
+    <p class="text-muted">
+        Actualiza la información de la cuenta seleccionada.
+    </p>
 </div>
 
-<div class="card card-crud">
-    <div class="card-body">
+<div class="card border-0 shadow-sm">
+
+    <div class="card-body p-4">
+
         <form id="frmCrud">
+
             <input type="hidden" asp-for="Id" />
+
             <div class="row">
-    <div class="col-md-6 mb-3">
-        <label asp-for="nombre" class="form-label"></label>
-        <input asp-for="nombre" class="form-control" />
-        <span asp-validation-for="nombre" class="text-danger small"></span>
-    </div>
-    <div class="col-md-6 mb-3">
-        <label asp-for="correo" class="form-label"></label>
-        <input asp-for="correo" class="form-control" type="email" />
-        <span asp-validation-for="correo" class="text-danger small"></span>
-    </div>
-    <div class="col-md-6 mb-3">
-        <label asp-for="documentoIdentidad" class="form-label"></label>
-        <input asp-for="documentoIdentidad" class="form-control" />
-        <span asp-validation-for="documentoIdentidad" class="text-danger small"></span>
-    </div>
-    <div class="col-md-6 mb-3">
-        <label asp-for="fechaNacimiento" class="form-label"></label>
-        <input asp-for="fechaNacimiento" class="form-control" type="date" />
-        <span asp-validation-for="fechaNacimiento" class="text-danger small"></span>
-    </div>
-    <div class="col-md-6 mb-3">
-        <label asp-for="RolId" class="form-label"></label>
-        <select asp-for="RolId" class="form-select"><option value="">Cargando...</option></select>
-        <span asp-validation-for="RolId" class="text-danger small"></span>
-    </div>
-    <div class="col-md-6 mb-3">
-        <label asp-for="clave" class="form-label"></label>
-        <input asp-for="clave" class="form-control" type="password" data-vacio-null autocomplete="new-password" placeholder="Déjalo vacío para no cambiarla" />
-        <span asp-validation-for="clave" class="text-danger small"></span>
-    </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nombres</label>
+                    <input asp-for="nombre" class="form-control" />
+                    <span asp-validation-for="nombre"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Apellidos</label>
+                    <input asp-for="apellidos" class="form-control" />
+                    <span asp-validation-for="apellidos"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input asp-for="correo"
+                           type="email"
+                           class="form-control" />
+                    <span asp-validation-for="correo"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">DNI</label>
+                    <input asp-for="documentoIdentidad"
+                           maxlength="8"
+                           class="form-control" />
+                    <span asp-validation-for="documentoIdentidad"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Celular</label>
+                    <input asp-for="celular"
+                           maxlength="9"
+                           class="form-control" />
+                    <span asp-validation-for="celular"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha de nacimiento</label>
+                    <input asp-for="fechaNacimiento"
+                           type="date"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           class="form-control" />
+                    <span asp-validation-for="fechaNacimiento"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Rol</label>
+                    <select asp-for="RolId"
+                            class="form-select">
+                        <option value="">Cargando...</option>
+                    </select>
+                    <span asp-validation-for="RolId"
+                          class="text-danger small"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nueva contraseña</label>
+                    <input asp-for="clave"
+                           type="password"
+                           autocomplete="new-password"
+                           data-vacio-null
+                           placeholder="Dejar vacío para conservarla"
+                           class="form-control" />
+                    <span asp-validation-for="clave"
+                          class="text-danger small"></span>
+                </div>
+
             </div>
+
+            <div class="form-check form-switch mb-4">
+
+                <input asp-for="activo"
+                       class="form-check-input" />
+
+                <label asp-for="activo"
+                       class="form-check-label">
+                    Cuenta activa
+                </label>
+
+            </div>
+
             <hr />
-            <button type="submit" class="btn btn-warning">Guardar cambios</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Volver al listado</a>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Cancelar
+            </a>
+
         </form>
+
     </div>
+
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
     <script>
         Crud.formulario({
             form: '#frmCrud',

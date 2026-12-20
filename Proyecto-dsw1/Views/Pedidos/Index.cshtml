@@ -1,52 +1,297 @@
+﻿@using Proyecto_dsw1.Models
 @model IEnumerable<Pedido>
+
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Pedidos";
+
+    var pedidos = Model.ToList();
 }
 
-<div class="titulo-pagina">
-    <h2>Pedidos <span class="badge bg-secondary fs-6 align-middle" id="totalRegistros">0</span></h2>
-    <div class="d-flex gap-2">
-        <input type="search" id="txtBuscar" class="form-control" placeholder="Buscar..." />
-        <a asp-action="Create" class="btn btn-primary text-nowrap">+ Nuevo</a>
-    </div>
-</div>
+<style>
+    .pedidos-banner {
+        background: linear-gradient(120deg, #111827, #263b55);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
 
-<div class="card card-crud">
-    <div class="card-body p-0">
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" id="tabla">
-                <thead class="table-light">
-                    <tr>
-                        <th>@Html.DisplayNameFor(m => m.numeroPedido)</th>
-                        <th>@Html.DisplayNameFor(m => m.usuarioId)</th>
-                        <th>@Html.DisplayNameFor(m => m.fechaPedido)</th>
-                        <th>@Html.DisplayNameFor(m => m.total)</th>
-                        <th>@Html.DisplayNameFor(m => m.estado)</th>
-                        <th>@Html.DisplayNameFor(m => m.aceptaTerminosLegales)</th>
-                        <th class="text-end">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+        .pedidos-banner small {
+            color: #c5a059;
+            letter-spacing: 2px;
+        }
+
+    .titulo-pagina {
+        margin-bottom: 16px;
+    }
+
+    #tabla tbody td {
+        text-align: center;
+        vertical-align: middle;
+    }
+    .pedido-indicador {
+        background: white;
+        border-radius: 14px;
+        padding: 22px;
+        border: 1px solid #e2e8f0;
+        transition: transform .25s, box-shadow .25s;
+    }
+
+        .pedido-indicador:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #00000012;
+        }
+
+        .pedido-indicador span {
+            color: #64748b;
+            display: block;
+        }
+
+        .pedido-indicador strong {
+            font-size: 30px;
+            color: #111827;
+        }
+
+    .pedido-estado {
+        background: #fef3c7;
+        color: #92400e;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .pedido-tabla {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+    }
+
+        .pedido-tabla th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 13px;
+            padding: 16px;
+        }
+
+        .pedido-tabla td {
+            padding: 16px;
+            vertical-align: middle;
+        }
+
+        .pedido-tabla th.ordenable {
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+         .pedido-tabla th.ordenable:hover {
+           background: #eef2f7;
+           color: #111827;
+         }
+
+        .icono-orden {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-left: 5px;
+        }
+</style>
+
+<section class="pedidos-banner">
+
+    <small>PROTECCIÓN TOTAL</small>
+
+    <h1 class="mt-2">Gestión de pedidos</h1>
+
+    <p class="mb-0">
+        Consulta los registros y estados de los pedidos de prueba.
+    </p>
+
+</section>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="pedido-indicador">
+            <span>Pedidos registrados</span>
+            <strong>@pedidos.Count</strong>
         </div>
     </div>
+
+    <div class="col-md-4">
+        <div class="pedido-indicador">
+            <span>Pedidos pendientes</span>
+            <strong>
+                @pedidos.Count(p => p.estado == "Pendiente")
+            </strong>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="pedido-indicador">
+            <span>Pedidos cancelados</span>
+            <strong>
+                @pedidos.Count(p => p.estado == "Cancelado")
+            </strong>
+        </div>
+    </div>
+
+</div>
+
+<div class="d-flex justify-content-between
+    align-items-center mb-3 flex-wrap gap-3">
+
+    <h4 class="mb-0">Listado de pedidos</h4>
+
+    <a asp-action="Graficos" class="btn btn-outline-primary">Ver gráficos</a>
+
+    <input type="search"
+           id="buscarPedido"
+           class="form-control"
+           style="max-width:300px"
+           placeholder="Buscar pedido o cliente..." />
+
+</div>
+
+<div class="pedido-tabla table-responsive">
+
+    <table class="table table-hover mb-0">
+
+        <thead>
+            <tr>
+                <th class="ordenable" onclick="ordenarTabla(0, 'texto')">
+                    Número de pedido <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(1, 'texto')">
+                    Cliente <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(2, 'fecha')">
+                    Fecha <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(3, 'numero')">
+                    Total referencial <span class="icono-orden">↕</span>
+                </th>
+                <th class="ordenable" onclick="ordenarTabla(4, 'texto')">
+                    Estado <span class="icono-orden">↕</span>
+                </th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="listaPedidos">
+
+            @foreach (var pedido in pedidos)
+            {
+                <tr>
+                    <td>
+                        <strong>@pedido.numeroPedido</strong>
+                    </td>
+
+                    <td>
+                        @pedido.usuario?.nombre
+                        @pedido.usuario?.apellidos
+                    </td>
+
+                    <td>
+                        @pedido.fechaPedido.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                    <td>
+                        S/ @pedido.total.ToString("N2")
+                    </td>
+
+                    <td>
+                        <span class="pedido-estado">
+                            @pedido.estado
+                        </span>
+                    </td>
+
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@pedido.Id"
+                           class="btn btn-outline-dark btn-sm">
+
+                            Ver detalle
+
+                        </a>
+                    </td>
+                </tr>
+            }
+
+            @if (pedidos.Count == 0)
+            {
+                <tr>
+                    <td colspan="6"
+                        class="text-center text-muted py-5">
+
+                        No hay pedidos registrados.
+
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
 </div>
 
 @section Scripts {
     <script>
-        Crud.index({
-            api: '/api/pedidos',
-            base: '@Url.Action("Index")'.replace(/\/Index$/, ''),
-            tabla: '#tabla',
-            columnas: [
-                { campo: 'numeroPedido' },
-                { campo: 'usuarioId', lookup: { api: '/api/usuarios', texto: 'nombre' } },
-                { campo: 'fechaPedido', tipo: 'fechaHora' },
-                { campo: 'total', tipo: 'moneda' },
-                { campo: 'estado', tipo: 'estado' },
-                { campo: 'aceptaTerminosLegales', tipo: 'bool' }
-            ]
-        });
+        document.getElementById("buscarPedido")
+            .addEventListener("input", function () {
+                const texto = this.value.toLowerCase().trim();
+                document.querySelectorAll("#listaPedidos tr").forEach(fila => {
+                    if (fila.cells.length < 2) return; // Ignora fila "No hay pedidos"
+                    fila.hidden = !fila.textContent.toLowerCase().includes(texto);
+                });
+            });
+
+        const estadoOrden = {};
+
+        function ordenarTabla(colIndex, tipo) {
+            const tbody = document.getElementById("listaPedidos");
+            const filas = Array.from(tbody.rows);
+
+            // Evita errores si solo está la fila "No hay pedidos registrados."
+            if (filas.length === 0 || filas[0].cells.length < 2) return;
+
+            const asc = estadoOrden[colIndex] = !estadoOrden[colIndex];
+
+            // Actualiza las flechas en los headers
+            document.querySelectorAll(".pedido-tabla th.ordenable .icono-orden")
+                .forEach((icono, i) => {
+                    icono.textContent = i === colIndex ? (asc ? "▲" : "▼") : "↕";
+                    icono.style.color = i === colIndex ? "#111827" : "#94a3b8";
+                });
+
+            filas.sort((a, b) => {
+                let valA = a.cells[colIndex].innerText.trim();
+                let valB = b.cells[colIndex].innerText.trim();
+
+                if (tipo === "numero") {
+                    // Quita "S/" y comas de miles para comparar bien
+                    valA = parseFloat(valA.replace(/[^0-9.-]+/g, "")) || 0;
+                    valB = parseFloat(valB.replace(/[^0-9.-]+/g, "")) || 0;
+                    return asc ? valA - valB : valB - valA;
+                }
+
+                if (tipo === "fecha") {
+                    // Convierte "19/12/2026 17:48" a timestamp
+                    const toTime = (str) => {
+                        const [fecha, hora = "00:00"] = str.split(" ");
+                        const [d, m, y] = fecha.split("/");
+                        return new Date(`${y}-${m}-${d}T${hora}:00`).getTime() || 0;
+                    };
+                    return asc ? toTime(valA) - toTime(valB) : toTime(valB) - toTime(valA);
+                }
+
+                return asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+            });
+
+            filas.forEach(fila => tbody.appendChild(fila));
+        }
     </script>
 }

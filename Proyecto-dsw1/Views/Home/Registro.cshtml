@@ -1,4 +1,5 @@
 ﻿@model Proyecto_dsw1.DTOs.RegistrarUsuarioDto
+
 @{
     Layout = null;
 }
@@ -6,131 +7,309 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Usuario - Protección Total</title>
-    <link href="~/css/misestilosregistro.css" rel="stylesheet" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear cuenta | ProtecciónTotal</title>
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="contenedor-registro">
-        <h2>📝 Crear Cuenta</h2>
-        <p class="subtitulo">Completa tus datos para registrarte</p>
 
-        <!-- El formulario se envía con fetch a la API: POST api/usuarios/registrar -->
-        <form id="formRegistro">
+    <main class="auth-container register-container">
 
-            <!-- Nombre Completo -->
-            <div class="grupo-form">
-                <label asp-for="nombre"></label>
-                <input asp-for="nombre" type="text" placeholder="Tu nombre completo" />
-                <span asp-validation-for="nombre" class="texto-validacion"></span>
+        <section class="brand-panel">
+
+            <div class="brand-icon">PT</div>
+            <h2>PROTECCIÓN<span>TOTAL</span></h2>
+
+            <div class="brand-content">
+                <h1>Bienvenido a nuestra comunidad.</h1>
+
+                <p>Crea tu cuenta y accede a nuestra plataforma.</p>
+
+                <div class="feature">✓ Registro gratuito</div>
+                <div class="feature">✓ Información protegida</div>
+                <div class="feature">✓ Perfil personalizado</div>
             </div>
 
-            <!-- Correo Electrónico -->
-            <div class="grupo-form">
-                <label asp-for="correo"></label>
-                <input asp-for="correo" type="email" placeholder="tucorreo@ejemplo.com" />
-                <span asp-validation-for="correo" class="texto-validacion"></span>
-            </div>
+            <small>ProtecciónTotal | Prototipo académico</small>
 
-            <!-- Contraseña -->
-            <div class="grupo-form">
-                <label asp-for="clave"></label>
-                <input asp-for="clave" type="password" id="clave" placeholder="Mínimo 8 caracteres" />
-                <span class="icono-contraseña" id="iconoOjo" title="Mostrar/ocultar contraseña">👁️</span>
-                <span asp-validation-for="clave" class="texto-validacion"></span>
-            </div>
+        </section>
 
-            <!-- Documento de Identidad -->
-            <div class="grupo-form">
-                <label asp-for="documentoIdentidad"></label>
-                <input asp-for="documentoIdentidad" type="text" placeholder="Ej: 12345678" />
-                <span asp-validation-for="documentoIdentidad" class="texto-validacion"></span>
-            </div>
+        <section class="form-panel">
 
-            <!-- Fecha de Nacimiento -->
-            <div class="grupo-form">
-                <label asp-for="fechaNacimiento"></label>
-                <input asp-for="fechaNacimiento" type="date" value="" />
-                <span asp-validation-for="fechaNacimiento" class="texto-validacion"></span>
-            </div>
+            <p class="eyebrow">REGISTRO DE CLIENTES</p>
+            <h1>Crea tu cuenta</h1>
+            <p class="subtitle">Completa tus datos personales.</p>
 
-            <!-- Mensaje general (error del servidor) -->
-            <p id="mensajeRegistro" class="texto-validacion" style="display:none"></p>
+            <form id="formRegistro" method="post">
 
-            <!-- Botones -->
-            <div class="contenedor-botones">
-                <button type="submit" class="btn btn-registrar">✅ Registrarme</button>
-                <a href="/Home/Login" class="btn btn-volver">← Volver</a>
-            </div>
+                @Html.AntiForgeryToken()
 
-            <!-- Link a Login -->
-            <div class="link-login">
-                ¿Ya tienes cuenta? <a href="/Home/Login">Quiero iniciar sesión</a>
-            </div>
+                <div class="form-grid">
 
-        </form>
-    </div>
+                    <div class="field">
+                        <label for="nombre">Nombres</label>
+                        <input id="nombre" name="nombre"
+                               minlength="2" maxlength="50"
+                               autocomplete="given-name"
+                               placeholder="Tus nombres" required />
+                    </div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+                    <div class="field">
+                        <label for="apellidos">Apellidos</label>
+                        <input id="apellidos" name="apellidos"
+                               minlength="2" maxlength="80"
+                               autocomplete="family-name"
+                               placeholder="Tus apellidos" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="documentoIdentidad">DNI</label>
+                        <input id="documentoIdentidad"
+                               name="documentoIdentidad"
+                               inputmode="numeric"
+                               pattern="[0-9]{8}"
+                               maxlength="8"
+                               placeholder="8 dígitos" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="celular">Celular</label>
+                        <input id="celular" name="celular"
+                               type="tel"
+                               inputmode="numeric"
+                               pattern="9[0-9]{8}"
+                               maxlength="9"
+                               placeholder="987654321" required />
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="correo">Correo electrónico</label>
+                    <input id="correo" name="correo"
+                           type="email" maxlength="254"
+                           autocomplete="email"
+                           placeholder="correo@ejemplo.com" required />
+                </div>
+
+                <div class="field">
+                    <label for="fechaNacimiento">Fecha de nacimiento</label>
+                    <input id="fechaNacimiento"
+                           name="fechaNacimiento"
+                           type="date"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           required />
+                </div>
+
+                <div class="field">
+                    <label for="clave">Contraseña</label>
+
+                    <div class="password-field">
+                        <input id="clave" name="clave"
+                               type="password"
+                               minlength="12" maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Mínimo 12 caracteres"
+                               required />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="clave">
+                            Mostrar
+                        </button>
+                    </div>
+
+                    <div class="strength-track">
+                        <div id="strengthBar"></div>
+                    </div>
+
+                    <small id="strengthText">
+                        Utiliza una contraseña larga y única.
+                    </small>
+                </div>
+
+                <div class="field">
+                    <label for="confirmarClave">Confirmar contraseña</label>
+
+                    <div class="password-field">
+                        <input id="confirmarClave"
+                               name="confirmarClave"
+                               type="password"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               placeholder="Repite tu contraseña"
+                               required />
+
+                        <button type="button"
+                                class="toggle-password"
+                                data-target="confirmarClave">
+                            Mostrar
+                        </button>
+                    </div>
+                </div>
+
+                <details class="terms">
+                    <summary>Términos de uso del prototipo</summary>
+                    <p>
+                        Esta plataforma es una demostración académica.
+                        Utiliza únicamente datos de prueba y no información
+                        personal real. No permite operaciones comerciales
+                        reales con artículos regulados.
+                    </p>
+                </details>
+
+                <label class="check-label terms-check">
+                    <input type="checkbox"
+                           id="aceptaTerminos"
+                           required />
+                    Acepto los términos de uso.
+                </label>
+
+                <div id="mensaje" class="message" role="alert" hidden></div>
+
+                <button type="submit" class="primary-button">
+                    Crear mi cuenta
+                </button>
+
+                <p class="auth-bottom">
+                    ¿Ya tienes cuenta?
+                    <a asp-controller="Home" asp-action="Login">
+                        Iniciar sesión
+                    </a>
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
     <script>
-        // Mostrar / Ocultar contraseña
-        const campoClave = document.getElementById('clave');
-        const iconoOjo = document.getElementById('iconoOjo');
-        let claveVisible = false;
+            document.querySelectorAll('.toggle-password').forEach(boton => {
+                boton.addEventListener('click', () => {
+                    const campo = document.getElementById(boton.dataset.target);
+                    const visible = campo.type === 'password';
 
-        iconoOjo.addEventListener('click', () => {
-            claveVisible = !claveVisible;
-            campoClave.type = claveVisible ? 'text' : 'password';
-            iconoOjo.textContent = claveVisible ? '🙈' : '👁️';
-        });
-
-        // Enviar registro a la API
-        const form = document.getElementById('formRegistro');
-        const mensaje = document.getElementById('mensajeRegistro');
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            mensaje.style.display = 'none';
-
-            // Validación con las DataAnnotations del DTO (jQuery Validation)
-            if (!$(form).valid()) return;
-
-            const boton = form.querySelector('button[type="submit"]');
-            boton.disabled = true;
-
-            const datos = {
-                nombre: form.nombre.value.trim(),
-                correo: form.correo.value.trim(),
-                clave: form.clave.value,
-                documentoIdentidad: form.documentoIdentidad.value.trim(),
-                fechaNacimiento: form.fechaNacimiento.value
-            };
-
-            try {
-                const resp = await fetch('/api/usuarios/registrar', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(datos)
+                    campo.type = visible ? 'text' : 'password';
+                    boton.textContent = visible ? 'Ocultar' : 'Mostrar';
                 });
-                const respuesta = await resp.json().catch(() => ({}));
+            });
 
-                if (!resp.ok) {
-                    let texto = respuesta.mensaje || ('No se pudo registrar (error ' + resp.status + ').');
-                    if (respuesta.errors) texto = Object.values(respuesta.errors).flat().join(' ');
-                    throw new Error(texto);
+            ['documentoIdentidad', 'celular'].forEach(id => {
+                const campo = document.getElementById(id);
+
+                campo.addEventListener('input', () => {
+                    campo.value = campo.value.replace(/[^0-9]/g, '');
+                });
+            });
+
+            const clave = document.getElementById('clave');
+
+            clave.addEventListener('input', () => {
+                const valor = clave.value;
+                let puntos = 0;
+
+                if (valor.length >= 12) puntos++;
+                if (valor.length >= 16) puntos++;
+                if (/[a-z]/.test(valor) && /[A-Z]/.test(valor)) puntos++;
+                if (/[0-9]/.test(valor)) puntos++;
+                if (/[^a-zA-Z0-9]/.test(valor)) puntos++;
+
+                const barra = document.getElementById('strengthBar');
+                const texto = document.getElementById('strengthText');
+
+                barra.style.width = (puntos * 20) + '%';
+
+                if (valor.length < 12) {
+                    barra.style.background = '#ef4444';
+                    texto.textContent = 'Mínimo 12 caracteres';
+                } else if (puntos < 4) {
+                    barra.style.background = '#eab308';
+                    texto.textContent = 'Complejidad media';
+                } else {
+                    barra.style.background = '#22c55e';
+                    texto.textContent = 'Complejidad alta';
+                }
+            });
+
+            const form = document.getElementById('formRegistro');
+            const mensaje = document.getElementById('mensaje');
+
+            const valor = id => document.getElementById(id).value;
+
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+
+                mensaje.hidden = true;
+                mensaje.className = 'message';
+
+                if (valor('clave') !== valor('confirmarClave')) {
+                    mensaje.textContent = 'Las contraseñas no coinciden.';
+                    mensaje.hidden = false;
+                    return;
                 }
 
-                alert('✅ ¡Cuenta creada! Ahora inicia sesión.');
-                window.location.href = '/Home/Login';
-            } catch (err) {
-                mensaje.textContent = err.message;
-                mensaje.style.display = 'block';
-                boton.disabled = false;
-            }
-        });
+                const boton = form.querySelector('[type="submit"]');
+
+                boton.disabled = true;
+                boton.textContent = 'Creando cuenta...';
+
+                const datos = {
+                    nombre: valor('nombre').trim(),
+                    apellidos: valor('apellidos').trim(),
+                    correo: valor('correo').trim(),
+                    documentoIdentidad: valor('documentoIdentidad'),
+                    celular: valor('celular'),
+                    fechaNacimiento: valor('fechaNacimiento'),
+                    clave: valor('clave'),
+                    confirmarClave: valor('confirmarClave'),
+                    aceptaTerminos: document.getElementById('aceptaTerminos').checked
+                };
+
+                try {
+                    const token = form.querySelector(
+                        '[name="__RequestVerificationToken"]'
+                    ).value;
+
+                    const respuesta = await fetch('/api/usuarios/registrar', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify(datos)
+                    });
+
+                    const resultado = await respuesta.json().catch(() => ({}));
+
+                    if (!respuesta.ok) {
+                        let error = resultado.mensaje || 'No se pudo crear la cuenta.';
+
+                        if (resultado.errors) {
+                            error = Object.values(resultado.errors).flat().join(' ');
+                        }
+
+                        throw new Error(error);
+                    }
+
+                    mensaje.className = 'message success';
+                    mensaje.textContent = '¡Cuenta creada correctamente!';
+                    mensaje.hidden = false;
+
+                    setTimeout(() => {
+                        window.location.href = '/Home/Login';
+                    }, 1500);
+
+                } catch (error) {
+                    mensaje.textContent = error.message;
+                    mensaje.hidden = false;
+                    boton.disabled = false;
+                    boton.textContent = 'Crear mi cuenta';
+                }
+            });
     </script>
+
 </body>
 </html>

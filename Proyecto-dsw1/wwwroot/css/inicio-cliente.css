@@ -1,0 +1,154 @@
+﻿.hero-cliente {
+    background: linear-gradient(120deg, #0b1220, #263b55);
+    color: #f8fafc;
+    padding: 100px 0;
+    border-bottom: 3px solid #c5a059;
+}
+
+.hero-etiqueta {
+    color: #c5a059;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-cliente h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero-cliente p {
+    color: #cbd5e1;
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn-dorado {
+    background: #c5a059;
+    color: #111827;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: none;
+}
+
+    .btn-dorado:hover {
+        background: #dfbc78;
+        color: #111827;
+    }
+
+.texto-dorado {
+    color: #a17b35;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.tarjeta-cliente {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 35px 25px;
+    height: 100%;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, .05);
+    transition: transform .25s, box-shadow .25s;
+}
+
+    .tarjeta-cliente:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .10);
+    }
+
+.categoria-icono {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-cliente h4 {
+    color: #172235;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.tarjeta-cliente p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.tarjeta-cliente a {
+    color: #96702e;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.beneficios-cliente {
+    background: #e2e8f0;
+    padding: 45px 0;
+}
+
+    .beneficios-cliente h5 {
+        color: #172235;
+        font-weight: 700;
+    }
+
+    .beneficios-cliente p {
+        color: #64748b;
+        margin-bottom: 0;
+    }
+
+.ayuda-hero {
+    background: linear-gradient(120deg, #0b1220, #263b55);
+    color: white;
+    padding: 65px 20px;
+    border-bottom: 3px solid #c5a059;
+}
+
+    .ayuda-hero h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 800;
+        margin: 20px 0;
+    }
+
+    .ayuda-hero p {
+        color: #cbd5e1;
+    }
+
+.preguntas-frecuentes details {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    scroll-margin-top: 20px;
+}
+
+.preguntas-frecuentes summary {
+    font-weight: 600;
+    color: #172235;
+    cursor: pointer;
+}
+
+.preguntas-frecuentes details[open] {
+    border-color: #c5a059;
+}
+
+.preguntas-frecuentes p {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 18px 0 0;
+}
+
+@media (max-width: 768px) {
+    .hero-cliente {
+        padding: 60px 0;
+    }
+
+    .tarjeta-cliente {
+        padding: 25px 20px;
+    }
+}

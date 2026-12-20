@@ -1,0 +1,311 @@
+﻿.compra-pagina {
+    padding-top: 40px;
+    padding-bottom: 70px;
+}
+
+.compra-volver {
+    color: #92743b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.compra-encabezado {
+    margin: 30px 0;
+}
+
+    .compra-encabezado span {
+        color: #a18443;
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .compra-encabezado h1 {
+        font-size: 42px;
+        font-weight: 800;
+        color: #111827;
+        margin-top: 12px;
+    }
+
+    .compra-encabezado p {
+        color: #64748b;
+    }
+
+.compra-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.compra-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+    animation: entradaCompra .6s ease both;
+}
+
+    .compra-card h3 {
+        font-size: 20px;
+        font-weight: 750;
+        color: #111827;
+        margin-bottom: 24px;
+    }
+
+    .compra-card label {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #334155;
+    }
+
+    .compra-card .form-control {
+        padding: 13px;
+        border-radius: 9px;
+        margin-bottom: 20px;
+        border: 1px solid #dbe2ea;
+    }
+
+        .compra-card .form-control:focus {
+            border-color: #c5a059;
+            box-shadow: 0 0 0 3px rgba(197, 160, 89, .15);
+        }
+
+.compra-metodo {
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+    .compra-metodo:hover {
+        background: #faf8f2;
+        border-color: #c5a059;
+    }
+
+    .compra-metodo input,
+    .compra-terminos input {
+        accent-color: #a18443;
+        margin-right: 10px;
+    }
+
+.compra-resumen {
+    position: sticky;
+    top: 100px;
+}
+
+.compra-articulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+    .compra-articulo strong {
+        color: #111827;
+        white-space: nowrap;
+    }
+
+.compra-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0;
+}
+
+    .compra-total strong {
+        font-size: 30px;
+        color: #111827;
+    }
+
+.compra-terminos {
+    font-size: 14px;
+    margin: 20px 0 !important;
+}
+
+.compra-confirmar {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 17px;
+    background: #c5a059;
+    color: #111827;
+    font-weight: 800;
+    transition: .25s;
+}
+
+    .compra-confirmar:hover {
+        background: #b38d43;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(197, 160, 89, .3);
+    }
+
+    .compra-confirmar:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+.compra-aviso {
+    color: #64748b;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 16px;
+}
+
+#mensajeCompra {
+    color: #92743b;
+    font-size: 14px;
+    text-align: center;
+}
+
+@keyframes entradaCompra {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 900px) {
+    .compra-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .compra-resumen {
+        position: static;
+    }
+
+    .compra-encabezado h1 {
+        font-size: 32px;
+    }
+
+    .compra-card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compra-card {
+        animation: none;
+    }
+}
+.confirmacion-pedido {
+    max-width: 680px;
+    margin: 60px auto;
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(17, 24, 39, .07);
+}
+
+    .confirmacion-pedido[hidden] {
+        display: none !important;
+    }
+
+.confirmacion-check {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 25px;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    font-weight: 800;
+    animation: aparecerCheck .5s ease;
+}
+
+.confirmacion-pedido h1 {
+    color: #111827;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.confirmacion-pedido p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.confirmacion-datos {
+    background: #f8fafc;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 30px 0;
+}
+
+    .confirmacion-datos > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 15px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .confirmacion-datos > div:last-child {
+            border-bottom: none;
+        }
+
+    .confirmacion-datos span {
+        color: #64748b;
+    }
+
+    .confirmacion-datos strong {
+        color: #111827;
+        overflow-wrap: anywhere;
+    }
+
+.confirmacion-pedido .compra-confirmar {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: #c5a059;
+    color: #111827;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 12px;
+    transition: background .2s;
+}
+
+    .confirmacion-pedido .compra-confirmar:hover {
+        background: #b18d43;
+    }
+
+@keyframes aparecerCheck {
+    from {
+        transform: scale(.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .confirmacion-pedido {
+        padding: 25px;
+        margin: 30px auto;
+    }
+
+        .confirmacion-pedido h1 {
+            font-size: 28px;
+        }
+}

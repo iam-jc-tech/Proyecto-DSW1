@@ -1,0 +1,70 @@
+﻿@{
+    var accion = ViewContext.RouteData
+        .Values["action"]?.ToString();
+
+    var nombre = ViewBag.NombreCompleto as string
+        ?? User.Identity?.Name
+        ?? "Cliente";
+
+    var iniciales = string.Concat(
+        nombre.Split(' ',
+            StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(p => p[0]))
+            .ToUpperInvariant();
+}
+
+<aside class="perfil-menu">
+
+    <div class="perfil-identidad">
+
+        <div class="perfil-avatar">
+            @iniciales
+        </div>
+
+        <h4>@nombre</h4>
+
+        <span>Cliente</span>
+
+    </div>
+
+    <nav class="perfil-opciones">
+
+        <a asp-controller="Perfil"
+           asp-action="Index"
+           class="@(accion == "Index" ? "activo" : "")">
+            👤 Mi perfil
+        </a>
+
+        <a asp-controller="MisPedidos"
+           asp-action="Index">
+            📦 Mis pedidos
+        </a>
+
+        <a asp-controller="Perfil"
+           asp-action="Seguridad"
+           class="@(accion == "Seguridad" ? "activo" : "")">
+            🔒 Seguridad
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Index">
+            🏠 Volver al inicio
+        </a>
+
+        <hr />
+
+        <form asp-controller="Home"
+              asp-action="CerrarSesion"
+              method="post">
+
+            <button type="submit"
+                    class="perfil-salir">
+                Cerrar sesión
+            </button>
+
+        </form>
+
+    </nav>
+
+</aside>
